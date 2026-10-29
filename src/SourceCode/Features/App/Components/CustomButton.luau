@@ -1,5 +1,6 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Vide = require(ReplicatedStorage.Packages.Vide)
+local Themes = require(ReplicatedStorage.SourceCode.Core.Configs.AssetsId.CustomButtonThemes)
 local Elements = ReplicatedStorage.SourceCode.Core.Ui.Elements
 local ImageButton = require(Elements.ImageButton)
 local TextLabel = require(Elements.TextLabel)
@@ -11,10 +12,7 @@ export type Reactive<T> = T | (() -> T)
 export type Theme = "Green" | "Robux" | "None"
 export type HoverOptions = Hover.HoverOptions
 export type Prefix = TextPrefix.Prefix | string
-export type ThemesType = {
-	ImageId: string,
-	PixelSize: UDim2,
-}
+export type ThemesType = Themes.Theme
 export type Props = {
 	Theme: Theme?,
 	SizeMult: Reactive<number>?,
@@ -146,12 +144,6 @@ export type Props = {
 	Destroying: (() -> ())?,
 	Children: any?,
 	[number]: any,
-}
-
-local Themes: { [string]: ThemesType } = {
-	Green = { ImageId = "rbxassetid://84193398649492", PixelSize = UDim2.fromOffset(230, 100) },
-	Robux = { ImageId = "rbxassetid://97626355382355", PixelSize = UDim2.fromOffset(230, 100) },
-	None = { ImageId = "", PixelSize = UDim2.fromOffset(230, 100) },
 }
 
 local TextProperties = {

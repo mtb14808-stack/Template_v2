@@ -25,7 +25,18 @@ return {
 }
 ```
 
-- Definire le funzioni esportate direttamente nella tabella finale con `Nome = function(...) ... end`. Non dichiarare prima una funzione locale soltanto per esportarla con `Nome = Nome`. Le funzioni interne non esportate possono restare locali. Esempio:
+- Nei nuovi moduli Utils, usare una tabella locale con il nome del modulo, dichiarare le funzioni esportate con `function NomeUtils.NomeFunzione(...) ... end` e terminare con `return NomeUtils`. Se un modulo Utils esistente usa già lo stile `return { NomeFunzione = function(...) ... end }`, lasciarlo così e mantenere quello stile anche nelle modifiche e nelle nuove funzioni aggiunte al modulo, senza convertirlo. Questa eccezione ha precedenza sulla regola generale delle funzioni esportate. Esempio per i nuovi moduli Utils:
+
+```luau
+local NomeUtils = {}
+
+function NomeUtils.NomeFunzione(): ()
+end
+
+return NomeUtils
+```
+
+- Negli altri moduli, definire le funzioni esportate direttamente nella tabella finale con `Nome = function(...) ... end`. Non dichiarare prima una funzione locale soltanto per esportarla con `Nome = Nome`. Le funzioni interne non esportate possono restare locali. Esempio:
 
 ```luau
 return {

@@ -1,21 +1,20 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GamePasses = require(ReplicatedStorage.SourceCode.Core.Configs.Monetization.GamePasses)
-local PassesInfo = {}
-
-PassesInfo.Names = GamePasses
-
-function PassesInfo.GetGamePassId(name: string)
-	return PassesInfo.Names[name]
-end
-
-PassesInfo.Function = {
-	[PassesInfo.Names.X2Cash.Id] = function(player: Player)
-		warn("BOUGHT")
+return {
+	Names = GamePasses,
+	GetGamePassId = function(name: string): string?
+		local pass = GamePasses[name]
+		if not pass then return nil end
+		local id = tonumber(pass.Id)
+		if not id or id <= 0 or id % 1 ~= 0 then return nil end
+		return tostring(pass.Id)
 	end,
-
-	[PassesInfo.Names.X2Gems.Id] = function(player: Player)
-		warn("BOUGHT")
-	end,
+	Function = {
+		[GamePasses.X2Cash.Id] = function(player: Player)
+			warn("BOUGHT")
+		end,
+		[GamePasses.X2Gems.Id] = function(player: Player)
+			warn("BOUGHT")
+		end,
+	},
 }
-
-return PassesInfo

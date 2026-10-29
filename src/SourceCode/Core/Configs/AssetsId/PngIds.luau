@@ -3,6 +3,7 @@
 export type ImageAsset = {
 	Image: string,
 	Size: UDim2?,
+	PreLoad: boolean?,
 }
 
 local PngIds: {
@@ -13,6 +14,7 @@ local PngIds: {
 } = {
 	Vignette = {
 		Image = "rbxassetid://89169023626581",
+		--PreLoad = true
 	},
 	Indicator = {
 		Image = "rbxassetid://86108239740706",

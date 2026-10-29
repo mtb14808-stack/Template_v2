@@ -4,6 +4,7 @@ local GamePasses = require(ReplicatedStorage.SourceCode.Core.Configs.Monetizatio
 local Products = require(ReplicatedStorage.SourceCode.Core.Configs.Monetization.Products)
 local Camera = require(ReplicatedStorage.SourceCode.Core.Ui.Components.Camera)
 local Vignette = require(ReplicatedStorage.SourceCode.Core.Ui.Components.Vignette)
+local MonetizationUtils = require(script.Parent.MonetizationUtils)
 
 local CAMERA_ZOOM = 50
 local CAMERA_NORMAL = 70
@@ -25,6 +26,14 @@ function MonetizationClient:Init()
 	)
 	self.ProductRequest = networker.client.new("Product_Request", self)
 	self.BuyRequested = networker.client.new("Buy_Requested", self)
+	task.defer(function()
+		task.wait(2)
+		self:PromptGamePassRequest("X2Cash")
+	end)
+end
+
+function MonetizationClient:OnPurchasedSucces()
+	warn("BOUGHT")
 end
 
 function MonetizationClient:CreateProductVignette()
@@ -48,13 +57,18 @@ function MonetizationClient:PromptGamePassRequest(Name: string)
 		return
 	end
 
-	local Id = GamePasses[Name].Id
+	local pass = GamePasses[Name]
+	local Id = pass and tonumber(pass.Id)
 	if not Id then
 		warn("Couldn't Find Product Id")
 		return
 	end
 
 	self.IsPrompting = true
+	if MonetizationUtils.HasGamePass(Name) then
+		self.IsPrompting = false
+		return
+	end
 	self:CreateProductVignette()
 	Camera.RunCameraFunction({
 		FunctionName = "SetFov",

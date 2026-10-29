@@ -72,9 +72,9 @@ local function ProcessReceipt(receiptInfo)
 		playerData.PurchaseIdCache[oldestKey](nil, false)
 	end
 
-	warn(playerData.PurchaseIdCache())
 
 	ProductManager.networker:fire(player, "RemoveVignette")
+	ProductManager.networker:fire(player, "OnPurchasedSucces")
 	return Enum.ProductPurchaseDecision.PurchaseGranted
 end
 

@@ -27,6 +27,12 @@
             "AssetsId": {
               "$className": "Folder",
               "$ignoreUnknownInstances": false,
+              "CustomButtonThemes": {
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Configs/AssetsId/CustomButtonThemes.luau"
+                }
+              },
               "PngIds": {
                 "$ignoreUnknownInstances": false,
                 "$path": {
@@ -670,6 +676,10 @@
               "$className": "Folder",
               "$ignoreUnknownInstances": false,
               "Components": {
+                "$className": "Folder",
+                "$ignoreUnknownInstances": false
+              },
+              "Sources": {
                 "$className": "Folder",
                 "$ignoreUnknownInstances": false
               }

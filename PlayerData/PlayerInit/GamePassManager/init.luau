@@ -16,7 +16,7 @@ function GamePassManager.PromptPurchase(player: Player, name: string)
 		return
 	end
 
-	local PassId: string = GamePassInfo.GetGamePassId(name)
+	local PassId = GamePassInfo.GetGamePassId(name)
 	if PassId == nil then
 		warn("Invalid gamepass name:", name)
 		GamePassManager.networker:fire(player, "RemoveVignette")
@@ -68,7 +68,7 @@ function GamePassManager.OnPromptGamePassFinished(player: Player, gamepassid: nu
 		return
 	end
 
-	if wasPurChased == false then
+	if wasPurChased ~= true then
 		GamePassManager.networker:fire(player, "RemoveVignette")
 		return
 	end
@@ -89,6 +89,20 @@ function GamePassManager.OnPromptGamePassFinished(player: Player, gamepassid: nu
 	end
 
 	local AwardFunction = GamePassInfo.Function[gamepassidStr]
+	local currentPass = passDataWrapper() or { owned = false, awarded = false }
+	if currentPass.owned and currentPass.awarded then
+		GamePassManager.networker:fire(player, "RemoveVignette")
+		return
+	end
+
+	if AwardFunction then
+		local success, message = pcall(AwardFunction, player)
+		if not success then
+			warn("Failed to grant gamepass:", gamepassidStr, message)
+			GamePassManager.networker:fire(player, "RemoveVignette")
+			return
+		end
+	end
 
 	passDataWrapper(function(current)
 		local updated = current or { owned = false, awarded = false }
@@ -99,13 +113,14 @@ function GamePassManager.OnPromptGamePassFinished(player: Player, gamepassid: nu
 		return updated
 	end, false)
 
-	if AwardFunction then
-		AwardFunction(player)
-	else
+	if not AwardFunction then
 		warn("No award function for gamepass:", gamepassidStr)
 	end
 
 	GamePassManager.networker:fire(player, "RemoveVignette")
+	if AwardFunction then
+		GamePassManager.networker:fire(player, "OnPurchasedSucces")
+	end
 end
 
 function GamePassManager.UpdateOwnerShipData(player: Player)
