@@ -26,6 +26,7 @@
       "command": "node",
       "args": ["tools/genRojoTree.js", "--watch", "--serve"],
       "options": { "cwd": "${workspaceFolder}" },
+      "runOptions": { "instanceLimit": 1 },
       "problemMatcher": [],
       "presentation": { "panel": "dedicated" }
     }

@@ -36,7 +36,7 @@ function folder(root, parts) {
     if (part.startsWith("$")) throw new Error(`Nome Rojo riservato: ${part}`);
     if (!Object.hasOwn(current, part)) {
       Object.defineProperty(current, part, {
-        value: { $className: "Folder" }, enumerable: true, writable: true, configurable: true,
+        value: { $className: "Folder", $ignoreUnknownInstances: false }, enumerable: true, writable: true, configurable: true,
       });
     }
     current = current[part];
@@ -78,7 +78,7 @@ function generateProject(rootDir) {
     }
     const node = folder(parent, [name]);
     delete node.$className;
-    node.$path = description.init ? [SOURCE, ...parts].join("/") : source;
+    node.$path = { optional: description.init ? [SOURCE, ...parts].join("/") : source };
     claimed.set(key, source);
   }
 
@@ -91,6 +91,9 @@ function generateProject(rootDir) {
     if (initFiles.length > 1) throw new Error(`Più file init in ${[SOURCE, ...parts].join("/")}`);
     const init = initFiles[0] ? describeFile(initFiles[0].name) : null;
     const serverDirectory = inheritedServer || (parts.length > 0 && isServerName(parts.at(-1))) || Boolean(init?.server);
+    if (parts.length > 0 && entries.every((entry) => entry.isFile() && !describeFile(entry.name))) {
+      folder(roots[serverDirectory ? "server" : "shared"], targetParts(parts, serverDirectory));
+    }
     if (serverDirectory && !inheritedServer) ignored.add([SOURCE, ...parts].join("/"));
     if (init) {
       for (const entry of entries) {
@@ -152,17 +155,25 @@ function watchProject(rootDir, onResult = (changed) => {
 }, onError = (error) => console.error(`[Mapping] ${error.message}`)) {
   let timer;
   let closed = false;
+  const transientErrors = new Set(["ENOENT", "ENOTDIR", "EBUSY", "EPERM"]);
+  const update = () => {
+    if (closed) return;
+    try {
+      onResult(writeProject(rootDir));
+    } catch (error) {
+      onError(error);
+      if (!closed && transientErrors.has(error.code)) timer = setTimeout(update, 250);
+    }
+  };
   const rebuild = () => {
     if (closed) return;
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      try { onResult(writeProject(rootDir)); } catch (error) { onError(error); }
-    }, 150);
+    timer = setTimeout(update, 50);
   };
   const watchers = [
     fs.watch(path.join(rootDir, "src"), { recursive: true }, rebuild),
     fs.watch(rootDir, (_, filename) => {
-      if (!filename || filename.toString() === TEMPLATE) rebuild();
+      if (!filename || [TEMPLATE, "src"].includes(filename.toString())) rebuild();
     }),
   ];
   for (const watcher of watchers) watcher.on("error", onError);
@@ -185,6 +196,29 @@ function resolveRojo(rootDir) {
   return "rojo";
 }
 
+async function hasRunningRojo(project) {
+  const port = project.servePort ?? 34872;
+  const address = project.serveAddress;
+  const host = !address || ["0.0.0.0", "localhost"].includes(address) ? "127.0.0.1" : address;
+  let response;
+  try {
+    response = await fetch(`http://${host}:${port}/api/rojo`, { signal: AbortSignal.timeout(1000) });
+  } catch (error) {
+    if (error.cause?.code === "ECONNREFUSED") return false;
+    throw new Error(`Impossibile verificare la porta ${port}: ${error.message}`);
+  }
+  let info;
+  try {
+    info = await response.json();
+  } catch {
+    throw new Error(`La porta ${port} è occupata da un servizio non compatibile`);
+  }
+  if (!response.ok || info.projectName !== project.name) {
+    throw new Error(`La porta ${port} è già occupata da un altro progetto o servizio`);
+  }
+  return true;
+}
+
 function main() {
   const args = new Set(process.argv.slice(2));
   for (const arg of args) if (!["--watch", "--serve"].includes(arg)) throw new Error(`Argomento sconosciuto: ${arg}`);
@@ -198,20 +232,72 @@ function main() {
     throw error;
   }
   let rojo;
+  let restartTimer;
+  let stopped = false;
   function stop(code = 0) {
+    if (stopped) return;
+    stopped = true;
+    clearTimeout(restartTimer);
     close();
     if (rojo && !rojo.killed) rojo.kill();
     process.exitCode = code;
   }
   if (args.has("--serve")) {
-    rojo = spawn(resolveRojo(rootDir), ["serve", OUTPUT], { cwd: rootDir, stdio: "inherit", windowsHide: true });
-    rojo.on("error", (error) => { console.error(`[Rojo] ${error.message}`); stop(1); });
-    rojo.on("exit", (code) => stop(code ?? 0));
+    const start = async () => {
+      if (stopped) return;
+      try {
+        writeProject(rootDir);
+      } catch (error) {
+        console.error(`[Mapping] ${error.message}`);
+        restartTimer = setTimeout(start, 1000);
+        return;
+      }
+      try {
+        const project = JSON.parse(fs.readFileSync(path.join(rootDir, OUTPUT), "utf8"));
+        const existing = await hasRunningRojo(project);
+        if (stopped) return;
+        if (existing) {
+          console.log(`[Rojo] Server già attivo sulla porta ${project.servePort ?? 34872}. Nessun secondo server avviato.`);
+          stop();
+          return;
+        }
+      } catch (error) {
+        console.error(`[Rojo] ${error.message}`);
+        stop(1);
+        return;
+      }
+      let listening = false;
+      let startupOutput = "";
+      let addressInUse = false;
+      rojo = spawn(resolveRojo(rootDir), ["serve", OUTPUT], { cwd: rootDir, stdio: ["inherit", "pipe", "pipe"], windowsHide: true });
+      rojo.stdout.on("data", (data) => {
+        process.stdout.write(data);
+        if (!listening) {
+          startupOutput = `${startupOutput}${data}`.slice(-512);
+          listening = startupOutput.includes("Rojo server listening");
+          if (listening) startupOutput = "";
+        }
+      });
+      rojo.stderr.on("data", (data) => {
+        process.stderr.write(data);
+        if (/os error 10048|address.*(?:in use|reserved)|error binding/i.test(String(data))) addressInUse = true;
+      });
+      rojo.on("error", (error) => { console.error(`[Rojo] ${error.message}`); stop(1); });
+      rojo.on("exit", (code) => {
+        rojo = undefined;
+        if (stopped) return;
+        if (code === 0 || !listening || addressInUse) return stop(code ?? 1);
+        console.error("[Rojo] Server interrotto: rigenero il mapping e riprovo.");
+        restartTimer = setTimeout(start, 500);
+      });
+    };
+    start();
   }
   if (watching) {
     console.log(`[Mapping] In ascolto su ${SOURCE}. Ctrl+C per terminare.`);
     process.once("SIGINT", () => stop());
     process.once("SIGTERM", () => stop());
+    if (process.connected) process.once("disconnect", () => stop());
   }
 }
 

@@ -43,13 +43,13 @@ test("separa server e client mantenendo tutta la gerarchia", (t) => {
   const tree = generateProject(root).tree;
   const shared = tree.ReplicatedStorage.SourceCode;
   const server = tree.ServerScriptService.SourceCode;
-  assert.equal(shared.Features.Tutorial.UI.TutorialClient.$path, "src/SourceCode/Features/Tutorial/UI/TutorialClient.luau");
+  assert.equal(shared.Features.Tutorial.UI.TutorialClient.$path.optional, "src/SourceCode/Features/Tutorial/UI/TutorialClient.luau");
   assert.equal(shared.Features.Tutorial.UI.TutorialServer, undefined);
-  assert.equal(server.Features.Tutorial.UI.TutorialServer.$path, "src/SourceCode/Features/Tutorial/UI/TutorialServer.luau");
-  assert.equal(server.Core.ServerUtilities.Nested.TestServer.$path, "src/SourceCode/Core/Utilities/Nested/TestServer.luau");
-  assert.equal(shared.Core.Utilities.Observers.$path, "src/SourceCode/Core/Utilities/Observers.luau");
+  assert.equal(server.Features.Tutorial.UI.TutorialServer.$path.optional, "src/SourceCode/Features/Tutorial/UI/TutorialServer.luau");
+  assert.equal(server.Core.ServerUtilities.Nested.TestServer.$path.optional, "src/SourceCode/Core/Utilities/Nested/TestServer.luau");
+  assert.equal(shared.Core.Utilities.Observers.$path.optional, "src/SourceCode/Core/Utilities/Observers.luau");
   assert.equal(shared.Core.ServerUtilities, undefined);
-  assert.equal(server.Core.ServerUtilities.NetworkSecurity.$path, "src/SourceCode/Core/ServerUtilities/NetworkSecurity.luau");
+  assert.equal(server.Core.ServerUtilities.NetworkSecurity.$path.optional, "src/SourceCode/Core/ServerUtilities/NetworkSecurity.luau");
   assert.deepEqual(tree.ServerScriptService.PlayerData, template.tree.ServerScriptService.PlayerData);
   assert.deepEqual(tree.ServerScriptService.ServerPackages, template.tree.ServerScriptService.ServerPackages);
   assert.deepEqual(tree.Workspace, template.tree.Workspace);
@@ -65,14 +65,14 @@ test("preserva init e separa i figli server", (t) => {
   const tree = generateProject(root).tree;
   const shared = tree.ReplicatedStorage.SourceCode.Features;
   const server = tree.ServerScriptService.SourceCode.Features;
-  assert.equal(shared.Shop.$path, "src/SourceCode/Features/Shop");
+  assert.equal(shared.Shop.$path.optional, "src/SourceCode/Features/Shop");
   assert.equal(shared.Shop.$className, undefined);
-  assert.equal(shared.Shop.Button.$path, "src/SourceCode/Features/Shop/Button.luau");
+  assert.equal(shared.Shop.Button.$path.optional, "src/SourceCode/Features/Shop/Button.luau");
   assert.equal(shared.Shop.ShopServer, undefined);
-  assert.equal(server.Shop.ShopServer.$path, "src/SourceCode/Features/Shop/ShopServer.luau");
+  assert.equal(server.Shop.ShopServer.$path.optional, "src/SourceCode/Features/Shop/ShopServer.luau");
   assert.equal(shared.Private, undefined);
-  assert.equal(server.Private.$path, "src/SourceCode/Features/Private");
-  assert.equal(server.Private.Config.$path, "src/SourceCode/Features/Private/Config.luau");
+  assert.equal(server.Private.$path.optional, "src/SourceCode/Features/Private");
+  assert.equal(server.Private.Config.$path.optional, "src/SourceCode/Features/Private/Config.luau");
 });
 
 test("Rojo reale: init misti, server privati e utility senza duplicati o fughe nel client", (t) => {
@@ -111,6 +111,9 @@ test("Rojo reale: init misti, server privati e utility senza duplicati o fughe n
   assert.equal(get("ServerScriptService", "SourceCode", "Core", "ServerUtilities", "Nested", "TestServer").className, "ModuleScript");
   const built = spawnSync(rojo, ["build", "--output", "fixture.rbxlx"], { cwd: root, encoding: "utf8", windowsHide: true });
   assert.equal(built.status, 0, built.stderr);
+  fs.rmSync(path.join(root, "src/SourceCode/Features"), { recursive: true });
+  const stale = spawnSync(rojo, ["build", "--output", "fixture.rbxlx"], { cwd: root, encoding: "utf8", windowsHide: true });
+  assert.equal(stale.status, 0, stale.stderr);
 });
 
 test("gestisce estensioni, metadata e nomi senza confondere Observers con Server", (t) => {
@@ -126,7 +129,7 @@ test("gestisce estensioni, metadata e nomi senza confondere Observers con Server
   put("src/SourceCode/Features/Shop/init.meta.json", '{"properties":{"Archivable":false}}');
   const shop = generateProject(root).tree.ReplicatedStorage.SourceCode.Features.Shop;
   assert.deepEqual(shop.$properties, { Archivable: false });
-  assert.equal(shop.Settings.$path, "src/SourceCode/Features/Shop/Settings.json");
+  assert.equal(shop.Settings.$path.optional, "src/SourceCode/Features/Shop/Settings.json");
   assert.equal(shop["Settings.meta"], undefined);
 });
 
@@ -173,7 +176,8 @@ test("watch: creazione, modifica, rinomina, eliminazione e template", async (t) 
   await new Promise((resolve) => setTimeout(resolve, 350));
   assert.equal(fs.readFileSync(output, "utf8"), saved);
   fs.unlinkSync(path.join(root, "src/SourceCode/Features/New/Nested/TestClient.luau"));
-  await waitFor(() => !read().tree.ReplicatedStorage.SourceCode.Features);
+  await waitFor(() => read().tree.ReplicatedStorage.SourceCode.Features.New.Nested.$className === "Folder"
+    && !read().tree.ReplicatedStorage.SourceCode.Features.New.Nested.TestClient);
   template.name = "Changed";
   put("rojo.project.template.json", JSON.stringify(template));
   await waitFor(() => read().name === "Changed");
@@ -185,10 +189,10 @@ test("watch: creazione, modifica, rinomina, eliminazione e template", async (t) 
   await waitFor(() => read().tree.ServerScriptService.SourceCode.Features.Recovered.RecoveredServer);
 });
 
-test("Rojo live riceve creazioni, rinomine, eliminazioni e modifiche senza riavvio", async (t) => {
+test("Rojo mantiene la stessa sessione eliminando e ricreando cartelle", async (t) => {
   const rojo = resolveRojo(path.resolve(__dirname, ".."));
   if (spawnSync(rojo, ["--version"], { encoding: "utf8", windowsHide: true }).status !== 0) return t.skip("Rojo non disponibile");
-  const { root, put } = fixture(t);
+  const { root, put, template } = fixture(t);
   for (const directory of ["Packages", "PlayerData", "ServerPackages"]) fs.mkdirSync(path.join(root, directory));
   put("src/SourceCode/Features/Test/RootClient.luau");
   writeProject(root);
@@ -200,17 +204,25 @@ test("Rojo live riceve creazioni, rinomine, eliminazioni e modifiche senza riavv
       listener.close(() => resolve(chosen));
     });
   });
-  const child = spawn(rojo, ["serve", "--port", String(port)], { cwd: root, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+  template.servePort = port;
+  put("rojo.project.template.json", JSON.stringify(template));
+  writeProject(root);
+  const child = spawn(rojo, ["serve"], { cwd: root, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+  const close = watchProject(root, () => {}, () => {});
   let launchError;
   child.on("error", (error) => { launchError = error; });
-  child.stdout.resume();
-  child.stderr.resume();
-  const close = watchProject(root, () => {}, () => {});
+  let logs = "";
+  child.stdout.on("data", (data) => { logs += data; });
+  child.stderr.on("data", (data) => { logs += data; });
+  const sessions = new Set();
   async function snapshot() {
     if (launchError) throw launchError;
     const base = `http://localhost:${port}`;
     const info = await fetch(`${base}/api/rojo`, { signal: AbortSignal.timeout(750) });
     const content = await info.text();
+    const sessionId = content.match(/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/)?.[0];
+    assert.ok(sessionId);
+    sessions.add(sessionId);
     const rootId = info.headers.get("content-type")?.includes("json")
       ? JSON.parse(content).rootInstanceId : content.match(/[a-f0-9]{32}/)?.[0];
     assert.ok(rootId);
@@ -219,6 +231,16 @@ test("Rojo live riceve creazioni, rinomine, eliminazioni e modifiche senza riavv
   }
   try {
     await waitFor(async () => (await snapshot()).includes(Buffer.from("RootClient")));
+    fs.mkdirSync(path.join(root, "tools"));
+    fs.copyFileSync(path.join(__dirname, "genRojoTree.js"), path.join(root, "tools/genRojoTree.js"));
+    const duplicate = spawnSync(process.execPath, ["tools/genRojoTree.js", "--serve"], {
+      cwd: root, encoding: "utf8", windowsHide: true, timeout: 3000,
+      env: { ...process.env, ROJO_BIN: rojo },
+    });
+    assert.equal(duplicate.status, 0, duplicate.stderr);
+    assert.equal(duplicate.error, undefined);
+    assert.match(duplicate.stdout, /Server già attivo/);
+    assert.doesNotMatch(duplicate.stderr, /Rojo crashed/);
     put("src/SourceCode/Features/Test/LiveServer.luau");
     await waitFor(async () => (await snapshot()).includes(Buffer.from("LiveServer")));
     fs.renameSync(path.join(root, "src/SourceCode/Features/Test/LiveServer.luau"), path.join(root, "src/SourceCode/Features/Test/LiveClient.luau"));
@@ -230,6 +252,31 @@ test("Rojo live riceve creazioni, rinomine, eliminazioni e modifiche senza riavv
     await waitFor(async () => !(await snapshot()).includes(Buffer.from("LiveClient")));
     put("src/SourceCode/Features/Test/RootClient.luau", 'return {Value="LiveContentChanged"}');
     await waitFor(async () => (await snapshot()).includes(Buffer.from("LiveContentChanged")));
+    fs.rmSync(path.join(root, "src/SourceCode/Features/Test"), { recursive: true });
+    await waitFor(async () => !(await snapshot()).includes(Buffer.from("RootClient")));
+    put("src/SourceCode/Features/Test/RecreatedServer.luau");
+    await waitFor(async () => (await snapshot()).includes(Buffer.from("RecreatedServer")));
+    fs.mkdirSync(path.join(root, "src/SourceCode/Features/Test/Empty/Nested"), { recursive: true });
+    await waitFor(async () => (await snapshot()).includes(Buffer.from("Empty")));
+    fs.renameSync(path.join(root, "src/SourceCode/Features/Test/Empty"), path.join(root, "src/SourceCode/Features/Test/EmptyRenamed"));
+    await waitFor(async () => (await snapshot()).includes(Buffer.from("EmptyRenamed")));
+    put("src/SourceCode/Features/Test/EmptyRenamed/Nested/Temporary.luau");
+    await waitFor(async () => (await snapshot()).includes(Buffer.from("Temporary")));
+    fs.unlinkSync(path.join(root, "src/SourceCode/Features/Test/EmptyRenamed/Nested/Temporary.luau"));
+    await waitFor(async () => {
+      const data = await snapshot();
+      return !data.includes(Buffer.from("Temporary")) && data.includes(Buffer.from("EmptyRenamed"));
+    });
+    for (let index = 0; index < 4; index++) {
+      put(`src/SourceCode/Features/Test/Nested/Batch${index}/ItemClient.luau`);
+      put(`src/SourceCode/Features/Test/Nested/Batch${index}/ItemServer.luau`);
+      await waitFor(async () => (await snapshot()).includes(Buffer.from(`Batch${index}`)));
+      fs.rmSync(path.join(root, "src/SourceCode/Features/Test"), { recursive: true });
+      await waitFor(async () => !(await snapshot()).includes(Buffer.from(`Batch${index}`)));
+    }
+    assert.equal(child.exitCode, null, logs);
+    assert.equal(sessions.size, 1, logs);
+    assert.doesNotMatch(logs, /Rojo crashed/);
   } finally {
     close();
     if (child.exitCode === null && !launchError) {
@@ -238,4 +285,56 @@ test("Rojo live riceve creazioni, rinomine, eliminazioni e modifiche senza riavv
       await exited;
     }
   }
+});
+
+test("watch: elimina una cartella intera e recupera una scansione interrotta", async (t) => {
+  const { root, put } = fixture(t);
+  put("src/SourceCode/Features/Test/TestComponent.luau");
+  put("src/SourceCode/Features/Test/Nested/TestServer.luau");
+  writeProject(root);
+  const errors = [];
+  const close = watchProject(root, () => {}, (error) => errors.push(error));
+  t.after(close);
+  const original = fs.readdirSync;
+  const until = Date.now() + 350;
+  fs.readdirSync = function(directory, ...options) {
+    if (String(directory).startsWith(path.join(root, "src")) && Date.now() < until) {
+      const error = new Error("Directory removed during scan");
+      error.code = "ENOENT";
+      throw error;
+    }
+    return original.call(this, directory, ...options);
+  };
+  try {
+    fs.rmSync(path.join(root, "src/SourceCode/Features/Test"), { recursive: true });
+    const read = () => JSON.parse(fs.readFileSync(path.join(root, "default.project.json"), "utf8"));
+    await waitFor(() => errors.length > 0);
+    await waitFor(() => !read().tree.ReplicatedStorage.SourceCode.Features.Test && !read().tree.ServerScriptService.SourceCode.Features);
+  } finally {
+    fs.readdirSync = original;
+  }
+  put("src/SourceCode/Features/Test/NewServer.luau");
+  await waitFor(() => JSON.parse(fs.readFileSync(path.join(root, "default.project.json"), "utf8")).tree.ServerScriptService.SourceCode.Features.Test.NewServer);
+});
+
+test("mappa subito le cartelle vuote sul lato corretto", (t) => {
+  const { root } = fixture(t);
+  for (const directory of ["Features/Empty/Nested", "Features/EmptyServer/Nested", "Core/ServerUtilities/Empty"]) {
+    fs.mkdirSync(path.join(root, "src/SourceCode", directory), { recursive: true });
+  }
+  const tree = generateProject(root).tree;
+  const shared = tree.ReplicatedStorage.SourceCode;
+  const server = tree.ServerScriptService.SourceCode;
+  assert.equal(shared.Features.Empty.Nested.$className, "Folder");
+  assert.equal(shared.Features.Empty.Nested.$path, undefined);
+  assert.equal(shared.Features.EmptyServer, undefined);
+  assert.equal(server.Features.EmptyServer.Nested.$className, "Folder");
+  assert.equal(server.Core.ServerUtilities.Empty.$className, "Folder");
+  assert.equal(shared.Core, undefined);
+  fs.renameSync(path.join(root, "src/SourceCode/Features/Empty"), path.join(root, "src/SourceCode/Features/Renamed"));
+  const renamed = generateProject(root).tree.ReplicatedStorage.SourceCode.Features;
+  assert.equal(renamed.Empty, undefined);
+  assert.equal(renamed.Renamed.Nested.$className, "Folder");
+  fs.rmSync(path.join(root, "src/SourceCode/Features/Renamed"), { recursive: true });
+  assert.equal(generateProject(root).tree.ReplicatedStorage.SourceCode.Features, undefined);
 });

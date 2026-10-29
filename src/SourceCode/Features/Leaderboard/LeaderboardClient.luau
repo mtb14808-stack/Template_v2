@@ -177,7 +177,9 @@ function LeaderboardClient:SetPodiums()
 
 		local Podium: Model = RawPodium:Clone()
 		Podium.Name = "Podium"
-		local Root = Podium:FindFirstChild("HumanoidRootPart", true) or Podium.PrimaryPart or Podium:FindFirstChildWhichIsA("BasePart", true)
+		local Root = Podium:FindFirstChild("HumanoidRootPart", true)
+			or Podium.PrimaryPart
+			or Podium:FindFirstChildWhichIsA("BasePart", true)
 		if not Root or not Root:IsA("BasePart") then
 			Podium:Destroy()
 			warn("Missing root part in podium: " .. CurrencyName)

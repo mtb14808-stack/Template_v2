@@ -4,7 +4,8 @@
     "$className": "DataModel",
     "ReplicatedStorage": {
       "SourceCode": {
-        "$className": "Folder"
+        "$className": "Folder",
+        "$ignoreUnknownInstances": false
       },
       "Packages": {
         "$path": "Packages"
@@ -12,7 +13,8 @@
     },
     "ServerScriptService": {
       "SourceCode": {
-        "$className": "Folder"
+        "$className": "Folder",
+        "$ignoreUnknownInstances": false
       },
       "PlayerData": {
         "$path": "PlayerData"

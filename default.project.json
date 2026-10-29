@@ -5,401 +5,728 @@
     "ReplicatedStorage": {
       "SourceCode": {
         "$className": "Folder",
+        "$ignoreUnknownInstances": false,
         "ClientInit": {
-          "$path": "src/SourceCode/ClientInit.luau"
+          "$ignoreUnknownInstances": false,
+          "$path": {
+            "optional": "src/SourceCode/ClientInit.luau"
+          }
         },
         "Core": {
           "$className": "Folder",
+          "$ignoreUnknownInstances": false,
           "Configs": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "AnimationsData": {
-              "$path": "src/SourceCode/Core/Configs/AnimationsData.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Configs/AnimationsData.luau"
+              }
             },
             "AssetsId": {
               "$className": "Folder",
+              "$ignoreUnknownInstances": false,
               "PngIds": {
-                "$path": "src/SourceCode/Core/Configs/AssetsId/PngIds.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Configs/AssetsId/PngIds.luau"
+                }
               },
               "SoundIds": {
-                "$path": "src/SourceCode/Core/Configs/AssetsId/SoundIds.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Configs/AssetsId/SoundIds.luau"
+                }
               }
             },
             "Data": {
               "$className": "Folder",
+              "$ignoreUnknownInstances": false,
               "Data": {
-                "$path": "src/SourceCode/Core/Configs/Data/Data.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Configs/Data/Data.luau"
+                }
               },
               "DataTemplate": {
-                "$path": "src/SourceCode/Core/Configs/Data/DataTemplate.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Configs/Data/DataTemplate.luau"
+                }
               }
+            },
+            "Game": {
+              "$className": "Folder",
+              "$ignoreUnknownInstances": false
             },
             "Monetization": {
               "$className": "Folder",
+              "$ignoreUnknownInstances": false,
               "GamePasses": {
-                "$path": "src/SourceCode/Core/Configs/Monetization/GamePasses.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Configs/Monetization/GamePasses.luau"
+                }
               },
               "Products": {
-                "$path": "src/SourceCode/Core/Configs/Monetization/Products.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Configs/Monetization/Products.luau"
+                }
               }
             }
           },
           "Math": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "Bezier": {
+              "$ignoreUnknownInstances": false,
               "Visualize": {
-                "$path": "src/SourceCode/Core/Math/Bezier/Visualize.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Math/Bezier/Visualize.luau"
+                }
               },
-              "$path": "src/SourceCode/Core/Math/Bezier"
+              "$path": {
+                "optional": "src/SourceCode/Core/Math/Bezier"
+              }
             },
             "Lerp": {
-              "$path": "src/SourceCode/Core/Math/Lerp.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Math/Lerp.luau"
+              }
             },
             "MathMisc": {
-              "$path": "src/SourceCode/Core/Math/MathMisc.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Math/MathMisc.luau"
+              }
             }
           },
           "Ui": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "Components": {
               "$className": "Folder",
+              "$ignoreUnknownInstances": false,
               "AdminNotification": {
+                "$ignoreUnknownInstances": false,
                 "AdminNotificationComponent": {
-                  "$path": "src/SourceCode/Core/Ui/Components/AdminNotification/AdminNotificationComponent.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Core/Ui/Components/AdminNotification/AdminNotificationComponent.luau"
+                  }
                 },
-                "$path": "src/SourceCode/Core/Ui/Components/AdminNotification"
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Components/AdminNotification"
+                }
               },
               "Camera": {
+                "$ignoreUnknownInstances": false,
                 "CameraComponent": {
-                  "$path": "src/SourceCode/Core/Ui/Components/Camera/CameraComponent.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Core/Ui/Components/Camera/CameraComponent.luau"
+                  }
                 },
-                "$path": "src/SourceCode/Core/Ui/Components/Camera"
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Components/Camera"
+                }
               },
               "Confetti": {
+                "$ignoreUnknownInstances": false,
                 "ConfettiComponent": {
-                  "$path": "src/SourceCode/Core/Ui/Components/Confetti/ConfettiComponent.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Core/Ui/Components/Confetti/ConfettiComponent.luau"
+                  }
                 },
-                "$path": "src/SourceCode/Core/Ui/Components/Confetti"
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Components/Confetti"
+                }
               },
               "Indicator": {
+                "$ignoreUnknownInstances": false,
                 "IndicatorComponent": {
-                  "$path": "src/SourceCode/Core/Ui/Components/Indicator/IndicatorComponent.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Core/Ui/Components/Indicator/IndicatorComponent.luau"
+                  }
                 },
-                "$path": "src/SourceCode/Core/Ui/Components/Indicator"
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Components/Indicator"
+                }
               },
               "Notification": {
+                "$ignoreUnknownInstances": false,
                 "NotificationComponent": {
-                  "$path": "src/SourceCode/Core/Ui/Components/Notification/NotificationComponent.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Core/Ui/Components/Notification/NotificationComponent.luau"
+                  }
                 },
-                "$path": "src/SourceCode/Core/Ui/Components/Notification"
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Components/Notification"
+                }
               },
               "Vignette": {
+                "$ignoreUnknownInstances": false,
                 "VignetteComponent": {
-                  "$path": "src/SourceCode/Core/Ui/Components/Vignette/VignetteComponent.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Core/Ui/Components/Vignette/VignetteComponent.luau"
+                  }
                 },
-                "$path": "src/SourceCode/Core/Ui/Components/Vignette"
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Components/Vignette"
+                }
               }
             },
             "Elements": {
               "$className": "Folder",
+              "$ignoreUnknownInstances": false,
               "CanvasGroup": {
-                "$path": "src/SourceCode/Core/Ui/Elements/CanvasGroup.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/CanvasGroup.luau"
+                }
               },
               "Frame": {
-                "$path": "src/SourceCode/Core/Ui/Elements/Frame.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/Frame.luau"
+                }
               },
               "ImageButton": {
-                "$path": "src/SourceCode/Core/Ui/Elements/ImageButton.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/ImageButton.luau"
+                }
               },
               "ImageLabel": {
-                "$path": "src/SourceCode/Core/Ui/Elements/ImageLabel.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/ImageLabel.luau"
+                }
               },
               "ScaledFrame": {
-                "$path": "src/SourceCode/Core/Ui/Elements/ScaledFrame.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/ScaledFrame.luau"
+                }
               },
               "ScrollingFrame": {
-                "$path": "src/SourceCode/Core/Ui/Elements/ScrollingFrame.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/ScrollingFrame.luau"
+                }
               },
               "SlideFrame": {
-                "$path": "src/SourceCode/Core/Ui/Elements/SlideFrame.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/SlideFrame.luau"
+                }
               },
               "TextButton": {
-                "$path": "src/SourceCode/Core/Ui/Elements/TextButton.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/TextButton.luau"
+                }
               },
               "TextLabel": {
-                "$path": "src/SourceCode/Core/Ui/Elements/TextLabel.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/TextLabel.luau"
+                }
               },
               "TextPrefix": {
-                "$path": "src/SourceCode/Core/Ui/Elements/TextPrefix.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/TextPrefix.luau"
+                }
               },
               "UICorner": {
-                "$path": "src/SourceCode/Core/Ui/Elements/UICorner.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/UICorner.luau"
+                }
               },
               "UIGradient": {
-                "$path": "src/SourceCode/Core/Ui/Elements/UIGradient.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/UIGradient.luau"
+                }
               },
               "UIGridLayout": {
-                "$path": "src/SourceCode/Core/Ui/Elements/UIGridLayout.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/UIGridLayout.luau"
+                }
               },
               "UIListLayout": {
-                "$path": "src/SourceCode/Core/Ui/Elements/UIListLayout.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/UIListLayout.luau"
+                }
               },
               "UIPadding": {
-                "$path": "src/SourceCode/Core/Ui/Elements/UIPadding.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/UIPadding.luau"
+                }
               },
               "UIScale": {
-                "$path": "src/SourceCode/Core/Ui/Elements/UIScale.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/UIScale.luau"
+                }
               },
               "UIStroke": {
-                "$path": "src/SourceCode/Core/Ui/Elements/UIStroke.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/UIStroke.luau"
+                }
               },
               "ViewportFrame": {
-                "$path": "src/SourceCode/Core/Ui/Elements/ViewportFrame.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Elements/ViewportFrame.luau"
+                }
               }
             },
             "Sources": {
               "$className": "Folder",
+              "$ignoreUnknownInstances": false,
               "GetDataSource": {
-                "$path": "src/SourceCode/Core/Ui/Sources/GetDataSource.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Sources/GetDataSource.luau"
+                }
               },
               "ViewPortSizeSource": {
-                "$path": "src/SourceCode/Core/Ui/Sources/ViewPortSizeSource.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Sources/ViewPortSizeSource.luau"
+                }
               }
             },
             "Utils": {
               "$className": "Folder",
+              "$ignoreUnknownInstances": false,
               "ApplyHover": {
-                "$path": "src/SourceCode/Core/Ui/Utils/ApplyHover.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Utils/ApplyHover.luau"
+                }
               },
               "FormatNumber": {
-                "$path": "src/SourceCode/Core/Ui/Utils/FormatNumber.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Utils/FormatNumber.luau"
+                }
               },
               "FormatTime": {
-                "$path": "src/SourceCode/Core/Ui/Utils/FormatTime.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Utils/FormatTime.luau"
+                }
               },
               "Hover": {
-                "$path": "src/SourceCode/Core/Ui/Utils/Hover.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Utils/Hover.luau"
+                }
               },
               "Spring": {
-                "$path": "src/SourceCode/Core/Ui/Utils/Spring.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Utils/Spring.luau"
+                }
               },
               "TextSizing": {
-                "$path": "src/SourceCode/Core/Ui/Utils/TextSizing.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Utils/TextSizing.luau"
+                }
               },
               "withDebounce": {
-                "$path": "src/SourceCode/Core/Ui/Utils/withDebounce.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Utils/withDebounce.luau"
+                }
               }
             }
           },
           "Utilities": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "Animation": {
-              "$path": "src/SourceCode/Core/Utilities/Animation.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Utilities/Animation.luau"
+              }
             },
             "Appearance": {
-              "$path": "src/SourceCode/Core/Utilities/Appearance.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Utilities/Appearance.luau"
+              }
             },
             "Boids": {
-              "$path": "src/SourceCode/Core/Utilities/Boids.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Utilities/Boids.luau"
+              }
             },
             "FireWork": {
-              "$path": "src/SourceCode/Core/Utilities/FireWork.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Utilities/FireWork.luau"
+              }
             },
             "Haptic": {
-              "$path": "src/SourceCode/Core/Utilities/Haptic.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Utilities/Haptic.luau"
+              }
             },
             "Morph": {
-              "$path": "src/SourceCode/Core/Utilities/Morph.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Utilities/Morph.luau"
+              }
             },
             "Number": {
-              "$path": "src/SourceCode/Core/Utilities/Number.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Utilities/Number.luau"
+              }
             },
             "Ragdoll": {
-              "$path": "src/SourceCode/Core/Utilities/Ragdoll.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Utilities/Ragdoll.luau"
+              }
             },
             "RandomUtility": {
-              "$path": "src/SourceCode/Core/Utilities/RandomUtility.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Utilities/RandomUtility.luau"
+              }
             },
             "Sound": {
-              "$path": "src/SourceCode/Core/Utilities/Sound.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Utilities/Sound.luau"
+              }
             },
             "String": {
-              "$path": "src/SourceCode/Core/Utilities/String.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Utilities/String.luau"
+              }
             },
             "Tween": {
-              "$path": "src/SourceCode/Core/Utilities/Tween.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Utilities/Tween.luau"
+              }
             },
             "Vfx": {
-              "$path": "src/SourceCode/Core/Utilities/Vfx.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Utilities/Vfx.luau"
+              }
             },
             "VideChildrenHandler": {
-              "$path": "src/SourceCode/Core/Utilities/VideChildrenHandler.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/Utilities/VideChildrenHandler.luau"
+              }
             }
           }
         },
         "Features": {
           "$className": "Folder",
+          "$ignoreUnknownInstances": false,
           "Afk": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "AfkClient": {
-              "$path": "src/SourceCode/Features/Afk/AfkClient.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Afk/AfkClient.luau"
+              }
             }
           },
           "App": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "Components": {
               "$className": "Folder",
+              "$ignoreUnknownInstances": false,
               "CustomButton": {
-                "$path": "src/SourceCode/Features/App/Components/CustomButton.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Features/App/Components/CustomButton.luau"
+                }
               },
               "Menu": {
-                "$path": "src/SourceCode/Features/App/Components/Menu.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Features/App/Components/Menu.luau"
+                }
               },
               "SubMenu": {
-                "$path": "src/SourceCode/Features/App/Components/SubMenu.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Features/App/Components/SubMenu.luau"
+                }
               }
             },
             "MenuLifecycle": {
-              "$path": "src/SourceCode/Features/App/MenuLifecycle.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/App/MenuLifecycle.luau"
+              }
             },
             "RootMenu": {
-              "$path": "src/SourceCode/Features/App/RootMenu.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/App/RootMenu.luau"
+              }
             },
             "RootMenu.story": {
-              "$path": "src/SourceCode/Features/App/RootMenu.story.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/App/RootMenu.story.luau"
+              }
             },
             "RootMenuUI": {
-              "$path": "src/SourceCode/Features/App/RootMenuUI.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/App/RootMenuUI.luau"
+              }
             },
             "Sources": {
               "$className": "Folder",
+              "$ignoreUnknownInstances": false,
               "MenuState": {
-                "$path": "src/SourceCode/Features/App/Sources/MenuState.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Features/App/Sources/MenuState.luau"
+                }
               }
             }
           },
           "Cmdr": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "CmdrClient": {
-              "$path": "src/SourceCode/Features/Cmdr/CmdrClient.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Cmdr/CmdrClient.luau"
+              }
             },
             "CmdrClientFunctions": {
-              "$path": "src/SourceCode/Features/Cmdr/CmdrClientFunctions.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Cmdr/CmdrClientFunctions.luau"
+              }
             }
           },
           "Hud": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "HudRoot": {
-              "$path": "src/SourceCode/Features/Hud/HudRoot.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Hud/HudRoot.luau"
+              }
             },
             "TopBarplus": {
-              "$path": "src/SourceCode/Features/Hud/TopBarplus.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Hud/TopBarplus.luau"
+              }
             },
             "UI": {
               "$className": "Folder",
+              "$ignoreUnknownInstances": false,
               "Components": {
                 "$className": "Folder",
+                "$ignoreUnknownInstances": false,
                 "BottomBar": {
-                  "$path": "src/SourceCode/Features/Hud/UI/Components/BottomBar.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Features/Hud/UI/Components/BottomBar.luau"
+                  }
                 },
                 "EffectsContainer": {
-                  "$path": "src/SourceCode/Features/Hud/UI/Components/EffectsContainer.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Features/Hud/UI/Components/EffectsContainer.luau"
+                  }
                 },
                 "LeftBar": {
-                  "$path": "src/SourceCode/Features/Hud/UI/Components/LeftBar.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Features/Hud/UI/Components/LeftBar.luau"
+                  }
                 },
                 "RightBar": {
-                  "$path": "src/SourceCode/Features/Hud/UI/Components/RightBar.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Features/Hud/UI/Components/RightBar.luau"
+                  }
                 },
                 "TopBar": {
-                  "$path": "src/SourceCode/Features/Hud/UI/Components/TopBar.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Features/Hud/UI/Components/TopBar.luau"
+                  }
                 }
               },
               "Sources": {
                 "$className": "Folder",
+                "$ignoreUnknownInstances": false,
                 "HudSource": {
-                  "$path": "src/SourceCode/Features/Hud/UI/Sources/HudSource.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Features/Hud/UI/Sources/HudSource.luau"
+                  }
                 }
               },
               "TopBar": {
                 "$className": "Folder",
+                "$ignoreUnknownInstances": false,
                 "FeedBack": {
-                  "$path": "src/SourceCode/Features/Hud/UI/TopBar/FeedBack.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Features/Hud/UI/TopBar/FeedBack.luau"
+                  }
                 }
               }
             }
           },
           "Leaderboard": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "LeaderboardClient": {
-              "$path": "src/SourceCode/Features/Leaderboard/LeaderboardClient.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Leaderboard/LeaderboardClient.luau"
+              }
             },
             "UI": {
               "$className": "Folder",
+              "$ignoreUnknownInstances": false,
               "Components": {
                 "$className": "Folder",
+                "$ignoreUnknownInstances": false,
                 "LeaderboardSlot": {
-                  "$path": "src/SourceCode/Features/Leaderboard/UI/Components/LeaderboardSlot.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Features/Leaderboard/UI/Components/LeaderboardSlot.luau"
+                  }
                 }
               },
               "LeaderboardRoot": {
-                "$path": "src/SourceCode/Features/Leaderboard/UI/LeaderboardRoot.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Features/Leaderboard/UI/LeaderboardRoot.luau"
+                }
               },
               "Sources": {
                 "$className": "Folder",
+                "$ignoreUnknownInstances": false,
                 "LeaderboardSources": {
-                  "$path": "src/SourceCode/Features/Leaderboard/UI/Sources/LeaderboardSources.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Features/Leaderboard/UI/Sources/LeaderboardSources.luau"
+                  }
                 }
               }
             }
           },
           "Monetization": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "MonetizationClient": {
-              "$path": "src/SourceCode/Features/Monetization/MonetizationClient.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Monetization/MonetizationClient.luau"
+              }
             },
             "MonetizationUtils": {
-              "$path": "src/SourceCode/Features/Monetization/MonetizationUtils.luau"
-            }
-          },
-          "Test": {
-            "$className": "Folder",
-            "TestComponent": {
-              "$path": "src/SourceCode/Features/Test/TestComponent.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Monetization/MonetizationUtils.luau"
+              }
             },
-            "TestRoot": {
-              "$path": "src/SourceCode/Features/Test/TestRoot.luau"
+            "UI": {
+              "$className": "Folder",
+              "$ignoreUnknownInstances": false,
+              "Components": {
+                "$className": "Folder",
+                "$ignoreUnknownInstances": false
+              }
             }
           },
           "Tutorial": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "TutorialClient": {
-              "$path": "src/SourceCode/Features/Tutorial/TutorialClient.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Tutorial/TutorialClient.luau"
+              }
             },
             "TutorialSteps": {
-              "$path": "src/SourceCode/Features/Tutorial/TutorialSteps.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Tutorial/TutorialSteps.luau"
+              }
             },
             "UI": {
               "$className": "Folder",
+              "$ignoreUnknownInstances": false,
               "Components": {
                 "$className": "Folder",
+                "$ignoreUnknownInstances": false,
                 "TutorialVisual": {
-                  "$path": "src/SourceCode/Features/Tutorial/UI/Components/TutorialVisual.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Features/Tutorial/UI/Components/TutorialVisual.luau"
+                  }
                 }
               },
               "Sources": {
                 "$className": "Folder",
+                "$ignoreUnknownInstances": false,
                 "TutorialSource": {
-                  "$path": "src/SourceCode/Features/Tutorial/UI/Sources/TutorialSource.luau"
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Features/Tutorial/UI/Sources/TutorialSource.luau"
+                  }
                 }
               },
               "TutorialRoot": {
-                "$path": "src/SourceCode/Features/Tutorial/UI/TutorialRoot.luau"
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Features/Tutorial/UI/TutorialRoot.luau"
+                }
               }
             }
           }
         },
         "MountUI": {
-          "$path": "src/SourceCode/MountUI.luau"
+          "$ignoreUnknownInstances": false,
+          "$path": {
+            "optional": "src/SourceCode/MountUI.luau"
+          }
         }
       },
       "Packages": {
@@ -409,65 +736,112 @@
     "ServerScriptService": {
       "SourceCode": {
         "$className": "Folder",
+        "$ignoreUnknownInstances": false,
         "Core": {
           "$className": "Folder",
+          "$ignoreUnknownInstances": false,
           "ServerUtilities": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "Funnels": {
-              "$path": "src/SourceCode/Core/ServerUtilities/Funnels.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/ServerUtilities/Funnels.luau"
+              }
             },
             "HttpsRequests": {
-              "$path": "src/SourceCode/Core/ServerUtilities/HttpsRequests.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/ServerUtilities/HttpsRequests.luau"
+              }
             },
             "NetworkSecurity": {
-              "$path": "src/SourceCode/Core/ServerUtilities/NetworkSecurity.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/ServerUtilities/NetworkSecurity.luau"
+              }
             },
             "PlayersStates": {
-              "$path": "src/SourceCode/Core/ServerUtilities/PlayersStates.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/ServerUtilities/PlayersStates.luau"
+              }
             },
             "RngNumber": {
-              "$path": "src/SourceCode/Core/ServerUtilities/RngNumber.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/ServerUtilities/RngNumber.luau"
+              }
             },
             "TeleportToPlace": {
-              "$path": "src/SourceCode/Core/ServerUtilities/TeleportToPlace.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Core/ServerUtilities/TeleportToPlace.luau"
+              }
             }
           }
         },
         "Features": {
           "$className": "Folder",
+          "$ignoreUnknownInstances": false,
           "Afk": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "AfkServer": {
-              "$path": "src/SourceCode/Features/Afk/AfkServer.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Afk/AfkServer.luau"
+              }
             }
           },
           "Cmdr": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "CmdrExecutorServer": {
-              "$path": "src/SourceCode/Features/Cmdr/CmdrExecutorServer.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Cmdr/CmdrExecutorServer.luau"
+              }
             },
             "CmdrFunctionsServer": {
-              "$path": "src/SourceCode/Features/Cmdr/CmdrFunctionsServer.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Cmdr/CmdrFunctionsServer.luau"
+              }
             },
             "CmdrInit": {
-              "$path": "src/SourceCode/Features/Cmdr/CmdrInit.server.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Cmdr/CmdrInit.server.luau"
+              }
             }
           },
           "Leaderboard": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "LeaderboardServer": {
-              "$path": "src/SourceCode/Features/Leaderboard/LeaderboardServer.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Leaderboard/LeaderboardServer.luau"
+              }
             }
           },
           "Tutorial": {
             "$className": "Folder",
+            "$ignoreUnknownInstances": false,
             "TutorialServer": {
-              "$path": "src/SourceCode/Features/Tutorial/TutorialServer.luau"
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Tutorial/TutorialServer.luau"
+              }
             }
           }
         },
         "InitServices": {
-          "$path": "src/SourceCode/InitServices.server.luau"
+          "$ignoreUnknownInstances": false,
+          "$path": {
+            "optional": "src/SourceCode/InitServices.server.luau"
+          }
         }
       },
       "PlayerData": {
