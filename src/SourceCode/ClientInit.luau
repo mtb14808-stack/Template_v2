@@ -1,6 +1,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local networker = require(ReplicatedStorage.Packages.networker)
 local Animation = require(ReplicatedStorage.SourceCode.Core.Utilities.Animation)
+local Sound = require(ReplicatedStorage.SourceCode.Core.Utilities.Sound)
 
 local TargetFolder = ReplicatedStorage:WaitForChild("SourceCode"):WaitForChild("Features")
 
@@ -9,6 +10,7 @@ local ClientInit = {}
 ClientInit.ClientReady = networker.client.new("ClientReady", ClientInit)
 
 function ClientInit.InitClient()
+	Sound.Init()
 	if typeof(Animation.Init) == "function" then
 		local animSuccess, animErr = pcall(Animation.Init)
 		if not animSuccess then

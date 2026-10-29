@@ -41,44 +41,26 @@ local Colors = {
 
 local VERIFIED_ICON = ""
 local BASE_POSITION_Y = 0.12
-local FramLifeTime = 16
 
 local function GetColorByName(Name: string?): Color3
 	return Colors[Name or "Default"] or Colors.Default
 end
 
 return function(Props: Props)
-	local CurrentUnmountThread: thread? = nil
 	local localPlayer = Players.LocalPlayer
 
 	Vide.effect(function()
 		local CurrentTable = Props.AdminNotificationSource()
 
 		if #CurrentTable == 0 then
-			if not CurrentUnmountThread then
-				CurrentUnmountThread = task.delay(FramLifeTime, function()
-					Props.Mounted(false)
-					CurrentUnmountThread = nil
-				end)
-			end
-		else
-			if CurrentUnmountThread then
-				task.cancel(CurrentUnmountThread)
-				CurrentUnmountThread = nil
-			end
-		end
-	end)
-
-	Vide.cleanup(function()
-		if CurrentUnmountThread then
-			task.cancel(CurrentUnmountThread)
-			CurrentUnmountThread = nil
+			Props.Mounted(false)
 		end
 	end)
 
 	return Vide.show(Props.Mounted, function()
 		return Frame({
 			Name = "NotificationContainerLayout",
+			ZIndex = 30,
 			Size = UDim2.fromScale(1, 1),
 			BackgroundTransparency = 1,
 

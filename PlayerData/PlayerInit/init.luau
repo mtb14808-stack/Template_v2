@@ -10,9 +10,11 @@ local Data = require(ReplicatedStorage.SourceCode.Core.Configs.Data.Data)
 local DataTemplate = require(ReplicatedStorage.SourceCode.Core.Configs.Data.DataTemplate)
 local TutorialServer = require(ServerScriptService.SourceCode.Features.Tutorial.TutorialServer)
 local NetworkSecurity = require(ServerScriptService.SourceCode.Core.ServerUtilities.NetworkSecurity)
+local Ragdoll = require(ReplicatedStorage.SourceCode.Core.Utilities.Ragdoll)
 
 local PlayerData = {}
 local ActiveObservers = {}
+local RagdollCleanupConnection: RBXScriptConnection? = nil
 
 function PlayerData:OnClientReady(player: Player)
 	if not player or not player:IsDescendantOf(Players) then
@@ -122,6 +124,15 @@ local function Initialize(player: Player, data: DataTemplate.Template)
 end
 
 function PlayerData.Init()
+	if not RagdollCleanupConnection then
+		RagdollCleanupConnection = Players.PlayerRemoving:Connect(function(player: Player)
+			local character = player.Character
+			if character then
+				Ragdoll.Stop(character)
+			end
+		end)
+	end
+
 	warn("AGGIUNGERE TIPO RICORMPESE GRUPPO SE SI VUOLE CONE MENU CHE FA VEDERE ESITO COME STEAL AN EGGG ETC")
 	warn("CUSTOM PROMPT SCRIPT QUELLO SOLITO ACCERTARSI CHE NON SIA UNCOPYBLOCKE E ILLEGALE")
 	warn("RIFARE NOTIFICATAION CON SHADOW DIETRO O CHE STIA CON LO STILE DEL GIOCO")

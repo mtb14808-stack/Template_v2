@@ -1,9 +1,18 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Vide = require(ReplicatedStorage.Packages.Vide)
+local ApplyHover = require(script.Parent.Parent.Utils.ApplyHover)
 
 local create = Vide.create
 
 export type Props = {
+	UseHover: boolean?,
+	HoverMult: number?,
+	MouseEnterHover: boolean?,
+	MouseLeaveHover: boolean?,
+	MouseButton1DownHover: boolean?,
+	MouseButton1UpHover: boolean?,
+	MouseEnter: ((number, number) -> ())?,
+	MouseLeave: ((number, number) -> ())?,
 	CanvasSize: (UDim2 | () -> UDim2)?,
 	AutomaticCanvasSize: (Enum.AutomaticSize | () -> Enum.AutomaticSize)?,
 	CanvasPosition: (Vector2 | () -> Vector2)?,
@@ -39,5 +48,5 @@ return function(props: Props)
 	scrollingProps.Size = props.Size or UDim2.fromScale(1, 1)
 	scrollingProps.BackgroundTransparency = props.BackgroundTransparency or 1
 
-	return create("ScrollingFrame")(scrollingProps)
+	return create("ScrollingFrame")(ApplyHover(scrollingProps, props))
 end

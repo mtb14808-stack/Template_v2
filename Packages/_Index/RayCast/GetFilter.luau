@@ -1,6 +1,6 @@
 local GetFilter = {}
 
-function GetFilter.FilterAllPlayers()
+function GetFilter.FilterAllPlayers(): { Instance }
 	local Filter = {}
 	for _, Player in ipairs(game:GetService("Players"):GetPlayers()) do
 		if Player.Character then table.insert(Filter, Player.Character) end
@@ -8,16 +8,16 @@ function GetFilter.FilterAllPlayers()
 	return Filter
 end
 
-function GetFilter.FilterPlayer(PlayerName: string)
+function GetFilter.FilterPlayer(PlayerName: string): { Instance }
 	local Filter = {}
 	local Player = game:GetService("Players"):FindFirstChild(PlayerName)
 	if Player and Player.Character then table.insert(Filter, Player.Character) end
 	return Filter
 end
 
-function GetFilter.ByFolder(Folder: Instance) return (typeof(Folder) == "Instance" and Folder:IsA("Folder")) and { Folder } or {} end
+function GetFilter.ByFolder(Folder: Instance): { Instance } return (typeof(Folder) == "Instance" and Folder:IsA("Folder")) and { Folder } or {} end
 
-function GetFilter.CreateList(...)
+function GetFilter.CreateList(...: any): { Instance }
 	local FinalList = {}
 	local Args = { ... }
 

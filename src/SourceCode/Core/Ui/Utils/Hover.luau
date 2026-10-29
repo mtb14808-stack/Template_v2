@@ -11,6 +11,7 @@ export type HoverOptions = {
 	normalScale: number?,
 	period: number?,
 	damping: number?,
+	hoverMult: number?,
 	MouseEnter: boolean?,
 	MouseLeave: boolean?,
 	MouseButton1Down: boolean?,
@@ -22,6 +23,9 @@ return function(options: HoverOptions?)
 	local hoverScale = opts.hoverScale or 1.1
 	local pressScale = opts.pressScale or 0.95
 	local normalScale = opts.normalScale or 1.0
+	local hoverMult = math.max(0, opts.hoverMult or 1)
+	hoverScale = normalScale + (hoverScale - normalScale) * hoverMult
+	pressScale = math.max(0, normalScale + (pressScale - normalScale) * hoverMult)
 	if opts.hoverScale == nil and opts.pressScale == nil and opts.normalScale == nil then
 		opts.hoverScale = 1.05
 		opts.pressScale = 0.95

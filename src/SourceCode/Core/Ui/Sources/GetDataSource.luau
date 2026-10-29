@@ -1,17 +1,24 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Vide = require(ReplicatedStorage.Packages.Vide)
 local Data = require(ReplicatedStorage.SourceCode.Core.Configs.Data.Data)
+local DataTemplate = require(ReplicatedStorage.SourceCode.Core.Configs.Data.DataTemplate)
 
-local function GetDataSource(SourceName: string, MockValue: any?)
+export type DataName = keyof<DataTemplate.Template>
+export type DataValue<K> = index<DataTemplate.Template, K>
+export type DataSource<T> = Vide.Source<T>
+export type GetDataSource = (<K>(SourceName: K & DataName, MockValue: DataValue<K>?) -> DataSource<DataValue<K>>)
+	& (<T>(SourceName: string, MockValue: T) -> DataSource<T>)
+
+local function GetDataSource<T>(SourceName: string, MockValue: T?): DataSource<T>
 	local initialValue = if MockValue ~= nil then MockValue else Data.client[SourceName]()
-	local source = Vide.source(initialValue)
+	local ValueSource = Vide.source(initialValue)
 
 	if MockValue == nil then
-		local disconnect = Data.client[SourceName].Changed(function(newValue: any)
-			source(newValue)
+		local disconnect = Data.client[SourceName].Changed(function(newValue: any): ()
+			ValueSource(newValue)
 		end)
 
-		Vide.cleanup(function()
+		Vide.cleanup(function(): ()
 			if typeof(disconnect) == "function" then
 				disconnect()
 			elseif typeof(disconnect) == "table" and typeof(disconnect.Disconnect) == "function" then
@@ -22,7 +29,7 @@ local function GetDataSource(SourceName: string, MockValue: any?)
 		end)
 	end
 
-	return source
+	return ValueSource :: DataSource<T>
 end
 
-return GetDataSource
+return (GetDataSource :: any) :: GetDataSource

@@ -151,6 +151,9 @@
               },
               "UIStroke": {
                 "$path": "src/SourceCode/Core/Ui/Elements/UIStroke.luau"
+              },
+              "ViewportFrame": {
+                "$path": "src/SourceCode/Core/Ui/Elements/ViewportFrame.luau"
               }
             },
             "Sources": {
@@ -164,6 +167,9 @@
             },
             "Utils": {
               "$className": "Folder",
+              "ApplyHover": {
+                "$path": "src/SourceCode/Core/Ui/Utils/ApplyHover.luau"
+              },
               "FormatNumber": {
                 "$path": "src/SourceCode/Core/Ui/Utils/FormatNumber.luau"
               },
@@ -207,6 +213,9 @@
             "Number": {
               "$path": "src/SourceCode/Core/Utilities/Number.luau"
             },
+            "Ragdoll": {
+              "$path": "src/SourceCode/Core/Utilities/Ragdoll.luau"
+            },
             "RandomUtility": {
               "$path": "src/SourceCode/Core/Utilities/RandomUtility.luau"
             },
@@ -239,12 +248,18 @@
             "$className": "Folder",
             "Components": {
               "$className": "Folder",
+              "CustomButton": {
+                "$path": "src/SourceCode/Features/App/Components/CustomButton.luau"
+              },
               "Menu": {
                 "$path": "src/SourceCode/Features/App/Components/Menu.luau"
               },
               "SubMenu": {
                 "$path": "src/SourceCode/Features/App/Components/SubMenu.luau"
               }
+            },
+            "MenuLifecycle": {
+              "$path": "src/SourceCode/Features/App/MenuLifecycle.luau"
             },
             "RootMenu": {
               "$path": "src/SourceCode/Features/App/RootMenu.luau"

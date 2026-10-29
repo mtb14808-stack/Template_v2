@@ -1,6 +1,7 @@
 --!strict
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Vide = require(ReplicatedStorage.Packages.Vide)
+local ApplyHover = require(script.Parent.Parent.Utils.ApplyHover)
 local TextSizing = require(script.Parent.Parent.Utils.TextSizing)
 
 export type ImageAsset = {
@@ -50,6 +51,11 @@ return function(props: { [any]: any }, isButton: boolean, renderText: (any) -> I
 	end)
 
 	local textProps = table.clone(props)
+	textProps.UseHover = false
+	textProps.MouseEnter = nil
+	textProps.MouseLeave = nil
+	textProps.InputBegan = nil
+	textProps.InputEnded = nil
 	textProps.Prefix = nil
 	textProps.PrefixMult = nil
 	textProps.PrefixPadding = nil
@@ -74,13 +80,17 @@ return function(props: { [any]: any }, isButton: boolean, renderText: (any) -> I
 	textProps.UseFrameContainer = false
 	textProps.TextXAlignment = Enum.TextXAlignment.Left
 	textProps.Parent = nil
+	textProps.ZIndex = function()
+		return (read(props.ZIndex) or 2) + 1
+	end
 
 	local text = renderText(textProps) :: TextLabel
+	local foreground = (text:FindFirstChild("MainLabel") or text) :: TextLabel
 	text.ClipsDescendants = false
 	local function updateTextBounds()
-		textBounds(text.TextBounds)
+		textBounds(foreground.TextBounds)
 	end
-	local boundsConnection = text:GetPropertyChangedSignal("TextBounds"):Connect(updateTextBounds)
+	local boundsConnection = foreground:GetPropertyChangedSignal("TextBounds"):Connect(updateTextBounds)
 	Vide.cleanup(function()
 		boundsConnection:Disconnect()
 	end)
@@ -103,6 +113,10 @@ return function(props: { [any]: any }, isButton: boolean, renderText: (any) -> I
 		Rotation = props.Rotation or 0,
 		Parent = props.Parent,
 		ClipsDescendants = false,
+		MouseEnter = props.MouseEnter,
+		MouseLeave = props.MouseLeave,
+		InputBegan = props.InputBegan,
+		InputEnded = props.InputEnded,
 
 		create("ImageLabel")({
 			Name = "Prefix",
@@ -117,7 +131,9 @@ return function(props: { [any]: any }, isButton: boolean, renderText: (any) -> I
 				local g = geometry()
 				return UDim2.fromOffset(g.Width, g.Height)
 			end,
-			ZIndex = props.ZIndex or 3,
+			ZIndex = function()
+				return (read(props.ZIndex) or 2) + 2
+			end,
 		}),
 		text,
 	}
@@ -132,7 +148,7 @@ return function(props: { [any]: any }, isButton: boolean, renderText: (any) -> I
 		end
 	end
 
-	local root = create(if isButton then "TextButton" else "Frame")(rootProps) :: GuiObject
+	local root = create(if isButton then "TextButton" else "Frame")(ApplyHover(rootProps, props)) :: GuiObject
 	local function updateSize()
 		local scale = TextSizing.GetScale(root)
 		layoutScale(scale)

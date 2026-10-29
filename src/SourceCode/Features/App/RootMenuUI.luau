@@ -35,6 +35,8 @@ return function()
 		local success, result = pcall(rootComponent)
 		if success and result then
 			table.insert(renderedScreenRoots, result)
+		elseif not success then
+			warn("[RootMenuUI] Screen root mount failed: " .. tostring(result))
 		end
 	end
 
@@ -42,6 +44,8 @@ return function()
 		local success, result = pcall(rootComponent)
 		if success and result then
 			table.insert(renderedSurfaceRoots, result)
+		elseif not success then
+			warn("[RootMenuUI] Surface root mount failed: " .. tostring(result))
 		end
 	end
 
@@ -50,7 +54,7 @@ return function()
 			Name = "MainRoot",
 			ResetOnSpawn = false,
 			IgnoreGuiInset = true,
-			ZIndexBehavior = Enum.ZIndexBehavior.Global,
+			ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 			renderedScreenRoots,
 		}),
 		renderedSurfaceRoots,

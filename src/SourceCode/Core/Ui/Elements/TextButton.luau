@@ -1,6 +1,7 @@
 --!strict
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Vide = require(ReplicatedStorage.Packages.Vide)
+local ApplyHover = require(script.Parent.Parent.Utils.ApplyHover)
 local TextPrefix = require(script.Parent.TextPrefix)
 local TextLabel = require(script.Parent.TextLabel)
 local TextSizing = require(script.Parent.Parent.Utils.TextSizing)
@@ -8,6 +9,12 @@ local TextSizing = require(script.Parent.Parent.Utils.TextSizing)
 local create = Vide.create
 
 export type Props = {
+	UseHover: boolean?,
+	HoverMult: number?,
+	MouseEnterHover: boolean?,
+	MouseLeaveHover: boolean?,
+	MouseButton1DownHover: boolean?,
+	MouseButton1UpHover: boolean?,
 	Prefix: TextPrefix.Prefix?,
 	PrefixMult: (number | () -> number)?,
 	PrefixPadding: (number | () -> number)?,
@@ -172,7 +179,7 @@ return function(props: Props)
 			BackgroundColor3 = props.BackgroundColor3,
 			BorderSizePixel = props.BorderSizePixel or 0,
 			BorderColor3 = props.BorderColor3,
-			ZIndex = if useShadow then mainZIndex else 3,
+			ZIndex = if useShadow then mainZIndex else (props.ZIndex or 3),
 			LayoutOrder = props.LayoutOrder,
 			Visible = props.Visible,
 			AutomaticSize = props.AutomaticSize,
@@ -210,22 +217,41 @@ return function(props: Props)
 			MouseLeave = props.MouseLeave,
 		}
 
+		local foregroundProps: { [any]: any }? = nil
+		if shadowProps then
+			foregroundProps = table.clone(shadowProps)
+			foregroundProps.Name = "MainLabel"
+			foregroundProps.Position = UDim2.fromScale(0.5, 0.5)
+			foregroundProps.ZIndex = mainZIndex
+			foregroundProps.TextColor3 = props.TextColor3 or Color3.new(1, 1, 1)
+			foregroundProps.TextStrokeColor3 = props.TextStrokeColor3
+			foregroundProps.TextStrokeTransparency = props.TextStrokeTransparency
+			directProps.Text = ""
+			directProps.ZIndex = props.ZIndex or 2
+			for key in pairs(directProps) do
+				if typeof(key) == "number" then
+					directProps[key] = nil
+				end
+			end
+		end
+
 		for _, stroke in ipairs(strokes) do
 			if shadowProps then
 				table.insert(shadowProps, stroke:Clone())
 			end
-			table.insert(directProps, stroke)
+			table.insert(foregroundProps or directProps, stroke)
 		end
 
-		if shadowProps then
+		if shadowProps and foregroundProps then
 			table.insert(directProps, create("TextLabel")(shadowProps))
+			table.insert(directProps, create("TextLabel")(foregroundProps))
 		end
 
 		for _, child in ipairs(frameChildren) do
 			table.insert(directProps, child)
 		end
 
-		return create("TextButton")(directProps)
+		return create("TextButton")(ApplyHover(directProps, props))
 	end
 
 	local mainProps: { [any]: any } = {
@@ -234,7 +260,7 @@ return function(props: Props)
 		Position = UDim2.fromScale(0.5, 0.5),
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		BackgroundTransparency = 1,
-		ZIndex = if useShadow then mainZIndex else 3,
+		ZIndex = if useShadow then mainZIndex else (props.ZIndex or 3),
 
 		Text = props.Text,
 		TextColor3 = props.TextColor3 or Color3.new(1, 1, 1),
@@ -284,7 +310,7 @@ return function(props: Props)
 		BackgroundColor3 = props.BackgroundColor3,
 		BorderSizePixel = props.BorderSizePixel or 0,
 		BorderColor3 = props.BorderColor3,
-		ZIndex = props.ZIndex,
+		ZIndex = props.ZIndex or 2,
 		LayoutOrder = props.LayoutOrder,
 		Visible = props.Visible,
 		AutomaticSize = props.AutomaticSize,
@@ -301,5 +327,5 @@ return function(props: Props)
 		table.insert(frameProps, child)
 	end
 
-	return create("Frame")(frameProps)
+	return create("Frame")(ApplyHover(frameProps, props))
 end

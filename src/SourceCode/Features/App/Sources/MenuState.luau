@@ -29,7 +29,7 @@ local currentTargetFov = DEFAULT_FOV
 local isBlurActive = false
 local isFovActive = false
 
-local AlwaysMountedMenus: { [string]: boolean } = {}
+local AlwaysMountedMenus: { [string]: number } = {}
 
 local TWEEN_INFO = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
@@ -92,15 +92,22 @@ if LocalPlayer then
 	end)
 end
 
-local function registerAlwaysMounted(menuId: string)
-	AlwaysMountedMenus[menuId] = true
+local function registerAlwaysMounted(menuId: string): () -> ()
+	AlwaysMountedMenus[menuId] = (AlwaysMountedMenus[menuId] or 0) + 1
+	local released = false
+	return function()
+		if released then return end
+		released = true
+		local remaining = (AlwaysMountedMenus[menuId] or 1) - 1
+		AlwaysMountedMenus[menuId] = if remaining > 0 then remaining else nil
+	end
 end
 
 local function isAlwaysMounted(menuId: string?): boolean
 	if not menuId then
 		return false
 	end
-	return AlwaysMountedMenus[menuId] == true
+	return (AlwaysMountedMenus[menuId] or 0) > 0
 end
 
 local function DisableMenusHud()

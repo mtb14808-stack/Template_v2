@@ -19,66 +19,63 @@ export type Args = {
 }
 
 return function(Args: Args)
-	return Frame({
-		Name = "VignetteContainer",
-		Size = UDim2.fromScale(1, 1),
-		Position = UDim2.fromScale(0.5, 0.5),
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		BackgroundTransparency = 1,
-		ZIndex = 50,
+	return Vide.show(Args.IsMounted, function()
+		local rotationSource = Vide.source(0)
+		local internalColor3 = Vide.source(Color3.new(0, 0, 0))
 
-		Visible = function()
-			return Args.IsMounted()
-		end,
-		Vide.show(Args.IsMounted, function()
-			local rotationSource = Vide.source(0)
-			local internalColor3 = Vide.source(Color3.new(0, 0, 0))
+		local transparencyGoal = Vide.derive(function()
+			return if Args.State() then Args.Transparency() else 1
+		end)
 
-			local transparencyGoal = Vide.derive(function()
-				return if Args.State() then Args.Transparency() else 1
-			end)
+		local springTransparency, Setting = Vide.spring(transparencyGoal, 0.45, 1)
 
-			local springTransparency, Setting = Vide.spring(transparencyGoal, 0.45, 1)
+		Setting({ position = 1 })
 
-			Setting({ position = 1 })
+		Vide.effect(function()
+			local currentColor = Args.Color()
+			if typeof(currentColor) == "Color3" then
+				internalColor3(currentColor)
+			end
+		end)
 
-			Vide.effect(function()
-				local currentColor = Args.Color()
-				if typeof(currentColor) == "Color3" then
-					internalColor3(currentColor)
-				end
-			end)
+		local springColor = Vide.spring(internalColor3, 0.4, 1)
 
-			local springColor = Vide.spring(internalColor3, 0.4, 1)
+		local gradientColor = Vide.derive(function(): ColorSequence
+			local rawColor = Args.Color()
+			if typeof(rawColor) == "ColorSequence" then
+				return rawColor
+			else
+				return ColorSequence.new(springColor())
+			end
+		end)
 
-			local gradientColor = Vide.derive(function(): ColorSequence
-				local rawColor = Args.Color()
-				if typeof(rawColor) == "ColorSequence" then
-					return rawColor
-				else
-					return ColorSequence.new(springColor())
-				end
-			end)
+		Vide.effect(function()
+			if not Args.UseRotation() then
+				rotationSource(0)
+				return
+			end
 
-			Vide.effect(function()
-				if not Args.UseRotation() then
-					rotationSource(0)
+			local conn = RunService.Heartbeat:Connect(function(dt: number)
+				if not Args.State() and springTransparency() >= 0.995 then
 					return
 				end
-
-				local conn = RunService.Heartbeat:Connect(function(dt: number)
-					if not Args.State() and springTransparency() >= 0.995 then
-						return
-					end
-					rotationSource((rotationSource() + dt * 30 * Args.RotationSpeed()) % 360)
-				end)
-
-				Vide.cleanup(function()
-					conn:Disconnect()
-				end)
+				rotationSource((rotationSource() + dt * 30 * Args.RotationSpeed()) % 360)
 			end)
 
-			return ImageLabel({
+			Vide.cleanup(function()
+				conn:Disconnect()
+			end)
+		end)
+
+		return Frame({
+			Name = "VignetteContainer",
+			Size = UDim2.fromScale(1, 1),
+			Position = UDim2.fromScale(0.5, 0.5),
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			BackgroundTransparency = 1,
+			ZIndex = 1,
+
+			ImageLabel({
 				Name = "Vignette",
 				Size = UDim2.fromScale(1, 1),
 				Position = UDim2.fromScale(0.5, 0.5),
@@ -95,7 +92,7 @@ return function(Args: Args)
 						return NumberSequence.new(t)
 					end,
 				}),
-			})
-		end),
-	})
+			}),
+		})
+	end)
 end

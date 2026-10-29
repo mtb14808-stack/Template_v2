@@ -5,10 +5,7 @@ return {
 	[1] = {
 		Text = "Collect The Food",
 		TargetParent = function()
-			local PLayerGui = Player:WaitForChild("PlayerGui")
-			local MainRoot = PLayerGui:WaitForChild("MainRoot")
-			local LeftBar = MainRoot:WaitForChild("TestContainer")
-			return LeftBar
+			return nil
 		end,
 	},
 }

@@ -1,9 +1,18 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Vide = require(ReplicatedStorage.Packages.Vide)
+local ApplyHover = require(script.Parent.Parent.Utils.ApplyHover)
 
 local create = Vide.create
 
 export type Props = {
+	UseHover: boolean?,
+	HoverMult: number?,
+	MouseEnterHover: boolean?,
+	MouseLeaveHover: boolean?,
+	MouseButton1DownHover: boolean?,
+	MouseButton1UpHover: boolean?,
+	MouseEnter: ((number, number) -> ())?,
+	MouseLeave: ((number, number) -> ())?,
 	Image: (string | () -> string)?,
 	ImageColor3: (Color3 | () -> Color3)?,
 	ImageTransparency: (number | () -> number)?,
@@ -37,5 +46,5 @@ return function(props: Props)
 	imageProps.Size = props.Size or UDim2.fromScale(1, 1)
 	imageProps.BackgroundTransparency = props.BackgroundTransparency or 1
 
-	return create("ImageLabel")(imageProps)
+	return create("ImageLabel")(ApplyHover(imageProps, props))
 end

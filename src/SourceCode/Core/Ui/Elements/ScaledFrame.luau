@@ -1,17 +1,53 @@
 --!strict
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Vide = require(ReplicatedStorage.Packages.Vide)
+local ApplyHover = require(script.Parent.Parent.Utils.ApplyHover)
 local ViewPortSizeSource = require(ReplicatedStorage.SourceCode.Core.Ui.Sources.ViewPortSizeSource)
 
 local BASE_RESOLUTION = Vector2.new(1920, 1080)
 
 export type Props = {
+	Name: (string | () -> string)?,
+	Parent: (Instance | () -> Instance?)?,
+	UseHover: boolean?,
+	HoverMult: number?,
+	MouseEnterHover: boolean?,
+	MouseLeaveHover: boolean?,
+	MouseButton1DownHover: boolean?,
+	MouseButton1UpHover: boolean?,
+	MouseEnter: ((number, number) -> ())?,
+	MouseLeave: ((number, number) -> ())?,
+	InputBegan: ((InputObject) -> ())?,
+	InputChanged: ((InputObject) -> ())?,
+	InputEnded: ((InputObject) -> ())?,
+	SelectionGained: (() -> ())?,
+	SelectionLost: (() -> ())?,
+	Active: (boolean | () -> boolean)?,
+	Interactable: (boolean | () -> boolean)?,
+	Selectable: (boolean | () -> boolean)?,
+	SelectionOrder: (number | () -> number)?,
+	Size: (UDim2 | () -> UDim2)?,
+	Position: (UDim2 | () -> UDim2)?,
+	AnchorPoint: (Vector2 | () -> Vector2)?,
+	Rotation: (number | () -> number)?,
+	BackgroundTransparency: (number | () -> number)?,
+	BackgroundColor3: (Color3 | () -> Color3)?,
+	BorderSizePixel: (number | () -> number)?,
+	BorderColor3: (Color3 | () -> Color3)?,
+	BorderMode: (Enum.BorderMode | () -> Enum.BorderMode)?,
+	ZIndex: (number | () -> number)?,
+	LayoutOrder: (number | () -> number)?,
+	Visible: (boolean | () -> boolean)?,
+	AutomaticSize: (Enum.AutomaticSize | () -> Enum.AutomaticSize)?,
+	SizeConstraint: (Enum.SizeConstraint | () -> Enum.SizeConstraint)?,
+	ClipsDescendants: (boolean | () -> boolean)?,
+	Style: (Enum.FrameStyle | () -> Enum.FrameStyle)?,
 	MinSize: Vector2?,
 	Children: any?,
 	[any]: any,
 }
 
-return function(Props: Props)
+return function(Props: Props): Frame
 	local minSize = Props.MinSize or Vector2.zero
 
 	local frameProps: { [any]: any } = {}
@@ -67,5 +103,5 @@ return function(Props: Props)
 	frameProps.Position = frameProps.Position or UDim2.fromScale(0.5, 0.5)
 	frameProps.AnchorPoint = frameProps.AnchorPoint or Vector2.new(0.5, 0.5)
 	frameProps.BackgroundTransparency = frameProps.BackgroundTransparency or 1
-	return Vide.create("Frame")(frameProps)
+	return Vide.create("Frame")(ApplyHover(frameProps, Props))
 end

@@ -5,9 +5,8 @@ local Workspace = game:GetService("Workspace")
 local networker = require(ReplicatedStorage.Packages.networker)
 local LeaderboardSources = require(ReplicatedStorage.SourceCode.Features.Leaderboard.UI.Sources.LeaderboardSources)
 local Animation = require(ReplicatedStorage.SourceCode.Core.Utilities.Animation)
-local FireWork = require(ReplicatedStorage.SourceCode.Core.Utilities.FireWork)
 
-local LeadBoardTemplate = ReplicatedStorage.Assets.Templates.Leadrboard.LeaderboardTemplate
+local LeaderboardTemplates = ReplicatedStorage.Assets.Templates.Leadrboard
 local CurrencyLearboard: Folder = ReplicatedStorage.Assets.Models.CurrencyLearboard
 local Rank = ReplicatedStorage.Assets.Templates.Leadrboard.Rank
 
@@ -85,6 +84,18 @@ function LeaderboardClient:ProcessOrderedData()
 end
 
 local function CreateCurrencyLead(Name: string)
+	local TemplateName = Name .. "_Leaderboard"
+	local Template = LeaderboardTemplates:FindFirstChild(TemplateName)
+	if not Template or not Template:IsA("Model") then
+		warn("Couldn't Find Leaderboard Model: " .. LeaderboardTemplates:GetFullName() .. "." .. TemplateName)
+		return nil
+	end
+	local TemplateMainPart = Template:FindFirstChild("MainPart")
+	if not TemplateMainPart or not TemplateMainPart:IsA("BasePart") then
+		warn("Missing MainPart in Leaderboard Model: " .. TemplateName)
+		return nil
+	end
+
 	local LeaderboardsFolder = Workspace:WaitForChild("Leaderboards", 10) :: Folder?
 	if not LeaderboardsFolder then
 		warn("Couldn't Find Leaderboards Folder")
@@ -93,17 +104,21 @@ local function CreateCurrencyLead(Name: string)
 
 	local ExistingBoard = LeaderboardsFolder:FindFirstChild(Name)
 	if ExistingBoard then
-		ExistingBoard:Destroy()
+		if ExistingBoard:IsA("Model") then
+			return ExistingBoard
+		end
+		warn("Expected Leaderboard Model: " .. ExistingBoard:GetFullName())
+		return nil
 	end
 
-	local Lead = LeadBoardTemplate:Clone()
+	local Lead = Template:Clone()
 	Lead.Name = Name
-	Lead.Parent = LeaderboardsFolder
 
 	local CFramePart = LeaderboardsFolder:WaitForChild(Name .. "_Pivot", 5) :: BasePart?
 	if CFramePart then
 		Lead:PivotTo(CFramePart.CFrame)
 	end
+	Lead.Parent = LeaderboardsFolder
 
 	return Lead
 end
@@ -162,6 +177,19 @@ function LeaderboardClient:SetPodiums()
 
 		local Podium: Model = RawPodium:Clone()
 		Podium.Name = "Podium"
+		local Root = Podium:FindFirstChild("HumanoidRootPart", true) or Podium.PrimaryPart or Podium:FindFirstChildWhichIsA("BasePart", true)
+		if not Root or not Root:IsA("BasePart") then
+			Podium:Destroy()
+			warn("Missing root part in podium: " .. CurrencyName)
+			continue
+		end
+		Podium.PrimaryPart = Root
+		Root.Anchored = true
+		local Humanoid = Podium:FindFirstChildOfClass("Humanoid")
+		if Humanoid then
+			Humanoid.EvaluateStateMachine = false
+			Humanoid.AutoRotate = false
+		end
 
 		local Head = Podium:FindFirstChild("Head")
 		local PodiumRankDisplay = Rank:Clone()
@@ -200,6 +228,17 @@ function LeaderboardClient:SetPodiums()
 		end
 
 		Podium.Parent = LeaderBoardModel
+		if Humanoid then
+			Humanoid:ChangeState(Enum.HumanoidStateType.Physics)
+		end
+		for _, Part in Podium:GetDescendants() do
+			if Part:IsA("BasePart") then
+				Part.Anchored = Part == Root
+				Part.CanCollide = false
+				Part.CanTouch = false
+				Part.CanQuery = false
+			end
+		end
 	end
 end
 

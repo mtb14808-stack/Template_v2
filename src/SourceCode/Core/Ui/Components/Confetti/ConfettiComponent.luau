@@ -2,6 +2,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Vide = require(ReplicatedStorage.Packages.Vide)
 local Frame = require(ReplicatedStorage.SourceCode.Core.Ui.Elements.Frame)
+local TextSizing = require(ReplicatedStorage.SourceCode.Core.Ui.Utils.TextSizing)
+local ViewPortSizeSource = require(ReplicatedStorage.SourceCode.Core.Ui.Sources.ViewPortSizeSource)
 
 export type ComponentArgs = {
 	Trigger: () -> number,
@@ -161,82 +163,107 @@ return function(Args: ComponentArgs)
 		end
 	end)
 
-	local PhysicsLoop = RunService.Heartbeat:Connect(function(delta: number)
-		local snapshot = VisualNodes()
-		if #snapshot == 0 then
-			return
-		end
-
-		local nextState = table.create(#snapshot)
-		local aerodynamicDrag = 1.4
-		local rotationalFriction = 0.95
-
-		for _, item in snapshot do
-			local updatedAge = item.timeActive + delta
-			if updatedAge >= item.life then
-				continue
-			end
-
-			local driftAmount = math.sin(item.timeActive * item.oscillationFreq + item.oscillationOffset)
-				* item.oscillationScale
-			local slowedVel = item.momentum * (1 - aerodynamicDrag * delta)
-			local finalVel = slowedVel + item.weight * delta
-			local posX = item.pos.X + (finalVel.X + driftAmount) * delta
-			local posY = item.pos.Y + finalVel.Y * delta
-			local adjustedSpin = item.spinRate * (1 - rotationalFriction * delta)
-
-			table.insert(nextState, {
-				uid = item.uid,
-				timeActive = updatedAge,
-				life = item.life,
-				pos = Vector2.new(posX, posY),
-				momentum = finalVel,
-				weight = item.weight,
-				angle = item.angle + adjustedSpin * delta,
-				spinRate = adjustedSpin,
-				scale = item.scale,
-				tint = item.tint,
-				oscillationOffset = item.oscillationOffset,
-				oscillationFreq = item.oscillationFreq,
-				oscillationScale = item.oscillationScale,
-			})
-		end
-
-		VisualNodes(nextState)
-	end)
-
 	Vide.cleanup(function()
-		PhysicsLoop:Disconnect()
+		AnimationCycleTracker += 1
 		VisualNodes({})
 	end)
 
-	return Frame({
-		ZIndex = Args.ZIndex or 10,
-		Name = "EffectsLayer_Confetti",
-		Visible = function()
-			return #VisualNodes() > 0
-		end,
+	return Vide.show(function()
+		return #VisualNodes() > 0
+	end, function()
+		local LayerScaleSource = Vide.source(1)
+		local ParticleScale = Vide.derive(function()
+			local viewport = ViewPortSizeSource()
+			local scale = math.min(viewport.X / 1920, viewport.Y / 1080)
+			return scale / math.max(LayerScaleSource(), 0.0001)
+		end)
 
-		Vide.values(VisualNodes, function(NodeItem)
-			return Frame({
-				Name = function()
-					return "Node_" .. tostring(NodeItem.uid)
-				end,
-				Visible = true,
-				BackgroundTransparency = 0,
-				Position = function()
-					return UDim2.fromScale(NodeItem.pos.X, NodeItem.pos.Y)
-				end,
-				Size = function()
-					return UDim2.fromOffset(NodeItem.scale.X, NodeItem.scale.Y)
-				end,
-				Rotation = function()
-					return NodeItem.angle
-				end,
-				BackgroundColor3 = function()
-					return NodeItem.tint
-				end,
-			})
-		end),
-	})
+		local PhysicsLoop = RunService.Heartbeat:Connect(function(delta: number)
+			local snapshot = VisualNodes()
+			if #snapshot == 0 then
+				return
+			end
+
+			local nextState = table.create(#snapshot)
+			local aerodynamicDrag = 1.4
+			local rotationalFriction = 0.95
+
+			for _, item in snapshot do
+				local updatedAge = item.timeActive + delta
+				if updatedAge >= item.life then
+					continue
+				end
+
+				local driftAmount = math.sin(item.timeActive * item.oscillationFreq + item.oscillationOffset)
+					* item.oscillationScale
+				local slowedVel = item.momentum * (1 - aerodynamicDrag * delta)
+				local finalVel = slowedVel + item.weight * delta
+				local posX = item.pos.X + (finalVel.X + driftAmount) * delta
+				local posY = item.pos.Y + finalVel.Y * delta
+				local adjustedSpin = item.spinRate * (1 - rotationalFriction * delta)
+
+				table.insert(nextState, {
+					uid = item.uid,
+					timeActive = updatedAge,
+					life = item.life,
+					pos = Vector2.new(posX, posY),
+					momentum = finalVel,
+					weight = item.weight,
+					angle = item.angle + adjustedSpin * delta,
+					spinRate = adjustedSpin,
+					scale = item.scale,
+					tint = item.tint,
+					oscillationOffset = item.oscillationOffset,
+					oscillationFreq = item.oscillationFreq,
+					oscillationScale = item.oscillationScale,
+				})
+			end
+
+			VisualNodes(nextState)
+		end)
+
+		Vide.cleanup(function()
+			PhysicsLoop:Disconnect()
+		end)
+
+		return Frame({
+			ZIndex = Args.ZIndex or 10,
+			Name = "EffectsLayer_Confetti",
+			Vide.action(function(instance: Frame)
+				local function refresh()
+					LayerScaleSource(TextSizing.GetScale(instance))
+				end
+				local sizeConnection = instance:GetPropertyChangedSignal("AbsoluteSize"):Connect(refresh)
+				local ancestryConnection = instance.AncestryChanged:Connect(refresh)
+				Vide.cleanup(function()
+					sizeConnection:Disconnect()
+					ancestryConnection:Disconnect()
+				end)
+				refresh()
+			end),
+
+			Vide.values(VisualNodes, function(NodeItem)
+				return Frame({
+					Name = function()
+						return "Node_" .. tostring(NodeItem.uid)
+					end,
+					Visible = true,
+					BackgroundTransparency = 0,
+					Position = function()
+						return UDim2.fromScale(NodeItem.pos.X, NodeItem.pos.Y)
+					end,
+					Size = function()
+						local scale = ParticleScale()
+						return UDim2.fromOffset(NodeItem.scale.X * scale, NodeItem.scale.Y * scale)
+					end,
+					Rotation = function()
+						return NodeItem.angle
+					end,
+					BackgroundColor3 = function()
+						return NodeItem.tint
+					end,
+				})
+			end),
+		})
+	end)
 end

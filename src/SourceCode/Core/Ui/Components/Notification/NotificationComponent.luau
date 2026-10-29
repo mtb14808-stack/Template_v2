@@ -57,122 +57,123 @@ local function GetDataByNotifcationtype(Type: string)
 end
 
 return function(Args: Args)
-	return ScaledFrame({
-		Name = "NotificationsFrame",
-		ZIndex = 10,
-		Size = UDim2.fromOffset(1000, 90),
-		Position = UDim2.fromScale(0.5, 0.2),
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		BackgroundTransparency = 1,
+	return Vide.show(function()
+		return #Args.Notifications() > 0
+	end, function()
+		return ScaledFrame({
+			Name = "NotificationsFrame",
+			ZIndex = 20,
+			Size = UDim2.fromOffset(1000, 90),
+			Position = UDim2.fromScale(0.5, 0.2),
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			BackgroundTransparency = 1,
 
-		Visible = function()
-			return #Args.Notifications() > 0
-		end,
 
-		Vide.values(Args.Notifications, function(data: NotificationData, indexSource: () -> number)
-			local dismissed = Vide.source(false)
-			local removedFromArray = false
-			local timerThread: thread? = nil
+			Vide.values(Args.Notifications, function(data: NotificationData, indexSource: () -> number)
+				local dismissed = Vide.source(false)
+				local removedFromArray = false
+				local timerThread: thread? = nil
 
-			local function startTimer()
-				if timerThread then
-					task.cancel(timerThread)
-				end
-				timerThread = task.delay(data.Duration, function()
-					dismissed(true)
-				end)
-			end
-
-			Vide.effect(function()
-				local _ = data.ResetTimer()
-				startTimer()
-			end)
-
-			Vide.effect(function()
-				if Args.AdminNotification() == true then
+				local function startTimer()
 					if timerThread then
 						task.cancel(timerThread)
 					end
-					dismissed(true)
-				end
-			end)
-
-			Vide.effect(function()
-				if dismissed() and not removedFromArray then
-					removedFromArray = true
-					task.delay(springDuration, function()
-						local currentTable = table.clone(Args.Notifications())
-						for i, v in ipairs(currentTable) do
-							if v.Id == data.Id then
-								table.remove(currentTable, i)
-								break
-							end
-						end
-						Args.Notifications(currentTable)
+					timerThread = task.delay(data.Duration, function()
+						dismissed(true)
 					end)
 				end
-			end)
 
-			Vide.cleanup(function()
-				if timerThread then
-					task.cancel(timerThread)
-				end
-			end)
+				Vide.effect(function()
+					local _ = data.ResetTimer()
+					startTimer()
+				end)
 
-			local SpringScale = Spring.NormalSpring(function()
-				return dismissed() == false and 1 or 0
-			end, 0, springDuration, 1)
+				Vide.effect(function()
+					if Args.AdminNotification() == true then
+						if timerThread then
+							task.cancel(timerThread)
+						end
+						dismissed(true)
+					end
+				end)
 
-			local SpringY = Spring.NormalSpring(function()
-				local currentIndex = indexSource()
-				if Direction == "Up" then
-					return -((currentIndex - 1) * NotificationSpacing)
-				else
-					return (currentIndex - 1) * NotificationSpacing
-				end
-			end, 0, springDuration, 0.7)
+				Vide.effect(function()
+					if dismissed() and not removedFromArray then
+						removedFromArray = true
+						task.delay(springDuration, function()
+							local currentTable = table.clone(Args.Notifications())
+							for i, v in ipairs(currentTable) do
+								if v.Id == data.Id then
+									table.remove(currentTable, i)
+									break
+								end
+							end
+							Args.Notifications(currentTable)
+						end)
+					end
+				end)
 
-			local frame = Frame({
-				Size = UDim2.fromScale(1, 1),
-				BackgroundTransparency = 1,
-				Position = function()
-					return UDim2.fromOffset(500, 35 + SpringY())
-				end,
+				Vide.cleanup(function()
+					if timerThread then
+						task.cancel(timerThread)
+					end
+				end)
 
-				Frame({
-					Vide.create("UIScale")({
-						Scale = function()
-							return SpringScale()
-						end,
-					}),
+				local SpringScale = Spring.NormalSpring(function()
+					return dismissed() == false and 1 or 0
+				end, 0, springDuration, 1)
+
+				local SpringY = Spring.NormalSpring(function()
+					local currentIndex = indexSource()
+					if Direction == "Up" then
+						return -((currentIndex - 1) * NotificationSpacing)
+					else
+						return (currentIndex - 1) * NotificationSpacing
+					end
+				end, 0, springDuration, 0.7)
+
+				local frame = Frame({
 					Size = UDim2.fromScale(1, 1),
-					BackgroundTransparency = 0,
-					UIGradient({
-						Color = ColorSequence.new(Color3.new(0, 0, 0)),
-						Transparency = NumberSequence.new({
-							NumberSequenceKeypoint.new(0, 1),
-							NumberSequenceKeypoint.new(0.21, 0.7),
-							NumberSequenceKeypoint.new(0.79, 0.7),
-							NumberSequenceKeypoint.new(1, 1),
-						}),
-					}),
-					TextLabel({
-						Name = "Notification_" .. data.Id,
-						Text = function()
-							return data.Text()
-						end,
-						BackgroundTransparency = 1,
-						Size = UDim2.fromScale(0.85, 0.9),
-						UseShadow = false,
-						UIStroke({ Thickness = 4 }),
-						UIGradient({
-							Color = GetDataByNotifcationtype(data.Type).GradientColor,
-						}),
-					}),
-				}),
-			})
+					BackgroundTransparency = 1,
+					Position = function()
+						return UDim2.fromOffset(500, 35 + SpringY())
+					end,
 
-			return frame
-		end),
-	})
+					Frame({
+						Vide.create("UIScale")({
+							Scale = function()
+								return SpringScale()
+							end,
+						}),
+						Size = UDim2.fromScale(1, 1),
+						BackgroundTransparency = 0,
+						UIGradient({
+							Color = ColorSequence.new(Color3.new(0, 0, 0)),
+							Transparency = NumberSequence.new({
+								NumberSequenceKeypoint.new(0, 1),
+								NumberSequenceKeypoint.new(0.21, 0.7),
+								NumberSequenceKeypoint.new(0.79, 0.7),
+								NumberSequenceKeypoint.new(1, 1),
+							}),
+						}),
+						TextLabel({
+							Name = "Notification_" .. data.Id,
+							Text = function()
+								return data.Text()
+							end,
+							BackgroundTransparency = 1,
+							Size = UDim2.fromScale(0.85, 0.9),
+							UseShadow = false,
+							UIStroke({ Thickness = 4 }),
+							UIGradient({
+								Color = GetDataByNotifcationtype(data.Type).GradientColor,
+							}),
+						}),
+					}),
+				})
+
+				return frame
+			end),
+		})
+	end)
 end

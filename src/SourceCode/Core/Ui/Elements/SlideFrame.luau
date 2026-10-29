@@ -15,6 +15,14 @@ local function IsUDim2Close(a: UDim2, b: UDim2, eps: number?): boolean
 end
 
 export type SlideFrameProps = {
+	UseHover: boolean?,
+	HoverMult: number?,
+	MouseEnterHover: boolean?,
+	MouseLeaveHover: boolean?,
+	MouseButton1DownHover: boolean?,
+	MouseButton1UpHover: boolean?,
+	MouseEnter: ((number, number) -> ())?,
+	MouseLeave: ((number, number) -> ())?,
 	Shown: (() -> boolean)?,
 	OnScreenPosition: UDim2?,
 	OffScreenPosition: UDim2?,
