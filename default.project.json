@@ -1,5 +1,6 @@
 {
   "name": "Template",
+  "servePort": 34872,
   "tree": {
     "$className": "DataModel",
     "ReplicatedStorage": {

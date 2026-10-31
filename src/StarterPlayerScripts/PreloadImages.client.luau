@@ -14,9 +14,11 @@ pcall(function(): ()
 
 	for _, registry in { PngIds, CustomButtonThemes } do
 		for _, asset in registry do
+			if asset.PreLoad ~= true then continue end
 			local id = asset.Image or asset.ImageId
-			if asset.PreLoad == true and type(id) == "string" and id ~= "" and not seen[id] then
-				seen[id] = true
+			if type(id) ~= "string" or id == "" or seen[id] then continue end
+			seen[id] = true
+			if ContentProvider:GetAssetFetchStatus(id) ~= Enum.AssetFetchStatus.Success then
 				table.insert(images, id)
 			end
 		end

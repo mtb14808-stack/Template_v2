@@ -26,10 +26,6 @@ function MonetizationClient:Init()
 	)
 	self.ProductRequest = networker.client.new("Product_Request", self)
 	self.BuyRequested = networker.client.new("Buy_Requested", self)
-	task.defer(function()
-		task.wait(2)
-		self:PromptGamePassRequest("X2Cash")
-	end)
 end
 
 function MonetizationClient:OnPurchasedSucces()
