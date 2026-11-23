@@ -84,14 +84,13 @@ return function(props: Props)
 	local frameChildren: { [any]: any } = {}
 	local strokes: { UIStroke } = {}
 
-	if typeof(props.Thickness) == "number" then
-		table.insert(strokes, create("UIStroke")({
-			Thickness = props.Thickness,
-		}))
-	end
+	local hasTextStroke = false
 
 	local function processChild(child: any)
 		if typeof(child) == "Instance" and child:IsA("UIStroke") then
+			if child.ApplyStrokeMode == Enum.ApplyStrokeMode.Contextual then
+				hasTextStroke = true
+			end
 			table.insert(strokes, child)
 		else
 			table.insert(frameChildren, child)
@@ -112,6 +111,15 @@ return function(props: Props)
 		else
 			processChild(props.Children)
 		end
+	end
+
+	local automaticStroke: UIStroke?
+	if props.Thickness ~= nil or not hasTextStroke then
+		automaticStroke = create("UIStroke")({
+			Thickness = props.Thickness or 4,
+			Color = props.TextStrokeColor3,
+		})
+		table.insert(strokes, automaticStroke :: UIStroke)
 	end
 
 	local function getBaseZIndex(): number
@@ -237,7 +245,11 @@ return function(props: Props)
 
 		for _, stroke in ipairs(strokes) do
 			if shadowProps then
-				table.insert(shadowProps, stroke:Clone())
+				local shadowStroke = stroke:Clone()
+				if stroke == automaticStroke and shadowStroke:IsA("UIStroke") then
+					shadowStroke.Color = Color3.new(0, 0, 0)
+				end
+				table.insert(shadowProps, shadowStroke)
 			end
 			table.insert(foregroundProps or directProps, stroke)
 		end
@@ -296,7 +308,11 @@ return function(props: Props)
 
 	for _, stroke in ipairs(strokes) do
 		if shadowProps then
-			table.insert(shadowProps, stroke:Clone())
+			local shadowStroke = stroke:Clone()
+			if stroke == automaticStroke and shadowStroke:IsA("UIStroke") then
+				shadowStroke.Color = Color3.new(0, 0, 0)
+			end
+			table.insert(shadowProps, shadowStroke)
 		end
 		table.insert(mainProps, stroke)
 	end

@@ -106,6 +106,8 @@ export type Defaults = {
 	HeaderSize: UDim2,
 }
 
+local MenuMult = 1
+
 local DefaultLayout: Defaults = {
 	Size = UDim2.fromOffset(1322, 773),
 	HeaderPosition = UDim2.fromScale(0.15, 0.02),
@@ -253,8 +255,9 @@ return function(props: Props, layout: Defaults?): Frame
 	forwarded.Shown = shown
 	forwarded.MinSize = props.MinSize
 	forwarded.Size = props.Size or preset.Size
+	forwarded.ScaleMult = MenuMult
 	forwarded.AnchorPoint = props.AnchorPoint or Vector2.new(0.5, 0.5)
-	forwarded.OnScreenPosition = props.OnScreenPosition or UDim2.fromScale(0.5, 0.545)
+	forwarded.OnScreenPosition = props.OnScreenPosition or UDim2.fromScale(0.5, 0.5)
 	forwarded.OffScreenPosition = props.OffScreenPosition or UDim2.fromScale(0.5, 1.5)
 	forwarded.Period = props.Period
 	forwarded.Damping = props.Damping

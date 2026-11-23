@@ -1,4 +1,5 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local LeaderboardSources = require(script.Parent.Parent.Sources.LeaderboardSources)
 local Frame = require(ReplicatedStorage.SourceCode.Core.Ui.Elements.Frame)
 local ImageLabel = require(ReplicatedStorage.SourceCode.Core.Ui.Elements.ImageLabel)
 local TextLabel = require(ReplicatedStorage.SourceCode.Core.Ui.Elements.TextLabel)
@@ -34,7 +35,7 @@ return function(Props)
 	local getPlrName = function()
 		local id = getUserId()
 		local player = game.Players:GetPlayerByUserId(id)
-		return player and player.Name or "Unknown"
+		return player and player.Name or LeaderboardSources.UsernamesSource()[id] or ("User " .. tostring(id))
 	end
 
 	return Frame({

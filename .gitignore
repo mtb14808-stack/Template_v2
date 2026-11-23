@@ -15,3 +15,4 @@ wally.lock
 .rojo-server*.log
 .rojo-server.pid
 default.project.json.*.tmp
+/CONSULTA_SOLO_SE_RICHIESTO_NEL_PROMPT_ROBLOX_BLENDER/

@@ -81,7 +81,7 @@ return function(Args: Args)
 				Position = UDim2.fromScale(0.5, 0.5),
 				AnchorPoint = Vector2.new(0.5, 0.5),
 				BackgroundTransparency = 1,
-				Image = PngIds.Vignette.Image,
+				Image = PngIds.Vignette,
 				ImageTransparency = springTransparency,
 
 				UIGradient({

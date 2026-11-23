@@ -232,12 +232,10 @@ function main() {
     throw error;
   }
   let rojo;
-  let restartTimer;
   let stopped = false;
   function stop(code = 0) {
     if (stopped) return;
     stopped = true;
-    clearTimeout(restartTimer);
     close();
     if (rojo && !rojo.killed) rojo.kill();
     process.exitCode = code;
@@ -245,13 +243,6 @@ function main() {
   if (args.has("--serve")) {
     const start = async () => {
       if (stopped) return;
-      try {
-        writeProject(rootDir);
-      } catch (error) {
-        console.error(`[Mapping] ${error.message}`);
-        restartTimer = setTimeout(start, 1000);
-        return;
-      }
       try {
         const project = JSON.parse(fs.readFileSync(path.join(rootDir, OUTPUT), "utf8"));
         const existing = await hasRunningRojo(project);
@@ -266,29 +257,11 @@ function main() {
         stop(1);
         return;
       }
-      let listening = false;
-      let startupOutput = "";
-      let addressInUse = false;
-      rojo = spawn(resolveRojo(rootDir), ["serve", OUTPUT], { cwd: rootDir, stdio: ["inherit", "pipe", "pipe"], windowsHide: true });
-      rojo.stdout.on("data", (data) => {
-        process.stdout.write(data);
-        if (!listening) {
-          startupOutput = `${startupOutput}${data}`.slice(-512);
-          listening = startupOutput.includes("Rojo server listening");
-          if (listening) startupOutput = "";
-        }
-      });
-      rojo.stderr.on("data", (data) => {
-        process.stderr.write(data);
-        if (/os error 10048|address.*(?:in use|reserved)|error binding/i.test(String(data))) addressInUse = true;
-      });
-      rojo.on("error", (error) => { console.error(`[Rojo] ${error.message}`); stop(1); });
-      rojo.on("exit", (code) => {
+      rojo = spawn(resolveRojo(rootDir), ["serve", OUTPUT], { cwd: rootDir, stdio: "inherit", windowsHide: true });
+      rojo.once("error", (error) => { console.error(`[Rojo] ${error.message}`); stop(1); });
+      rojo.once("exit", (code) => {
         rojo = undefined;
-        if (stopped) return;
-        if (code === 0 || !listening || addressInUse) return stop(code ?? 1);
-        console.error("[Rojo] Server interrotto: rigenero il mapping e riprovo.");
-        restartTimer = setTimeout(start, 500);
+        stop(code ?? 1);
       });
     };
     start();
@@ -297,6 +270,7 @@ function main() {
     console.log(`[Mapping] In ascolto su ${SOURCE}. Ctrl+C per terminare.`);
     process.once("SIGINT", () => stop());
     process.once("SIGTERM", () => stop());
+    process.once("SIGHUP", () => stop());
     if (process.connected) process.once("disconnect", () => stop());
   }
 }

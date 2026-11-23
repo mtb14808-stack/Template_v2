@@ -75,6 +75,8 @@ type MessageData = { key: string, data: { any } }
 
 local DataServiceServer = {
 	_profiles = {} :: any,
+	_sessionConnections = {} :: { [Player]: any },
+	_messageConnections = {} :: { [Player]: { [any]: boolean } },
 	_waitSignals = {} :: { [Player]: Signal.Signal<any> },
 	_removalFunctions = {} :: { (player: Player, data: any) -> () },
 	_globalCallbacks = {} :: { [string]: (player: Player, { any }) -> boolean? },
@@ -156,30 +158,45 @@ function DataServiceServer:_playerAdded(player: Player)
 		if profile and profile.EndSession then
 			profile:EndSession()
 		end
+		self:_playerRemoving(player)
+		return
+	end
+
+	if not profile then
+		self:_playerRemoving(player)
+		player:Kick("Profile load fail - Please rejoin")
 		return
 	end
 
 	profile:AddUserId(userId)
 	profile:Reconcile()
-	profile.OnSessionEnd:Connect(function()
-		self._profiles[player] = nil
-		player:Kick(`Profile session end - Please rejoin`)
+	self._profiles[player] = profile
+	self._sessionConnections[player] = profile.OnSessionEnd:Connect(function()
+		if self._profiles[player] ~= profile then
+			return
+		end
+		self:_playerRemoving(player)
+		player:Kick("Profile session end - Please rejoin")
 	end)
 
 	if not player:IsDescendantOf(Players) then
+		self:_playerRemoving(player)
 		player:Kick(`Profile load fail - Please rejoin`)
 		return
 	end
 
-	self._profiles[player] = profile
 	self:_initPlayer(player, profile.Data)
 
-	if not player:IsDescendantOf(Players) then
+	if not player:IsDescendantOf(Players) or self._profiles[player] ~= profile then
+		self:_playerRemoving(player)
 		player:Kick(`Profile load fail - Please rejoin`)
 		return
 	end
 
 	profile:MessageHandler(function(messageData: MessageData, processed: () -> ())
+		if self._profiles[player] ~= profile then
+			return
+		end
 		local cb = self._globalCallbacks[messageData.key]
 		if cb then
 			if (cb :: any)(player, messageData.data) ~= false then
@@ -188,19 +205,28 @@ function DataServiceServer:_playerAdded(player: Player)
 			return
 		end
 
+		local connections = self._messageConnections[player]
+		if not connections then
+			connections = {}
+			self._messageConnections[player] = connections
+		end
 		local waitConnection: any
 		waitConnection = self._globalCallbackAdded:Connect(function(key: string)
 			if key ~= messageData.key then
 				return
 			end
 
+			waitConnection:Disconnect()
+			connections[waitConnection] = nil
+			if self._profiles[player] ~= profile then
+				return
+			end
 			local newCb = self._globalCallbacks[messageData.key]
 			if (newCb :: any)(player, messageData.data) ~= false then
 				processed()
 			end
-
-			waitConnection:Disconnect()
 		end)
+		connections[waitConnection] = true
 	end)
 end
 
@@ -288,7 +314,11 @@ end
 function DataServiceServer.onPlayerInit<T>(_self: DataServiceServer<T>, _player: Player, _data: T) end
 
 function DataServiceServer._initPlayer<T>(self: DataServiceServer<any>, player: Player, data: T): ()
+	local profile = self._profiles[player]
 	self:onPlayerInit(player, data)
+	if self._profiles[player] ~= profile or not player:IsDescendantOf(Players) then
+		return
+	end
 	self.networker:fire(player, "load", data)
 
 	self.data[player] = Value.new(data, nil, nil, function(replicateType: string, path: { string }, ...)
@@ -305,27 +335,40 @@ end
 
 function DataServiceServer._playerRemoving(self: DataServiceServer<any>, player: Player): ()
 	local profile = self._profiles[player] :: any
-	if not profile then
-		return
-	end
-
-	for _, fn in self._removalFunctions do
-		local success, err: any? = pcall(fn, player, profile.Data)
-		if not success then
-			warn(err or "Error in removal function for " .. player.Name)
-		end
-	end
-
-	profile:EndSession()
 	self._profiles[player] = nil
+	self.data[player] = nil
+
+	local sessionConnection = self._sessionConnections[player]
+	self._sessionConnections[player] = nil
+	if sessionConnection then
+		sessionConnection:Disconnect()
+	end
+
+	local connections = self._messageConnections[player]
+	self._messageConnections[player] = nil
+	if connections then
+		for connection in connections do
+			connection:Disconnect()
+		end
+		table.clear(connections)
+	end
 
 	local waitSignal = self._waitSignals[player]
+	self._waitSignals[player] = nil
 	if waitSignal then
+		waitSignal:Fire()
 		waitSignal:Destroy()
-		self._waitSignals[player] = nil
 	end
 
-	self.data[player] = nil
+	if profile then
+		for _, fn in self._removalFunctions do
+			local success, err: any? = pcall(fn, player, profile.Data)
+			if not success then
+				warn(err or "Error in removal function for " .. player.Name)
+			end
+		end
+		profile:EndSession()
+	end
 end
 
 --[=[
@@ -403,6 +446,10 @@ function DataServiceServer.waitForData(self: DataServiceServer<any>, player: Pla
 	local data = self.data[player]
 	if data then
 		return data
+	end
+
+	if not player:IsDescendantOf(Players) then
+		return nil
 	end
 
 	local waitSignal = self._waitSignals[player]

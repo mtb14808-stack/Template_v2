@@ -3,182 +3,1823 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roblox Idea Lab — 100 idee + titoli combinati</title>
+<title>Roblox Idea Lab — mappe piccole, loop forti</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#151e33;--line:#2a3753;--text:#edf2ff;--muted:#a9b8d5;--accent:#b5f975;--blue:#8fcaff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:48px 24px 70px}header{padding:20px 0 32px}.eyebrow{color:var(--accent);font-size:13px;font-weight:800;letter-spacing:2px}h1{font-size:clamp(36px,6vw,70px);line-height:1.05;letter-spacing:-2px;margin:18px 0}h1 span{color:var(--accent)}h2{font-size:28px;line-height:1.2}p{color:var(--muted)}header p{max-width:740px}.stats,.controls,.tabs,.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.stats span,.tag{border:1px solid var(--line);padding:5px 12px;border-radius:30px;color:var(--muted);font-size:13px}.toolbar{background:var(--bg);position:sticky;top:0;z-index:2;padding:14px 0;border-bottom:1px solid var(--line)}button,input,select{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:11px 15px}button{cursor:pointer}button:hover{border-color:var(--accent)}button[aria-pressed=true],button.primary{background:var(--accent);color:#16220b;border-color:var(--accent);font-weight:700}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.controls{margin-top:12px}input{flex:1;min-width:190px}select{max-width:100%}.section{padding-top:24px}.section[hidden]{display:none}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:21px;display:flex;flex-direction:column}.card h3{font-size:20px;line-height:1.25;margin:12px 0}.card p{margin:0 0 16px;font-size:15px}.card .top{display:flex;justify-content:space-between;align-items:center}.number{color:var(--blue);font:13px ui-monospace,monospace}.star{padding:3px 10px;font-size:20px;background:transparent}.card .tag{align-self:flex-start;margin-top:auto}.count{font-size:14px;color:var(--muted);margin:16px 0}.generator{padding:26px;border:1px solid #527341;background:linear-gradient(120deg,#1d3028,#16243c);border-radius:18px;margin-bottom:24px}.generator h3{font-size:30px;margin:10px 0}.generator p{max-width:800px}.wordbox{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--panel);margin-bottom:20px}.words{display:flex;gap:8px;flex-wrap:wrap}.words span{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 10px;font-size:14px}footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:13px;color:var(--muted)}.empty{grid-column:1/-1;padding:40px;border:1px dashed var(--line);border-radius:15px;color:var(--muted)}.notice{font-size:13px}#status{min-height:24px;color:var(--accent);font-size:13px;margin:0} @media(max-width:600px){main{padding:24px 16px}.grid{grid-template-columns:1fr}.toolbar{position:static}.tabs button{flex:1;padding:9px;font-size:14px}h1{letter-spacing:-1px}}@media print{ :root{color-scheme:light}body{background:white;color:black}.toolbar,.actions,.star,.generator button,footer{display:none!important}main{padding:0}.section[hidden]{display:block}.card,.generator,.wordbox{background:white;border:1px solid #bbb;break-inside:avoid}.card p,p,.count,.tag,.number,.eyebrow{color:#333}.grid{grid-template-columns:1fr 1fr}h1 span{color:black}.words span{background:white;color:black}}
+.promising-title{color:#f5c85b!important}.pick-reason{font-size:13px!important;color:#e5cc8e}.gold-legend{color:#e5cc8e;font-size:14px;max-width:850px}.gold-legend strong{color:#f5c85b}.tabs{row-gap:8px}
 </style>
 </head>
 <body><main>
-<header><div class="eyebrow">ROBLOX IDEA LAB / RACCOLTA PERSONALE</div><h1>Una buona idea.<br><span>Un’azione chiara.</span></h1><p>100 concept di gioco e 50 titoli ottenuti unendo due parole delle tue liste. Azioni semplici, progressi visibili, scoperte e momenti da condividere con gli amici.</p><div class="stats"><span>100 idee originali della conversazione</span><span>50 combinazioni ragionate</span><span>100 parole di partenza</span><span>Funziona offline</span></div></header>
-<div class="toolbar"><nav class="tabs" aria-label="Sezioni"><button data-tab="ideas" aria-pressed="true">100 idee</button><button data-tab="pairs" aria-pressed="false">Titoli combinati</button><button data-tab="words" aria-pressed="false">Le tue parole</button></nav><div class="controls"><input id="search" type="search" placeholder="Cerca un titolo, un’azione, una parola…" aria-label="Cerca nella sezione"><select id="category" aria-label="Filtra per categoria"><option value="">Tutte le categorie</option><option>Attività e crescita</option><option>Amici e abilità</option><option>Avventura e mistero</option><option>Scoperta e creazione</option></select><button id="favorites" aria-pressed="false">☆ Solo preferiti</button><button id="print">Stampa / PDF</button></div><p id="status" role="status" aria-live="polite"></p></div>
-<section id="ideas" class="section"><h2>100 idee di gioco</h2><p>Un titolo comprensibile e un ciclo di gioco concreto per ciascuna idea.</p><div id="ideas-count" class="count" aria-live="polite"></div><div id="ideas-grid" class="grid"></div></section>
-<section id="pairs" class="section" hidden><h2>Due parole, un gioco</h2><p>Ogni titolo usa esattamente due parole delle liste, unite da “&amp;”. Le coppie sono selezionate perché descrivono due azioni che funzionano insieme.</p><div class="generator"><div class="eyebrow">PESCA UNA COMBINAZIONE</div><h3 id="draw-title"></h3><p id="draw-description"></p><div class="actions"><button id="draw" class="primary">Un’altra combinazione</button><button id="copy">Copia titolo e idea</button></div><p class="notice">La pesca usa le 50 proposte ragionate qui sotto: nessun abbinamento casuale privo di senso.</p></div><div id="pairs-count" class="count" aria-live="polite"></div><div id="pairs-grid" class="grid"></div></section>
+<header><div class="eyebrow">ROBLOX IDEA LAB / RACCOLTA PERSONALE</div><h1>Una mappa piccola.<br><span>Un loop da rifare.</span></h1><p>200 idee e 50 combinazioni pensate per una baseplate: pochi oggetti, distanze brevi e una sola azione centrale. La varietà arriva da scelte, abilità, combinazioni e interazioni tra giocatori. Grow a Garden e Steal a Brainrot sono riferimenti per la compattezza della mappa, non modelli da copiare.</p><div class="stats"><span>100 idee per spazi compatti</span><span>100 nuove idee dalle tue parole</span><span>50 combinazioni adattate</span><span>100 parole di partenza</span><span>Funziona offline</span></div><p class="gold-legend"><strong>Titolo oro = da prototipare per primo.</strong> Selezione editoriale per chiarezza immediata, azione soddisfacente, scelte ripetibili e fattibilità su mappa piccola. La nota sotto il titolo spiega il motivo; non è una previsione misurata di successo.</p></header>
+<div class="toolbar"><nav class="tabs" aria-label="Sezioni"><button data-tab="ideas" aria-pressed="true">100 idee</button><button data-tab="wordideas" aria-pressed="false">100 idee dalle tue parole</button><button data-tab="pairs" aria-pressed="false">Titoli combinati</button><button data-tab="words" aria-pressed="false">Le tue parole</button></nav><div class="controls"><input id="search" type="search" placeholder="Cerca un titolo, un’azione, una parola…" aria-label="Cerca nella sezione"><select id="category" aria-label="Filtra per categoria"><option value="">Tutte le categorie</option><option>Crescita e collezione</option><option>Rischio e multiplayer</option><option>Recupero e scoperta</option><option>Botteghe e costruzione</option></select><button id="favorites" aria-pressed="false">☆ Solo preferiti</button><button id="print">Stampa / PDF</button></div><p id="status" role="status" aria-live="polite"></p></div>
+<section id="ideas" class="section"><h2>100 idee di gioco</h2><p>Ogni scheda indica lo spazio minimo, il ciclo di gioco, una possibile disposizione della mappa e la scelta che può renderlo interessante nel tempo. Le dimensioni in stud sono indicative e vanno provate in gioco. Obiettivo per il primo prototipo: una sola risorsa, una valuta e un banco; niente nuove zone da costruire per far progredire il giocatore.</p><div id="ideas-count" class="count" aria-live="polite"></div><div id="ideas-grid" class="grid"></div></section>
+<section id="wordideas" class="section" hidden><h2>100 idee dalle tue parole</h2><p>Una nuova idea per ciascuna delle 100 parole: titoli con un’azione e un oggetto, come Grow a Candy Tree. Ogni scheda mantiene mappa, core loop, disposizione compatta e motivo per riprovare.</p><div id="wordideas-count" class="count" aria-live="polite"></div><div id="wordideas-grid" class="grid"></div></section>
+<section id="pairs" class="section" hidden><h2>Due parole, un gioco</h2><p>Ogni titolo usa esattamente due parole delle liste, unite da “&amp;”. Le coppie descrivono due azioni nello stesso spazio compatto, con una scelta concreta tra un tentativo e il successivo.</p><div class="generator"><div class="eyebrow">PESCA UNA COMBINAZIONE</div><h3 id="draw-title"></h3><p id="draw-description"></p><div class="actions"><button id="draw" class="primary">Un’altra combinazione</button><button id="copy">Copia titolo e idea</button></div><p class="notice">La pesca usa le 50 proposte ragionate qui sotto: nessun abbinamento casuale privo di senso.</p></div><div id="pairs-count" class="count" aria-live="polite"></div><div id="pairs-grid" class="grid"></div></section>
 <section id="words" class="section" hidden><h2>Le 100 parole di partenza</h2><p>Le due liste complete, con Stack e Plant separati. La ricerca filtra anche queste parole.</p><div class="wordbox"><h3>Prima lista · 50 parole</h3><div id="words-one" class="words"></div></div><div class="wordbox"><h3>Seconda lista · 50 parole</h3><div id="words-two" class="words"></div></div></section>
-<footer>Le idee sono proposte creative, non garanzie di successo o verifiche di disponibilità dei titoli. Le parole sono quelle fornite da te: non una classifica verificata dei trend. I preferiti vengono salvati in questo browser quando disponibile. Per stampare l’intera raccolta, azzera ricerca e filtro e disattiva “Solo preferiti”.</footer>
+<footer>La rigiocabilità è un’ipotesi da provare: testa prima il loop per dieci minuti con pochi giocatori. Se diverte soltanto quando aumentano i numeri, rivedi le scelte prima di aggiungere contenuti. Crescita, eventi e collezioni riusano gli stessi spazi; mappe nuove, rebirth e attese più lunghe non sono il motore del gioco. Le idee non sono garanzie di successo o verifiche di disponibilità dei titoli. Le parole sono quelle fornite da te: non una classifica verificata dei trend. I preferiti vengono salvati in questo browser quando disponibile. Per stampare l’intera raccolta, azzera ricerca e filtro e disattiva “Solo preferiti”.</footer>
 </main><script>
 'use strict';
 const originalData = [
-['Move the House','Trasporta case intere senza romperle: ogni consegna finanzia camion più grandi, fino a spostare ville insieme agli amici.'],
-['Fix the Robot','Ripara robot abbandonati: ognuno torna a svolgere un mestiere e aiuta a trasformare la tua officina in una fabbrica.'],
-['Pack the Truck','Incastra mobili nel camion e parti: più carico salvi durante il viaggio, più grandi diventano traslochi e guadagni.'],
-['Save the Shop','Recupera negozi chiusi pulendo e riparando: scopri cosa vendevano e scegli quali riaprire nella tua strada commerciale.'],
-['Test the Toy','Prova giocattoli su piste distruttive: quelli che resistono diventano prodotti del tuo negozio, con il tuo nome sulla scatola.'],
-['Run the Hotel','Ogni ospite richiede una stanza diversa: preparala con pochi oggetti e usa i guadagni per aprire piani sempre più sorprendenti.'],
-['Wash the Car','Lo sporco nasconde condizioni e modelli: lava, scopri cosa hai recuperato e amplia un garage visitabile dagli amici.'],
-['Catch the Delivery','I pacchi arrivano da scivoli sempre più veloci: afferrali e smistali per trasformare un banchetto in un enorme centro spedizioni.'],
-['Fix the Lift','Ripara l’ascensore di un palazzo abbandonato: ogni piano raggiunto rivela nuovi abitanti, lavori e indizi su chi lo ha chiuso.'],
-['Feed the Town','Parti con un carretto e servi piatti che cambiano l’umore degli abitanti: clienti felici fanno crescere e animano il quartiere.'],
-['Build the Slide','Aggiungi pezzi al tuo scivolo e prova la discesa: incassi dai visitatori solo se riescono ad arrivare in piscina.'],
-['Return the Lost Toys','Trova giocattoli smarriti e riconsegna ciascuno al proprietario: le ricompense arredano un negozio pieno delle tue storie.'],
-['Fix the Bike','Recupera biciclette rotte, prova i pezzi sul circuito e vendile: i clienti tornano raccontando dove sono arrivati.'],
-['Open the Cinema','Ripara sale e proiettori: ogni sala riaperta sblocca brevi film originali, alcuni con indizi nascosti da cercare insieme.'],
-['Fill the Store','Scegli cosa mettere su pochi scaffali: osserva cosa comprano i clienti e reinvesti per trasformare il chiosco in un grande negozio.'],
-['Rescue the Boat','Recupera barche incagliate e rimettile in acqua: quelle salvate diventano la tua flotta per raggiungere nuovi relitti.'],
-['Make the Shoes','Scegli suola, forma e colore, poi affronta una prova: scarpe riuscite attirano clienti con richieste sempre più particolari.'],
-['Run the Car Wash','Guida spazzole e getti insieme agli amici: veicoli sempre più grandi richiedono di ampliare davvero il percorso di lavaggio.'],
-['Fix the Arcade','Ripara cabinati recuperati: ogni macchina aggiunge un minigioco realmente giocabile alla sala che costruisci con gli amici.'],
-['Build the Pool','Scava e lascia entrare l’acqua: prova trampolini e scivoli, poi amplia il tuo parco con gli incassi dei visitatori.'],
-['Deliver the Cake','Trasporta torte che oscillano a ogni curva: consegne perfette sbloccano creazioni più alte e mezzi da personalizzare.'],
-['Run the Lost and Found','Abbina oggetti e proprietari usando piccoli indizi: gli oggetti riconsegnati svelano storie e aprono nuove zone della stazione.'],
-['Make the Movie','Gli amici recitano brevi scene con oggetti fisici: completare le riprese finanzia nuovi set e produce un filmato da rivedere.'],
-['Fix the Playground','Ripara un gioco alla volta e provalo subito: il parco cresce con strutture che i giocatori possono combinare.'],
-['Save the Aquarium','Ripara vasche e tubature per accogliere animali salvati: ogni ambiente completato permette spedizioni verso acque più profonde.'],
-['Hold the Door','Gli amici trasportano provviste mentre tieni chiusa una porta assediata: ogni viaggio finanzia rinforzi e rivela cosa sta arrivando.'],
-['Carry the Glass','Trasporta una grande lastra insieme a un amico: coordinatevi nei passaggi stretti e costruite una vetreria con le consegne riuscite.'],
-['Hide the Key','Nascondi una chiave in una stanza modificabile; gli altri cercano mentre tu osservi, poi investi in nuovi nascondigli.'],
-['Pass the Parcel','Un pacco fragile deve attraversare il gruppo senza cadere: consegne riuscite sbloccano percorsi e strumenti per passaggi spettacolari.'],
-['Build the Bridge','Hai pochi pezzi per far attraversare il tuo camion: ogni carico consegnato finanzia ponti verso isole più lontane.'],
-['Catch the Thief','Il ladro deve trasportare fisicamente la refurtiva: gli altri seguono tracce e oggetti caduti, scambiandosi i ruoli ogni round.'],
-['Keep It Dry','Sposta ombrelli e tettoie per proteggere un trasloco sotto la pioggia: ogni mobile salvato arreda la nuova casa condivisa.'],
-['Push the Car','Un amico sterza, gli altri spingono: raggiungete l’officina e recuperate pezzi per far ripartire un’auto sempre più improbabile.'],
-['Stack the Chairs','Costruisci una torre su cui devi anche salire: raggiungi scaffali pieni di premi e migliora la tua collezione di sedie.'],
-['Hide in the Photo','Confonditi tra personaggi immobili prima dello scatto: il cercatore confronta la foto con la scena e individua chi si è mosso.'],
-['Steer the Sofa','Portate un divano attraverso case piene di curve: ogni consegna arrederà davvero un appartamento del vostro quartiere.'],
-['Stop the Cart','Un carrello carico scende senza freni: piazza ostacoli per rallentarlo e recupera la merce per ampliare il negozio.'],
-['Copy the Room','Osserva una stanza per pochi secondi, poi ricostruiscila con gli amici: gli arredi conquistati restano disponibili nella tua casa.'],
-['Guard the Cake','Trasportatori proteggono una torta mentre altri tentano di prenderne una fetta: ciò che arriva finanzia il prossimo ricevimento.'],
-['Catch the Shadow','Il cercatore vede soltanto le ombre: chi si nasconde usa luci e oggetti della stanza per mascherare la propria.'],
-['Carry the Water','Trasportate recipienti aperti su percorsi accidentati: l’acqua arrivata riempie una piscina comune e sblocca nuovi giochi acquatici.'],
-['Build the Escape','Prima costruisci una via di fuga, poi un pericolo la mette alla prova: i superstiti conservano risorse per migliorarla.'],
-['Find My Twin','Tutti hanno un sosia quasi identico: trova il tuo osservando piccoli dettagli mentre la folla cambia vestiti e posizione.'],
-['Hold the Ladder','Un giocatore sale, l’altro tiene stabile la scala: recuperate oggetti dai tetti per ampliare la vostra impresa di riparazioni.'],
-['Keep the Balloon','Porta un enorme pallone gonfiabile fino alla festa: vento e passaggi stretti obbligano gli amici a coordinare corde e spinte.'],
-['Swap the Floor','Scambia due piastrelle per aprirti un percorso e cambiare quello degli avversari: vinci stanze nuove per la tua arena.'],
-['Deliver the Ice','Il blocco si scioglie durante il tragitto: scegli scorciatoie e zone d’ombra per consegnarne abbastanza da costruire un parco di ghiaccio.'],
-['Find the Real Door','Una squadra esplora, l’altra costruisce porte ingannevoli: ogni stanza superata aggiunge nuovi strumenti al proprio labirinto.'],
-['Pull the Treasure','Tirate fuori oggetti sepolti usando corde condivise: distribuite la forza per non spezzarli e riempite il vostro museo.'],
-['Keep the Table Still','Servite una cena su una piattaforma mobile: bilanciate persone e piatti per completare eventi sempre più grandi.'],
-['Bring Back the Train','Recuperate un pezzo mancante a ogni stazione: il treno riparte, si allunga e raggiunge luoghi che prima erano irraggiungibili.'],
-['Light the Town','Riaccendete una strada alla volta recuperando lampadine: ogni zona illuminata diventa sicura e rivela cosa viveva nel buio.'],
-['Close the Windows','Esplorate una casa prima dell’arrivo della tempesta: chiudete gli ingressi e scoprite perché alcune finestre continuano a riaprirsi.'],
-['Find the Last Guest','Un hotel deve chiudere, ma manca sempre un ospite: seguite tracce tra stanze che raccontano versioni diverse della stessa notte.'],
-['Keep the Ship Floating','Tappate falle mentre cercate un porto: le cabine salvate conservano attrezzi e passeggeri utili per la traversata successiva.'],
-['Wake the Town','Ogni casa nasconde qualcuno addormentato: riattivate sveglie e campane per riportare abitanti e servizi in una città silenziosa.'],
-['Repair the Radio','Recuperate componenti seguendo segnali disturbati: ogni riparazione rende più chiaro un messaggio e indica la prossima destinazione.'],
-['Find the Missing Floor','L’ascensore salta un piano inesistente sulla mappa: ripristinate la corrente per raggiungerlo e scoprire cosa collega tutto il palazzo.'],
-['Bring the Bus Home','Recuperate passeggeri a fermate isolate: ciascuno offre un aiuto, ma il percorso cambia in base a chi fate salire.'],
-['Clean the School','Cancellate sporco e scritte dopo la chiusura: sotto alcuni strati emergono messaggi che guidano verso stanze dimenticate.'],
-['Follow the Footprints','Seguite impronte che cambiano con terreno e meteo: ogni spedizione completa aggiunge una creatura osservata al vostro parco naturale.'],
-['Save the Last Tree','Portate acqua attraverso una città abbandonata: l’albero cresce e restituisce verde, animali e nuovi percorsi esplorabili.'],
-['Find the Lighthouse','Riparate fari lungo un arcipelago buio: ogni luce accesa rende visibile la rotta verso la prossima isola.'],
-['Finish the Delivery','Un quartiere deserto aspetta ancora i suoi pacchi: ogni consegna riapre una casa e ricostruisce la storia degli abitanti.'],
-['Keep the Museum Safe','Di notte alcuni oggetti cambiano stanza: riportateli al posto giusto e scoprite quali reperti stanno cercando di riunirsi.'],
-['Open the Road','Rimuovete ostacoli davanti a un convoglio: i veicoli salvati aggiungono strumenti per attraversare frane, neve e ponti rotti.'],
-['Find the Bell','Seguite un suono attraverso un villaggio nella nebbia: ogni campana recuperata fa riapparire una parte della mappa.'],
-['Save the Station','Riattivate binari e segnali prima dell’arrivo dei treni: le linee riaperte portano nuovi passeggeri, risorse e destinazioni.'],
-['Bring the Power Back','Collegate edifici a una centrale: ogni luogo riacceso offre strumenti, ma attira anche qualcosa che segue la luce.'],
-['Find the Way Home','Esplorate quartieri quasi uguali al vostro: riconoscere dettagli fuori posto rivela la strada corretta e nuove parti del mistero.'],
-['Repair the Moon Base','Ripristinate una stanza alla volta portando ossigeno e corrente: dalle finestre emergono tracce di una seconda base.'],
-['Empty the House','Svuotate una casa prima della demolizione: mobili e scatole raccontano una storia e arredano il vostro negozio dell’usato.'],
-['Save the Mountain Hotel','Liberate stanze dalla neve e riaccendete il riscaldamento: ogni ospite salvato aiuta ad aprire il percorso verso valle.'],
-['Keep the Tunnel Open','Scavate e puntellate un passaggio per far uscire un treno bloccato: ogni carrozza recuperata migliora la vostra base.'],
-['Find the Missing Animals','Cercate animali seguendo cibo rosicchiato, rumori e impronte: quelli salvati abitano un rifugio che cresce tra le spedizioni.'],
-['Open the Suitcase','Compra valigie smarrite con indizi visibili: restaura il contenuto e componi collezioni esposte nel tuo negozio dell’usato.'],
-['Crack the Rock','Scegli dove colpire una pietra per estrarre cristalli interi: forma e dimensioni determinano gli oggetti che puoi costruire.'],
-['Peel the Sticker','Stacca adesivi da oggetti recuperati senza strapparli: completa album tematici e personalizza superfici visitabili dagli amici.'],
-['Restore the Painting','Rimuovi sporco e ritocchi per svelare il quadro: ricomponi serie disperse e apri sale nella tua galleria.'],
-['Find the Matching Shoe','Cerca la scarpa gemella tra carichi disordinati: ogni coppia completata diventa merce da esporre nel tuo negozio.'],
-['Sort the Scrap','Separa rottami con pinze e calamite: usa ciò che recuperi per costruire macchine che svolgono lavori reali nel deposito.'],
-['Open the Wall','Rimuovi carta e intonaco in vecchie case: scopri decorazioni, nicchie e oggetti da recuperare per i restauri successivi.'],
-['Cut the Gem','Ruota una pietra e scegli il taglio: bilancia dimensione e difetti per creare gioielli riconoscibili nella tua vetrina.'],
-['Grow the Pearl','Cura ostriche in vasche visibili: le perle prendono forme diverse e diventano gioielli che progetti ed esponi.'],
-['Find the Broken Pieces','Recupera frammenti e prova gli incastri: completare un oggetto lo rende utilizzabile nella tua casa o vendibile.'],
-['Make the Marble Run','Collega scivoli e curve per far arrivare biglie ai traguardi: percorsi riusciti finanziano stanze e meccanismi più spettacolari.'],
-['Press the Record','Raccogli suoni dal mondo e stampali su dischi: combinali nel tuo negozio musicale per creare brani ascoltabili dagli amici.'],
-['Build the Toy Train','Collega binari tra le stanze della tua casa: il trenino consegna materiali che permettono di estendere ulteriormente il percorso.'],
-['Fill the Snow Globe','Recupera piccole scene durante le spedizioni: combina edifici, creature e meteo per creare globi animati nella tua bottega.'],
-['Save the Old Phone','Ripara telefoni scartati e recupera foto del mondo di gioco: le immagini indicano luoghi dove trovare altri oggetti perduti.'],
-['Make the Candy','Tira, arrotola e taglia zucchero colorato: il disegno resta dentro ogni caramella e diventa la firma della tua bottega.'],
-['Build the Domino Run','Piazza tessere e avvia la caduta: ogni traguardo attivato libera spazio e meccanismi per costruire reazioni più lunghe.'],
-['Fix the Clock','Rimetti ingranaggi al posto giusto: ogni orologio riparato riattiva una parte di una grande torre esplorabile.'],
-['Find the Gold','Lava sabbia e separa ciò che emerge: investi in strumenti per esplorare nuovi fiumi ed esponi i ritrovamenti migliori.'],
-['Make the Sign','Taglia lettere e collega luci: le insegne finite vengono installate nei negozi di una città che mostra il tuo lavoro.'],
-['Build the Tree House','Aggancia stanze ai rami e verifica che reggano: case più grandi permettono di raggiungere nuovi alberi con gli amici.'],
-['Restore the Dollhouse','Ripara stanze minuscole e completa i mobili: puoi poi rimpicciolirti ed entrare nella casa che hai restaurato.'],
-['Make the Kite','Combina forme e materiali, poi prova il volo: raggiungere correnti più alte sblocca luoghi da cui recuperare nuove stoffe.'],
-['Build the Water Park','Collega vasche e canali lasciando scorrere acqua vera nel percorso: ogni attrazione funzionante porta visitatori e nuove possibilità di espansione.'],
-['Rebuild the Street','Parti riparando una sola casa: ogni edificio recuperato riporta un mestiere utile e trasforma una strada vuota in un quartiere vivo.']
+ [
+  "Grow a Mushroom",
+  "Sei aiuole e un banco vendita",
+  "Pianta spore, raccogli funghi e reinvesti in nuovi incroci.",
+  "Scegli tra raccolta immediata e crescita extra; incroci e dimensioni riempiono un catalogo.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con sei aiuole e un banco vendita. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Grow a Crystal",
+  "Un tavolo con sei vasche",
+  "Inserisci un seme minerale, orienta la vasca e stacca il cristallo maturo.",
+  "La direzione cambia la forma: cerca esemplari da esporre invece di vendere tutto.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con un tavolo con sei vasche. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Feed a Blob",
+  "Un recinto per giocatore",
+  "Nutri un blob con due ingredienti e vendi le gelatine che produce.",
+  "Prova combinazioni visibili di colore e consistenza; lo spazio limita quanti blob tenere.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con un recinto per giocatore. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Grow a Bonsai",
+  "Quattro vasi e un negozio centrale",
+  "Pianta, scegli un ramo da potare e vendi il bonsai.",
+  "La potatura cambia la sagoma; richieste a rotazione premiano forme diverse.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con quattro vasi e un negozio centrale. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Raise a Slime",
+  "Sei vasche per giocatore",
+  "Alleva slime, dividi quelli maturi e vendi gli esemplari in eccesso.",
+  "Decidi quali caratteristiche conservare nelle vasche limitate; colleziona combinazioni.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con sei vasche per giocatore. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Grow a Pumpkin",
+  "Un orto compatto",
+  "Pianta zucche e sposta uno spruzzatore per guidarne la crescita.",
+  "Zucca grande o più raccolti piccoli: scegli in base agli ordini del banco.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con un orto compatto. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Grow a Pearl",
+  "Sei conchiglie su un banco",
+  "Nutri ostriche, apri quelle pronte e vendi o esponi le perle.",
+  "L'alimento influenza il colore; una collana richiede una serie coordinata.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con sei conchiglie su un banco. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Grow a Candy Tree",
+  "Quattro alberelli fissi",
+  "Scegli il gusto, raccogli caramelle e finanzia nuove combinazioni.",
+  "Gli ordini chiedono mix diversi; conserva semi utili nei pochi posti disponibili.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con quattro alberelli fissi. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Hatch a Rock",
+  "Quattro incubatori di pietra",
+  "Scalda un sasso, aprilo al momento giusto e vendi o tieni il geode.",
+  "Il tempismo determina l'integrità; serie di minerali completano la vetrina.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con quattro incubatori di pietra. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Feed the Fountain",
+  "Una fontana e sei postazioni",
+  "Inserisci colori nella fontana e raccogli gocce da vendere.",
+  "Una sequenza pubblica cambia la miscela richiesta: scegli quando contribuire.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con una fontana e sei postazioni. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Grow a Bubble",
+  "Un piccolo laboratorio",
+  "Gonfia bolle, fermati prima che scoppino e incassa.",
+  "Il valore cresce col rischio; compra ugelli con intervalli di controllo diversi.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con un piccolo laboratorio. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Breed a Beetle",
+  "Sei terrari",
+  "Abbina due coleotteri e vendi o conserva i piccoli.",
+  "Eredità semplici di colore e corna; seleziona gli abbinamenti senza ampliare la mappa.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con sei terrari. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Grow a Snowman",
+  "Quattro piazzole innevate",
+  "Forma tre palle, scegli le proporzioni e vendi il pupazzo.",
+  "Ordini con sagome diverse premiano precisione; accessori completano collezioni.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con quattro piazzole innevate. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Grow a Cactus",
+  "Sei vasi",
+  "Pianta cactus, scegli quando annaffiare e raccogli i fiori.",
+  "Troppa acqua ritarda la fioritura; gli incroci premiano calendari diversi.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con sei vasi. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Keep the Bees",
+  "Quattro alveari e fiori vicini",
+  "Sposta vasi attorno agli alveari, raccogli miele e vendilo.",
+  "La combinazione di fiori decide il gusto; gli ordini cambiano le disposizioni migliori.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con quattro alveari e fiori vicini. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Feed the Mimic",
+  "Tre casse animate",
+  "Dai oggetti alle casse, raccogli ciò che trasformano e rivendi.",
+  "Ogni cassa accetta famiglie diverse; prova coppie utili senza perdere oggetti rari.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con tre casse animate. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Grow a Balloon Pet",
+  "Un banco e quattro espositori",
+  "Gonfia forme, lega le parti e vendi animaletti di palloncini.",
+  "Bilancia dimensione e stabilità; richieste corte alternano le sagome.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con un banco e quattro espositori. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Raise a Cloud",
+  "Quattro vasche sospese basse",
+  "Alimenta nuvole, raccogli pioggia colorata e imbottigliala.",
+  "Scegli tra pioggia frequente e un temporale più redditizio ma meno controllabile.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con quattro vasche sospese basse. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Grow a Coral",
+  "Un acquario per giocatore",
+  "Pianta coralli, regola una corrente e raccogli frammenti.",
+  "La corrente cambia la sagoma; combina colori nel volume fisso della vasca.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con un acquario per giocatore. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Feed the Duck",
+  "Un laghetto condiviso e sei nidi",
+  "Nutri anatre, raccogli uova e investi nei nidi.",
+  "Cibi diversi attirano varietà diverse; scegli quali tenere quando i nidi sono pieni.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con un laghetto condiviso e sei nidi. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Grow a Jelly",
+  "Quattro stampi sul banco",
+  "Versa gusti a strati, lascia rapprendere e vendi la gelatina.",
+  "Segui ordini o prova sequenze per il ricettario; conta anche la proporzione degli strati.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con quattro stampi sul banco. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Grow a Flower Ball",
+  "Sei vasi bassi",
+  "Coltiva fiori, raccoglili e componi mazzi rotondi.",
+  "Gli ordini premiano accostamenti diversi; usa lo stesso spazio per specie complementari.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con sei vasi bassi. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Raise a Tiny Golem",
+  "Quattro piedistalli",
+  "Monta un golem di tre pietre e raccogli i frammenti che produce.",
+  "Ogni combinazione cambia la produzione; scambia pezzi per completare le famiglie.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con quattro piedistalli. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Grow a Cheese",
+  "Sei forme su uno scaffale",
+  "Prepara forme di formaggio, girale e scegli quando venderle.",
+  "Stagionatura e richieste cambiano il margine; gestisci pochi posti senza accumulo infinito.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con sei forme su uno scaffale. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Grow a Lantern",
+  "Quattro piante e un banco",
+  "Coltiva bacche luminose e usale per comporre lanterne.",
+  "Mescola colori per ordini precisi o conserva esemplari insoliti nella tua esposizione.",
+  "Baseplate indicativa di 60 × 60 stud: sei lotti da circa 12 × 12 lungo due lati, ciascuno con quattro piante e un banco. Un solo banco comune al centro e un vialetto corto; la crescita occupa gli stessi posti, senza allargare il terreno."
+ ],
+ [
+  "Steal the Parcel",
+  "Sei basi attorno a un nastro",
+  "Prendi un pacco e portalo al tuo banco; gli altri possono intercettare il carico in viaggio.",
+  "Puoi portarne due rallentando; il rischio finisce quando consegni, senza rubare progressi già salvati.",
+  "Circa 60 × 60 stud: sei basi attorno a un nastro, con le basi sul bordo e il premio o punto di raccolta al centro. Bastano due o tre ripari bassi e percorsi di pochi secondi; tutti vedono cosa succede."
+ ],
+ [
+  "Hold the Button",
+  "Una pedana centrale e sei basi",
+  "Tieni premuto il pulsante per caricare una batteria e riportala alla base.",
+  "Più aspetti più vale, ma sei esposto alle spinte; scegli quando partire.",
+  "Circa 60 × 60 stud: una pedana centrale e sei basi, con le basi sul bordo e il premio o punto di raccolta al centro. Bastano due o tre ripari bassi e percorsi di pochi secondi; tutti vedono cosa succede."
+ ],
+ [
+  "Stack and Cash",
+  "Sei piazzole e un distributore",
+  "Impila blocchi fisici e incassa la torre prima che cada.",
+  "Una base larga è sicura, una torre alta moltiplica il premio; forme alternate cambiano l'incastro.",
+  "Circa 45 × 45 stud: sei piazzole e un distributore, distribuiti attorno a un punto comune. Ogni giocatore usa pochi metri quadrati; si cambia la disposizione dei pezzi tra i tentativi, senza aggiungere stanze."
+ ],
+ [
+  "Grab the Crown",
+  "Una piccola arena quadrata",
+  "Prendi la corona e accumula punti finché riesci a tenerla.",
+  "Chi la porta rallenta; ostacoli mobili e cambi di ruolo creano round brevi diversi.",
+  "Un quadrato di circa 40 × 40 stud contiene una piccola arena quadrata. Lascia il centro libero per l'azione e metti attesa e premi sui bordi; gli stessi pochi ostacoli si possono riposizionare a ogni round."
+ ],
+ [
+  "Pass the Bomb",
+  "Un cerchio con pochi ripari",
+  "Passa una bomba comica prima dello scoppio e resta in gioco.",
+  "Il timer è visibile ma il prossimo passaggio dipende dai rivali; eliminati rientrano al round dopo.",
+  "Un quadrato di circa 40 × 40 stud contiene un cerchio con pochi ripari. Lascia il centro libero per l'azione e metti attesa e premi sui bordi; gli stessi pochi ostacoli si possono riposizionare a ogni round."
+ ],
+ [
+  "Push the Prize",
+  "Un tavolo gigante delimitato",
+  "Spingi un premio verso la tua porta e converti i punti in trofei.",
+  "Premi pesanti richiedono cooperazione temporanea; puoi cambiare bersaglio durante il round.",
+  "Circa 45 × 45 stud: un tavolo gigante delimitato, distribuiti attorno a un punto comune. Ogni giocatore usa pochi metri quadrati; si cambia la disposizione dei pezzi tra i tentativi, senza aggiungere stanze."
+ ],
+ [
+  "Carry the Cake",
+  "Quattro basi attorno a un banco",
+  "Porta una torta alla base senza farla cadere, anche insieme a un amico.",
+  "Torte più alte pagano di più ma oscillano; scegli presa e percorso nello stesso cortile.",
+  "Circa 60 × 60 stud: quattro basi attorno a un banco, con le basi sul bordo e il premio o punto di raccolta al centro. Bastano due o tre ripari bassi e percorsi di pochi secondi; tutti vedono cosa succede."
+ ],
+ [
+  "Catch the Drop",
+  "Un distributore sopra un'arena",
+  "Cattura oggetti in caduta e depositali nel tuo cesto.",
+  "Gli oggetti rimbalzano e il cesto pesa; scegli tra un altro recupero e il deposito sicuro.",
+  "Un quadrato di circa 40 × 40 stud contiene un distributore sopra un'arena. Lascia il centro libero per l'azione e metti attesa e premi sui bordi; gli stessi pochi ostacoli si possono riposizionare a ogni round."
+ ],
+ [
+  "Hide the Coin",
+  "Una stanza con dodici oggetti",
+  "Nascondi una moneta; gli altri hanno pochi tentativi per trovarla.",
+  "Ruoli alternati, indizi parziali e arredi riposizionati cambiano la deduzione.",
+  "Un quadrato di circa 40 × 40 stud contiene una stanza con dodici oggetti. Lascia il centro libero per l'azione e metti attesa e premi sui bordi; gli stessi pochi ostacoli si possono riposizionare a ogni round."
+ ],
+ [
+  "Copy the Stack",
+  "Sei tavoli e un modello centrale",
+  "Guarda una pila per pochi secondi e ricostruiscila con cinque pezzi.",
+  "Cambiano colori, ordine e rotazioni; vinci con precisione anziché quantità di clic.",
+  "Circa 45 × 45 stud: sei tavoli e un modello centrale, distribuiti attorno a un punto comune. Ogni giocatore usa pochi metri quadrati; si cambia la disposizione dei pezzi tra i tentativi, senza aggiungere stanze."
+ ],
+ [
+  "Guard the Egg",
+  "Un nido per squadra",
+  "Trasporta uova dal centro al nido mentre un compagno difende.",
+  "Scegli se correre, scortare o difendere; i round azzerano il vantaggio sul campo.",
+  "Circa 60 × 60 stud: un nido per squadra, con le basi sul bordo e il premio o punto di raccolta al centro. Bastano due o tre ripari bassi e percorsi di pochi secondi; tutti vedono cosa succede."
+ ],
+ [
+  "Slap the Bell",
+  "Una piattaforma con quattro campane",
+  "Raggiungi la campana indicata e suonala prima degli altri.",
+  "I segnali possono cambiare una volta prima del via; leggibilità e tempismo contano più degli upgrade.",
+  "Un quadrato di circa 40 × 40 stud contiene una piattaforma con quattro campane. Lascia il centro libero per l'azione e metti attesa e premi sui bordi; gli stessi pochi ostacoli si possono riposizionare a ogni round."
+ ],
+ [
+  "Balance the Table",
+  "Un tavolo oscillante condiviso",
+  "Posa il tuo oggetto e fai guadagnare punti alla squadra senza ribaltare il piano.",
+  "Peso e punto di appoggio cambiano a ogni turno; decidete chi rischia il pezzo grande.",
+  "Circa 45 × 45 stud: un tavolo oscillante condiviso, distribuiti attorno a un punto comune. Ogni giocatore usa pochi metri quadrati; si cambia la disposizione dei pezzi tra i tentativi, senza aggiungere stanze."
+ ],
+ [
+  "Dodge the Sweeper",
+  "Una pedana con due bracci rotanti",
+  "Salta i bracci e raccogli gettoni tra un passaggio e l'altro.",
+  "Velocità leggibile e direzioni alternate; i gettoni esterni richiedono più rischio.",
+  "Un quadrato di circa 40 × 40 stud contiene una pedana con due bracci rotanti. Lascia il centro libero per l'azione e metti attesa e premi sui bordi; gli stessi pochi ostacoli si possono riposizionare a ogni round."
+ ],
+ [
+  "Pull the Chest",
+  "Un cortile e due depositi",
+  "Aggancia una cassa con una corda e trascinala alla tua porta.",
+  "Casse diverse pesano diversamente; scegli una presa veloce o aiuta un compagno.",
+  "Circa 60 × 60 stud: un cortile e due depositi, con le basi sul bordo e il premio o punto di raccolta al centro. Bastano due o tre ripari bassi e percorsi di pochi secondi; tutti vedono cosa succede."
+ ],
+ [
+  "Catch the Thief",
+  "Un negozio di una sola stanza",
+  "Il ladro porta fuori tre oggetti, il guardiano prova a bloccarlo.",
+  "Nascondigli fissi, carico visibile e ruoli alternati creano inseguimenti corti.",
+  "Un quadrato di circa 40 × 40 stud contiene un negozio di una sola stanza. Lascia il centro libero per l'azione e metti attesa e premi sui bordi; gli stessi pochi ostacoli si possono riposizionare a ogni round."
+ ],
+ [
+  "Swap the Tile",
+  "Una griglia di cinque per cinque",
+  "Scambia due piastrelle per collegare la tua base al premio.",
+  "Una sola mossa per turno; aprire la tua strada può aiutare un rivale.",
+  "Un quadrato di circa 40 × 40 stud contiene una griglia di cinque per cinque. Lascia il centro libero per l'azione e metti attesa e premi sui bordi; gli stessi pochi ostacoli si possono riposizionare a ogni round."
+ ],
+ [
+  "Keep the Balloon",
+  "Un cortile recintato",
+  "Tieni un pallone in aria e dirigilo nel tuo canestro.",
+  "Colpi e rimbalzi cambiano la traiettoria; gioca solo o in squadre con partite brevi.",
+  "Un quadrato di circa 40 × 40 stud contiene un cortile recintato. Lascia il centro libero per l'azione e metti attesa e premi sui bordi; gli stessi pochi ostacoli si possono riposizionare a ogni round."
+ ],
+ [
+  "Stack the Chairs",
+  "Una piazzola per giocatore",
+  "Impila sedie e sali fino a toccare un bersaglio basso.",
+  "Scegli orientamento e appoggi; un nuovo assortimento di sedie rinnova ogni tentativo.",
+  "Circa 45 × 45 stud: una piazzola per giocatore, distribuiti attorno a un punto comune. Ogni giocatore usa pochi metri quadrati; si cambia la disposizione dei pezzi tra i tentativi, senza aggiungere stanze."
+ ],
+ [
+  "Stop the Cart",
+  "Una rampa corta e un traguardo",
+  "Piazza due cuscini per fermare il carrello nella zona premio.",
+  "Carico e velocità cambiano; recuperi i pezzi e riprovi subito.",
+  "Un quadrato di circa 40 × 40 stud contiene una rampa corta e un traguardo. Lascia il centro libero per l'azione e metti attesa e premi sui bordi; gli stessi pochi ostacoli si possono riposizionare a ogni round."
+ ],
+ [
+  "Find My Twin",
+  "Una stanza con venti sagome",
+  "Trova la sagoma identica al modello prima degli altri.",
+  "Dettagli di cappello, colore e posa vengono ricombinati a ogni round.",
+  "Un quadrato di circa 40 × 40 stud contiene una stanza con venti sagome. Lascia il centro libero per l'azione e metti attesa e premi sui bordi; gli stessi pochi ostacoli si possono riposizionare a ogni round."
+ ],
+ [
+  "Throw the Ring",
+  "Un banco con bersagli mobili",
+  "Lancia anelli e incassa i punti oppure tenta un bersaglio più difficile.",
+  "Scegli forza e momento; bersagli diversi cambiano la strategia senza nuove zone.",
+  "Un quadrato di circa 40 × 40 stud contiene un banco con bersagli mobili. Lascia il centro libero per l'azione e metti attesa e premi sui bordi; gli stessi pochi ostacoli si possono riposizionare a ogni round."
+ ],
+ [
+  "Hold the Door",
+  "Una stanza e un magazzino adiacente",
+  "Uno tiene chiusa la porta mentre gli altri recuperano scatole.",
+  "Scambiate i ruoli quando cala la resistenza; scegliete quante scatole rischiare per viaggio.",
+  "Un quadrato di circa 40 × 40 stud contiene una stanza e un magazzino adiacente. Lascia il centro libero per l'azione e metti attesa e premi sui bordi; gli stessi pochi ostacoli si possono riposizionare a ogni round."
+ ],
+ [
+  "Roll the Cheese",
+  "Una pista corta con tre corsie",
+  "Inclina una forma di formaggio verso la zona punti.",
+  "Peso, corsia e ostacoli cambiano; mira a un bersaglio sicuro o a un rimbalzo difficile.",
+  "Un quadrato di circa 40 × 40 stud contiene una pista corta con tre corsie. Lascia il centro libero per l'azione e metti attesa e premi sui bordi; gli stessi pochi ostacoli si possono riposizionare a ogni round."
+ ],
+ [
+  "Bank the Coins",
+  "Sei basi e una fontana centrale",
+  "Raccogli monete e torna al salvadanaio prima di essere toccato.",
+  "Il carico rallenta, i rivali vedono quanto porti; le monete depositate restano al sicuro.",
+  "Circa 60 × 60 stud: sei basi e una fontana centrale, con le basi sul bordo e il premio o punto di raccolta al centro. Bastano due o tre ripari bassi e percorsi di pochi secondi; tutti vedono cosa succede."
+ ],
+ [
+  "Open the Suitcase",
+  "Un nastro e quattro banchi",
+  "Compra una valigia con indizi sul contenuto, aprila e vendi o esponi i ritrovamenti.",
+  "Scegli il lotto in base agli indizi e completa set; gli acquisti usano solo valuta di gioco.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un nastro e quattro banchi. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Crack the Rock",
+  "Un distributore di pietre e un banco",
+  "Scegli dove colpire, estrai il minerale e vendilo.",
+  "Colpi precisi conservano il cristallo; ogni pietra propone fratture diverse.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un distributore di pietre e un banco. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Wash the Toy",
+  "Un lavandino e sei espositori",
+  "Compra un giocattolo sporco, puliscilo e scegli se venderlo.",
+  "Lo sporco lascia intravedere indizi; completa serie senza tenere ogni doppione.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un lavandino e sei espositori. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Peel the Sticker",
+  "Un tavolo e un album",
+  "Solleva un adesivo seguendo il bordo e incollalo nell'album o vendilo.",
+  "Sagome e punti delicati cambiano; scambia doppioni con altri giocatori.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un tavolo e un album. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Restore the Painting",
+  "Due cavalletti e un banco",
+  "Pulisci un quadro a zone e consegnalo alla cornice corretta.",
+  "Conservare i dettagli conta più della velocità; serie di soggetti completano la galleria sul posto.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con due cavalletti e un banco. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Sort the Scrap",
+  "Un nastro e tre contenitori",
+  "Separa rottami e vendi carichi di materiale omogeneo.",
+  "Scegli quando svuotare il contenitore; ingombri diversi rendono interessante organizzare il flusso.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un nastro e tre contenitori. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Cut the Gem",
+  "Un banco da taglio",
+  "Ruota una gemma, scegli due tagli e vendi il risultato.",
+  "Bilancia purezza e dimensione; ordini diversi rendono utili sagome diverse.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un banco da taglio. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Find the Matching Shoe",
+  "Un cassone e sei scaffali",
+  "Cerca coppie di scarpe nei lotti e vendi quelle complete.",
+  "Lo scaffale limitato impone quali mezze coppie tenere; scambia quelle mancanti.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un cassone e sei scaffali. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Restore the Robot",
+  "Tre tappeti di riparazione",
+  "Sostituisci due pezzi indicati e accendi il robot per valutarlo.",
+  "Modelli e difetti vengono combinati; conserva solo quelli utili alla tua esposizione.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con tre tappeti di riparazione. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Open the Wall",
+  "Una parete rigenerabile per giocatore",
+  "Stacca piastrelle e recupera oggetti nelle nicchie.",
+  "Indizi sulla superficie guidano il prossimo colpo; incassa prima di esaurire gli attrezzi del lotto.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con una parete rigenerabile per giocatore. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Find the Gold",
+  "Quattro vasche di sabbia",
+  "Compra un secchio, setaccialo e separa le pepite.",
+  "Movimenti controllati evitano di perdere frammenti; scegli lotti con composizioni diverse.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con quattro vasche di sabbia. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Unpack the Box",
+  "Un nastro e un tavolo",
+  "Apri scatole, sistema il contenuto in set e vendi.",
+  "Puoi vendere subito o occupare il tavolo aspettando il pezzo mancante.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un nastro e un tavolo. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Fix the Clock",
+  "Un banco con tre ingranaggi",
+  "Riconosci il pezzo rotto, sostituiscilo e consegna l'orologio.",
+  "Schemi brevi variabili premiano l'osservazione; ordini in serie danno bonus di precisione.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un banco con tre ingranaggi. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Clean the Shell",
+  "Un lavandino e un pannello espositivo",
+  "Pulisci conchiglie e disponile in gruppi da vendere.",
+  "Forma e colore guidano lotti tematici; alcuni esemplari meritano un posto nella collezione.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un lavandino e un pannello espositivo. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Find the Fossil",
+  "Una vasca di sabbia per base",
+  "Spazzola i punti sospetti, estrai ossa e completa piccoli scheletri.",
+  "La posizione dei frammenti cambia a ogni riempimento; scegli quali set completare per primi.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con una vasca di sabbia per base. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Repair the Phone",
+  "Un banco di tre slot",
+  "Individua il componente guasto, sostituiscilo e prova il telefono.",
+  "Tre test leggibili distinguono i difetti; compra lotti in base ai ricambi che possiedi.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un banco di tre slot. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Polish the Coin",
+  "Una pressa e un album",
+  "Pulisci monete senza consumare il disegno e vendi i doppioni.",
+  "Fermarsi al momento giusto conserva il grado; serie diverse danno obiettivi brevi.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con una pressa e un album. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Decode the Safe",
+  "Una cassaforte sul banco",
+  "Osserva una sequenza di luci, ripetila e vendi il contenuto recuperato.",
+  "Sequenze brevi cambiano ordine; scegli difficoltà e ricompensa prima del tentativo.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con una cassaforte sul banco. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Sort the Buttons",
+  "Un tavolo e sei vasetti",
+  "Separa bottoni per colore e forma per completare ordini.",
+  "Due ordini possono condividere pezzi: decidi quale chiudere prima usando il tavolo limitato.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un tavolo e sei vasetti. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Restore the Helmet",
+  "Due supporti e una cassa ricambi",
+  "Pulisci un elmo, scegli il pezzo compatibile e rivendilo.",
+  "Usura e forma cambiano; collezioni visibili rendono utili i ritrovamenti insoliti.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con due supporti e una cassa ricambi. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Open the Geode",
+  "Un banco con morsa",
+  "Osserva le crepe, orienta il geode e aprilo con un colpo.",
+  "Il taglio decide quanto cristallo conservi; esponi le coppie più belle.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un banco con morsa. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Fix the Arcade",
+  "Tre cabinati in un piccolo lotto",
+  "Ripara un comando indicato, prova dieci secondi di gioco e consegna il cabinato.",
+  "Tre minigiochi riutilizzati e guasti combinati; insegui risultati migliori nelle prove.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con tre cabinati in un piccolo lotto. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Find the Marble",
+  "Una sabbiera e sei vetrine",
+  "Setaccia biglie, raggruppale e vendi o scambia i doppioni.",
+  "Scegli dove setacciare usando riflessi visibili; completa serie con pochi posti in vetrina.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con una sabbiera e sei vetrine. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Clean the Statue",
+  "Un piedistallo per giocatore",
+  "Pulisci piccole statue ruotandole e consegnale.",
+  "Zone fragili richiedono getti diversi; bilancia tempo e qualità per gli ordini.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un piedistallo per giocatore. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Restore the Music Box",
+  "Un tavolo e uno scaffale",
+  "Sistema tre parti e completa la breve sequenza musicale.",
+  "Ordine delle note e parti mancanti cambiano; esponi le scatole con melodie diverse.",
+  "Circa 45 × 45 stud: sei piccole postazioni lungo il perimetro, con un tavolo e uno scaffale. Al centro bastano arrivo dei lotti e vendita; nuovi oggetti passano dagli stessi banchi e le collezioni stanno su mensole verticali."
+ ],
+ [
+  "Make the Candy",
+  "Un banco con tre strumenti",
+  "Tira zucchero, scegli due colori e taglia porzioni per i clienti.",
+  "Precisione delle porzioni e combinazioni richieste rendono diversa ogni ordinazione.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene un banco con tre strumenti. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Run the Soup Stand",
+  "Una pentola e tre sgabelli",
+  "Combina due ingredienti, mescola al segnale e servi.",
+  "Gestisci due ordini contemporanei senza bruciare la zuppa; scopri poche ricette combinabili.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene una pentola e tre sgabelli. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Make the Shoes",
+  "Un banco e sei vetrine",
+  "Abbina suola e tomaia, scegli il colore e vendi.",
+  "I clienti chiedono attributi leggibili; usa i ritagli per completare altri ordini.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene un banco e sei vetrine. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Build the Marble Run",
+  "Una griglia da tavolo",
+  "Metti cinque pezzi, lascia cadere una biglia e incassa se raggiunge la coppa.",
+  "Cambia un pezzo alla volta per centrare bersagli diversi; il circuito occupa sempre lo stesso tavolo.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene una griglia da tavolo. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Build the Domino Run",
+  "Una pedana fissa",
+  "Piazza un numero limitato di tessere e abbatti i bersagli.",
+  "Ostacoli ricombinati chiedono percorsi diversi; precisione e pezzi avanzati aumentano il premio.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene una pedana fissa. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Make the Potion",
+  "Un calderone e sei ingredienti",
+  "Scegli due ingredienti e dosa la miscela per un ordine.",
+  "Le pozioni mostrano effetti comici brevi; trova ricette utili senza moltiplicare i sistemi.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene un calderone e sei ingredienti. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Run the Tiny Shop",
+  "Sei scaffali e una cassa",
+  "Compra merce, disponila e servi i clienti.",
+  "Spazio e domanda cambiano la scelta del rifornimento; il negozio migliora dentro lo stesso lotto.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene sei scaffali e una cassa. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Pack the Crate",
+  "Un tavolo da imballaggio",
+  "Incastra oggetti in una cassa e spedisci dal pulsante sul banco.",
+  "Sagome nuove, rotazioni e merce fragile rendono ogni incastro diverso.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene un tavolo da imballaggio. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Make the Pizza",
+  "Un forno e un bancone",
+  "Stendi, distribuisci due ingredienti e sforna al momento giusto.",
+  "Ordini simultanei chiedono priorità; quantità e cottura contano più degli upgrade numerici.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene un forno e un bancone. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Build the Toy Train",
+  "Un tavolo con binari a griglia",
+  "Collega una stazione a due cassette e invia il trenino.",
+  "Scambi e percorsi brevi vanno riorganizzati quando cambiano i carichi richiesti.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene un tavolo con binari a griglia. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Forge the Key",
+  "Una forgia e una rastrelliera",
+  "Scegli un grezzo, batti tre denti e prova la chiave.",
+  "Sagome di serrature diverse premiano precisione; i ritagli tornano nel prossimo grezzo.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene una forgia e una rastrelliera. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Make the Snow Globe",
+  "Un banco e tre scaffali",
+  "Combina base, figura e neve per vendere globi.",
+  "Gli ordini chiedono temi diversi; conserva combinazioni da mostrare agli amici.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene un banco e tre scaffali. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Run the Juice Stand",
+  "Due spremiagrumi e un bancone",
+  "Scegli frutta, dosa e servi bicchieri.",
+  "Con due macchine scegli quale gusto preparare in anticipo e quale su richiesta.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene due spremiagrumi e un bancone. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Make the Kite",
+  "Un tavolo e una ventola",
+  "Scegli forma e coda, prova l'aquilone nella corrente e vendilo.",
+  "Il test dura pochi secondi; varia vento e bersaglio, correggi un pezzo e riprova.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene un tavolo e una ventola. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Build the Bridge",
+  "Un piccolo varco su una pedana",
+  "Usa sei pezzi per sostenere un carrello di prova.",
+  "Carichi e appoggi cambiano; premia robustezza e risparmio senza simulare grandi costruzioni.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene un piccolo varco su una pedana. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Paint the Toy",
+  "Una cabina e una vetrina",
+  "Ruota un giocattolo e colora le zone indicate dal cliente.",
+  "Maschere e palette cambiano; scegli tra commissioni precise e collezioni personali.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene una cabina e una vetrina. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Sew the Plush",
+  "Un banco e quattro espositori",
+  "Abbina tre parti, scegli stoffa e imbottisci un pupazzo.",
+  "Materiali limitati e richieste diverse creano scelte; i pupazzi restano visibili nella base.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene un banco e quattro espositori. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Run the Car Wash",
+  "Una sola corsia con veicoli piccoli",
+  "Bagna, spazzola e risciacqua un veicolo, poi incassa.",
+  "Lo sporco cambia posizione; gestisci qualità e coda senza aggiungere altre corsie.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene una sola corsia con veicoli piccoli. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Make the Sandwich",
+  "Un banco con sei ingredienti",
+  "Impila gli strati richiesti e servi senza far cadere il panino.",
+  "Ordini più alti richiedono equilibrio; scegli velocità o precisione.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene un banco con sei ingredienti. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Carve the Soap",
+  "Un banco con tre sagome",
+  "Togli sezioni da un blocco di sapone e consegna la forma.",
+  "Percorsi di taglio diversi salvano materiale; i ritagli diventano il blocco successivo.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene un banco con tre sagome. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Fill the Vending Machine",
+  "Un distributore per base",
+  "Scegli quattro prodotti, rifornisci e raccogli gli incassi.",
+  "La domanda cambia in turni brevi; interpreta gli acquisti e sostituisci il prodotto meno utile.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene un distributore per base. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Make the Candle",
+  "Quattro stampi su un tavolo",
+  "Versa strati di cera, centra lo stoppino e vendi.",
+  "Scegli forme e colori per ordini diversi; puoi riusare gli avanzi nei lotti successivi.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene quattro stampi su un tavolo. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Build the Launcher",
+  "Una postazione di tiro corta",
+  "Monta tre parti e lancia una palla verso i bersagli.",
+  "Scegli potenza o controllo; cambia un componente per risolvere il prossimo tiro.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene una postazione di tiro corta. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Run the Claw Machine",
+  "Una macchina e sei mensole",
+  "Posiziona pochi premi, guida la pinza e vendi o conserva quelli presi.",
+  "Peso e presa sono leggibili; spostare un premio può aprire l'accesso a un altro.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene una macchina e sei mensole. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ],
+ [
+  "Make the Sign",
+  "Un banco e una parete espositiva",
+  "Componi tre lettere, scegli luci e consegna l'insegna.",
+  "Richieste di colori e ingombro diversi cambiano l'incastro; mostra le creazioni migliori.",
+  "Baseplate di circa 50 × 50 stud: ogni piccolo lotto contiene un banco e una parete espositiva. Tieni strumenti e consegna a pochi passi e un punto comune al centro; cambiano ordini e pezzi sul banco, mentre il numero di postazioni resta fisso."
+ ]
 ];
 const pairData = [
-['Dig','Build','Scava terra e usala subito per costruire la tua casa: ogni stanza richiede materiali trovati più in profondità.'],
-['Tow','Repair','Recupera auto bloccate e riparale nella tua officina: i mezzi restaurati ti permettono recuperi sempre più impegnativi.'],
-['Catch','Cook','Pesca dal molo e cucina ciò che trovi: ogni ricetta riuscita amplia un ristorante costruito direttamente sull’acqua.'],
-['Demolish','Rebuild','Smonta edifici pericolanti e riusa i pezzi per ricostruirli: il quartiere cambia davvero in base alle tue scelte.'],
-['Grow','Brew','Coltiva ingredienti e mescola bevande dagli effetti visibili: scopri ricette e apri un chiosco dove gli amici possono provarle.'],
-['Merge','Throw','Unisci palline uguali e lanciale contro torri avversarie: scegli se tirare subito o rischiare per ottenere un colpo più grande.'],
-['Clean','Auction','Pulisci oggetti recuperati per scoprirne dettagli e valore, poi vendili in aste con monete di gioco per ampliare il laboratorio.'],
-['Chop','Carve','Taglia legno e scolpiscilo seguendo sagome semplici: trasforma tronchi in mobili e statue per il tuo negozio.'],
-['Build','Sail','Costruisci una barca con i materiali raccolti e salpa: ogni isola offre pezzi che cambiano il comportamento dello scafo.'],
-['Rescue','Tame','Salva animali spaventati e conquista la loro fiducia: ciascuno aiuta a raggiungere nuove aree del tuo rifugio.'],
-['Pack','Deliver','Sistema merci fragili nel furgone e consegnale: la disposizione del carico decide cosa arriverà intero e quanto potrai espanderti.'],
-['Mine','Forge','Estrai metalli e forgia attrezzi che usi davvero: ogni nuovo strumento apre una zona diversa della miniera.'],
-['Hide','Spy','Nasconditi tra gli arredi e osserva un incontro segreto: raccogli indizi senza farti riconoscere per sbloccare nuovi incarichi.'],
-['Farm','Stock','Raccogli prodotti e riempi il tuo negozio: le richieste degli abitanti ti aiutano a scegliere cosa coltivare dopo.'],
-['Repair','Race','Ripara un’auto con pochi pezzi, poi provala in gara: usa i risultati per capire quale componente migliorare.'],
-['Lift','Stack','Solleva container con una gru e impilali sulle navi: carichi stabili finanziano gru più grandi e nuove banchine.'],
-['Explore','Decode','Esplora rovine e decifra simboli con associazioni visive: ogni porta aperta completa una mappa esposta nella tua base.'],
-['Collect','Sculpt','Raccogli materiali diversi e scolpisci creature: le statue completate popolano un parco visitabile dagli amici.'],
-['Pump','Rescue','Svuota locali allagati per raggiungere chi è bloccato: le attrezzature recuperate permettono interventi in edifici sempre più grandi.'],
-['Build','Launch','Costruisci un razzo e lancialo: recupera dati e parti sopravvissute per raggiungere una nuova destinazione al tentativo successivo.'],
-['Wash','Paint','Lava vecchi veicoli e dipingili su commissione: ogni lavoro completato entra nel catalogo pubblico della tua carrozzeria.'],
-['Track','Catch','Segui tracce di animali fuggiti e catturali senza ferirli: riportali al parco e migliora recinti e attrezzature.'],
-['Harvest','Bottle','Raccogli frutta e imbottiglia succhi: combina gusti, servi clienti e costruisci una linea di produzione visibile.'],
-['Recruit','Defend','Salva piccoli aiutanti e assegnali alle difese: ciascuno protegge la base in modo diverso durante l’assalto successivo.'],
-['Unpack','Sell','Disimballa interi traslochi e allestisci un mercatino: riconoscere oggetti che stanno bene insieme aumenta il valore delle esposizioni.'],
-['Charge','Drive','Ricarica un piccolo veicolo e scegli fin dove spingerti: installa stazioni lungo il percorso per aprire nuove rotte.'],
-['Dig','Pump','Scava canali e pompa acqua verso un villaggio arido: ogni edificio rifornito ti aiuta ad ampliare la rete.'],
-['Weld','Ride','Salda pezzi di recupero per creare un veicolo da cavalcare: provalo su rampe e migliora ciò che si piega o si stacca.'],
-['Train','Rescue','Addestra un cane a seguire odori e affronta missioni di soccorso: nuove abilità rendono accessibili zone prima troppo difficili.'],
-['Stack','Climb','Impila casse e arrampicati per recuperare materiali in alto: decidi se allargare la base o tentare un piano in più.'],
-['Cook','Deliver','Prepara piatti che devono arrivare caldi: organizza le consegne e amplia la cucina con i guadagni dei clienti soddisfatti.'],
-['Demolish','Sort','Demolisci con precisione e separa i materiali recuperati: costruisci un deposito in cui quasi ogni pezzo trova un nuovo uso.'],
-['Brew','Feed','Prepara miscele per creature affamate: osserva cosa apprezzano e usa i loro talenti per migliorare il tuo piccolo allevamento.'],
-['Scout','Build','Esplora un’isola per scegliere il terreno, poi costruisci un rifugio: posizione e materiali decidono come resisterai alla tempesta.'],
-['Smuggle','Patrol','Una squadra nasconde merci buffe nei carichi, l’altra ispeziona: ruoli alternati e veicoli personalizzati cambiano ogni controllo.'],
-['Sew','Sell','Cuci vestiti con forme semplici e apri una boutique: gli abitanti indossano davvero le creazioni che acquistano.'],
-['Refuel','Fly','Rifornisci un piccolo aereo e consegna provviste: apri scali su nuove isole per estendere gradualmente la tua autonomia.'],
-['Trap','Investigate','Piazza trappole fotografiche e studia le immagini: scopri quale creatura visita il campo e prepara la prossima osservazione.'],
-['Forge','Trade','Forgia componenti scelti da te e scambiali con altri giocatori: specializzati in pezzi utili a completare macchine diverse.'],
-['Plant','Defend','Pianta alberi per rallentare vento e sabbia: proteggi il villaggio e trasformi il deserto in un luogo abitabile.'],
-['Drill','Explore','Perfora una parete e attraversa il passaggio: ogni cavità scoperta offre materiali per rendere la tua macchina più capace.'],
-['Pull','Rescue','Aggancia corde ai mezzi in difficoltà e tirali al sicuro: gli amici gestiscono ancoraggi e recuperi sempre più grandi.'],
-['Carve','Sail','Scava un tronco per farne una canoa: provala sul fiume e migliora la forma per raggiungere nuove rive.'],
-['Sort','Stock','Smista consegne e scegli dove esporle: i clienti percorrono davvero gli scaffali e premiano un negozio organizzato bene.'],
-['Build','Dock','Costruisci un porto e guida le barche all’attracco: navi più grandi richiedono banchine migliori e portano nuovi materiali.'],
-['Chase','Steal','Ruba una bandiera e scappa mentre i difensori ti inseguono: il peso delle bandiere extra rende rischioso prenderne troppe.'],
-['Excavate','Rebuild','Scopri le fondamenta di una città sepolta e ricostruiscila: ogni edificio completato rende comprensibile una parte della sua storia.'],
-['Flip','Invest','Compra locali trascurati, rinnovali con interventi visibili e rivendili: investi monete di gioco in progetti via via più grandi.'],
-['Manage','Recruit','Gestisci una squadra di traslocatori con talenti diversi: forma coppie adatte agli oggetti e apri nuove sedi operative.'],
-['Unlock','Escape','Libera una serratura con un piccolo rompicapo e scegli la prossima porta: gli strumenti trovati aprono percorsi diversi nella fuga.']
+ [
+  "Dig",
+  "Build",
+  "Una sabbiera e una griglia da tavolo: scava blocchi, costruisci un sostegno e prova un carico. La disposizione dei blocchi cambia; reinvesti in sagome diverse."
+ ],
+ [
+  "Tow",
+  "Repair",
+  "Un cortile con un verricello: tira un piccolo veicolo sul banco, sostituisci il guasto indicato e vendilo. Scegli lotti compatibili con i tuoi ricambi."
+ ],
+ [
+  "Catch",
+  "Cook",
+  "Una vasca e una piastra: pesca, cuoci al segnale e servi. Alterna pesci richiesti e cotture diverse per gestire due ordini."
+ ],
+ [
+  "Demolish",
+  "Rebuild",
+  "Una pedana rigenerabile: smonta una torre di dieci blocchi, riusa i pezzi e prova la nuova struttura. Cambiano bersaglio e limite di pezzi."
+ ],
+ [
+  "Grow",
+  "Brew",
+  "Quattro vasi e un calderone: coltiva due ingredienti, dosa e vendi pozioni. Scegli le colture in base alle ricette richieste."
+ ],
+ [
+  "Merge",
+  "Throw",
+  "Una piccola arena: unisci due palle uguali e tira ai bersagli. Accumulare aumenta il colpo ma lascia meno tempo per mirare."
+ ],
+ [
+  "Clean",
+  "Auction",
+  "Un banco e una pedana d'asta: pulisci un oggetto e scegli se accettare un'offerta NPC o completare un set. Solo monete di gioco, valore suggerito da indizi."
+ ],
+ [
+  "Chop",
+  "Carve",
+  "Un ceppo e un banco: taglia un piccolo tronco, scegli la sagoma e vendi la scultura. Nodi visibili cambiano il taglio più conveniente."
+ ],
+ [
+  "Build",
+  "Sail",
+  "Una vasca corta: monta una barchetta con cinque pezzi e falla attraversare con un carico. Vento e peso cambiano tra le prove."
+ ],
+ [
+  "Rescue",
+  "Tame",
+  "Un recinto e un piccolo box centrale: libera un animaletto, usa il cibo adatto e affidalo a un cliente. Segnali visivi indicano cibo e momento."
+ ],
+ [
+  "Pack",
+  "Deliver",
+  "Un tavolo e tre sportelli vicini: incastra oggetti in un pacco e consegnalo a piedi. Scegli carichi grandi o più viaggi sicuri."
+ ],
+ [
+  "Mine",
+  "Forge",
+  "Una roccia rigenerabile e una forgia: estrai il metallo e modella un attrezzo per ordini brevi. Purezza e taglio guidano cosa produrre."
+ ],
+ [
+  "Hide",
+  "Spy",
+  "Una stanza con arredi: nascondi un oggetto e osserva gli altri per dedurre chi lo possiede. Scambio di ruoli e pochi indizi per round."
+ ],
+ [
+  "Farm",
+  "Stock",
+  "Quattro aiuole e quattro scaffali: raccogli, rifornisci e vendi ai passanti NPC. Domanda e spazio impongono quali piante tenere."
+ ],
+ [
+  "Repair",
+  "Race",
+  "Un banco e un circuito da tavolo: monta tre pezzi su un'auto giocattolo e corri un giro. Curve e rettilinei favoriscono configurazioni diverse."
+ ],
+ [
+  "Lift",
+  "Stack",
+  "Una gru fissa e una piattaforma: solleva casse e completa pile stabili. Forme, pesi e ordine delle consegne cambiano ogni lotto."
+ ],
+ [
+  "Explore",
+  "Decode",
+  "Una stanza con nove cassetti: osserva simboli, scegli quali aprire e ricostruisci un codice. Nuove disposizioni riusano gli stessi oggetti."
+ ],
+ [
+  "Collect",
+  "Sculpt",
+  "Tre cassette materiali e un banco: combina pezzi in piccole statue e vendi su richiesta. Gestisci i materiali limitati per completare più ordini."
+ ],
+ [
+  "Pump",
+  "Rescue",
+  "Una vasca e tre box: sposta il tubo per abbassare l'acqua e recuperare giocattoli. Perdite alternate impongono priorità diverse."
+ ],
+ [
+  "Build",
+  "Launch",
+  "Una piattaforma e un bersaglio basso: monta tre pezzi di razzo giocattolo e lancialo. Cambia carico e vento; modifica un pezzo e riprova."
+ ],
+ [
+  "Wash",
+  "Paint",
+  "Una cabina per giocattoli: lava, colora le zone richieste e vendi. Alterna ordini rapidi e lavori precisi con margini diversi."
+ ],
+ [
+  "Track",
+  "Catch",
+  "Un recinto con sei nascondigli: segui briciole visibili, trova l'animaletto e riportalo al nido. Percorsi e nascondigli si ricombinano."
+ ],
+ [
+  "Harvest",
+  "Bottle",
+  "Quattro piante e un imbottigliatore: raccogli frutta, dosa gusti e servi. Prepara scorte scegliendo tra due ordini in arrivo."
+ ],
+ [
+  "Recruit",
+  "Defend",
+  "Una piazzola con quattro posti: scegli tre aiutanti e difendi una cassa da ondate brevi. Nemici con resistenze diverse chiedono di riposizionarli."
+ ],
+ [
+  "Unpack",
+  "Sell",
+  "Un tavolo e sei espositori: apri lotti, forma set e vendi. Tieni un doppione utile o libera subito il posto per un nuovo lotto."
+ ],
+ [
+  "Charge",
+  "Drive",
+  "Un circuito corto: carica un'auto giocattolo e prova a fermarla sulla zona premio. Più carica significa distanza maggiore ma più rischio di superarla."
+ ],
+ [
+  "Dig",
+  "Pump",
+  "Una vasca a griglia: apri canali e pompa acqua nei contenitori richiesti. La disposizione dei blocchi cambia a ogni prova."
+ ],
+ [
+  "Weld",
+  "Ride",
+  "Un banco e una rampa: salda tre parti di un carrellino e prova a superare un dosso. Bilancia peso e ruote per carichi diversi."
+ ],
+ [
+  "Train",
+  "Rescue",
+  "Un recinto con tre ostacoli: insegna al cane un comando e recupera il giocattolo indicato. Alterna richiami e percorsi corti ricombinati."
+ ],
+ [
+  "Stack",
+  "Climb",
+  "Una piazzola e un bersaglio basso: impila casse e sali. Scegli basi stabili o costruzioni veloci usando pezzi diversi ogni round."
+ ],
+ [
+  "Cook",
+  "Deliver",
+  "Una piastra e tre tavoli: cuoci e porta i piatti prima che si raffreddino. Decidi l'ordine delle cotture e quante porzioni trasportare."
+ ],
+ [
+  "Demolish",
+  "Sort",
+  "Una pedana con strutture di dieci pezzi: smonta e separa i materiali. Colpire l'appoggio giusto salva pezzi fragili per ordini di recupero."
+ ],
+ [
+  "Brew",
+  "Feed",
+  "Un calderone e tre recinti: prepara una miscela e nutri la creatura adatta. Le preferenze visibili cambiano; usa gli avanzi nel prossimo pasto."
+ ],
+ [
+  "Scout",
+  "Build",
+  "Una piccola arena: osserva per dieci secondi la direzione del vento e costruisci un riparo con sei pezzi. Ogni prova cambia direzione e carico."
+ ],
+ [
+  "Smuggle",
+  "Patrol",
+  "Un posto di controllo e due banchi: nascondi un oggetto buffo nel carico mentre l'altro ispeziona. Tentativi limitati e ruoli alternati."
+ ],
+ [
+  "Sew",
+  "Sell",
+  "Un tavolo e tre manichini: abbina stoffa e sagoma, cuci al segnale e vendi. Richieste variabili e riuso dei ritagli guidano le scelte."
+ ],
+ [
+  "Refuel",
+  "Fly",
+  "Una pista da tavolo: dosa carburante in un aereo giocattolo e lancialo su un bersaglio vicino. Troppo carburante lo fa oltrepassare; regola in base al carico."
+ ],
+ [
+  "Trap",
+  "Investigate",
+  "Una stanza con sei tane: posiziona due fototrappole e deduci quale creatura è passata. Impronte parziali e tane cambiate rinnovano ogni round."
+ ],
+ [
+  "Forge",
+  "Trade",
+  "Una forgia e sei banchi: crea componenti con sagome diverse e scambia doppioni per completare set. Tutti i pezzi hanno un uso negli ordini locali."
+ ],
+ [
+  "Plant",
+  "Defend",
+  "Un quadrato con quattro aiuole: pianta ostacoli per proteggere un raccolto da parassiti a ondate. Direzioni diverse chiedono di ridisporre le piante."
+ ],
+ [
+  "Drill",
+  "Explore",
+  "Un blocco rigenerabile sul banco: segui segnali di profondità e fora per trovare nicchie. Decidi quali punti sondare con una batteria limitata."
+ ],
+ [
+  "Pull",
+  "Rescue",
+  "Una vasca poco profonda: aggancia giocattoli e tirali fuori senza urtare i bordi. Scegli l'angolo in base a peso e ostacoli del lotto."
+ ],
+ [
+  "Carve",
+  "Sail",
+  "Un banco e una vasca: scava una barchetta di legno e provala con un peso. Ritocca la forma per tenere l'equilibrio in correnti diverse."
+ ],
+ [
+  "Sort",
+  "Stock",
+  "Un nastro e quattro scaffali: separa merci e rifornisci secondo gli ordini. Scegli quali cassette svuotare prima che arrivi il lotto successivo."
+ ],
+ [
+  "Build",
+  "Dock",
+  "Una vasca con tre posti d'attracco: disponi pontili modulari e guida barchette ai posti richiesti. Dimensioni e ordine d'arrivo cambiano."
+ ],
+ [
+  "Chase",
+  "Steal",
+  "Un cortile con due basi: prendi una bandiera e riportala indietro. Portarne due rallenta; puoi intercettare il carico in transito."
+ ],
+ [
+  "Excavate",
+  "Rebuild",
+  "Una sabbiera e un piedistallo: estrai cinque frammenti e ricomponi una piccola statua. Indizi e rotazioni cambiano, la mappa resta fissa."
+ ],
+ [
+  "Flip",
+  "Invest",
+  "Un banco dell'usato: compra oggetti con difetti leggibili, riparali e rivendili. Scegli tra margine basso sicuro e lotti che richiedono più ricambi."
+ ],
+ [
+  "Manage",
+  "Recruit",
+  "Una postazione con tre macchine: assegna due aiutanti e gestisci ordini brevi. Cambiano i colli di bottiglia: sposta gli aiutanti invece di aggiungere macchine."
+ ],
+ [
+  "Unlock",
+  "Escape",
+  "Una sola stanza: risolvi tre lucchetti con indizi visivi e apri l'uscita. Codici e posizione degli indizi si ricombinano in round di due minuti."
+ ]
+];
+const wordIdeaData = [
+ [
+  "Grow",
+  "Grow a Popcorn Tree",
+  "Quattro alberelli, uno scuotitore e un banco",
+  "Coltiva pannocchie, scegli quando scuotere l'albero e vendi sacchetti di popcorn.",
+  "Scuotere presto dà raccolti rapidi; aspettare cambia dimensione e gusto dei chicchi.",
+  "Circa 60 × 60 stud per sei piccoli lotti: ogni base contiene quattro alberelli, uno scuotitore e un banco. Un vialetto porta a un solo punto vendita comune; piante e creature migliorano negli slot esistenti."
+ ],
+ [
+  "Dig",
+  "Dig a Mystery Egg",
+  "Una sabbiera, tre incubatori e sei mensole",
+  "Segui le crepe nella sabbia, dissotterra uova e fai schiudere piccoli animali da esporre o vendere.",
+  "Gli indizi suggeriscono la famiglia; scegli quali uova occupano i tre incubatori.",
+  "Circa 60 × 60 stud per sei piccoli lotti: ogni base contiene una sabbiera, tre incubatori e sei mensole. Un vialetto porta a un solo punto vendita comune; piante e creature migliorano negli slot esistenti."
+ ],
+ [
+  "Steal",
+  "Steal a Cookie Jar",
+  "Sei basi attorno a una cucina centrale",
+  "Prendi un barattolo dalla cucina e riportalo nella tua dispensa mentre gli altri intercettano i carichi.",
+  "Due barattoli rallentano; il contenuto depositato è salvo, quindi il rischio riguarda il viaggio.",
+  "Un quadrato di circa 45 × 45 stud contiene sei basi attorno a una cucina centrale. L'azione resta al centro, le partenze e il deposito sui bordi. Due o tre ripari bassi bastano; round nuovi riusano gli stessi ostacoli."
+ ],
+ [
+  "Build",
+  "Build a Snack Tower",
+  "Un tavolo di costruzione e una bilancia",
+  "Impila snack di forme diverse e consegna una torre stabile ai clienti.",
+  "L'ordine dei pezzi cambia l'equilibrio; scegli altezza o stabilità in base alla richiesta.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un tavolo di costruzione e una bilancia. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Fix",
+  "Fix a Claw Machine",
+  "Un banco e una macchina da provare",
+  "Sostituisci il pezzo guasto, regola la presa e supera un recupero prima di vendere la macchina.",
+  "Premi con pesi diversi chiedono regolazioni diverse; impari a leggere il guasto.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banco e una macchina da provare. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Sell",
+  "Sell a Weird Sandwich",
+  "Un banco ingredienti e tre posti cliente",
+  "Compra ripieni buffi, componi panini e decidi il prezzo prima del servizio.",
+  "Gli indizi dei clienti aiutano a stimare il prezzo; ingredienti limitati impongono priorità.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banco ingredienti e tre posti cliente. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Catch",
+  "Catch a Falling Star",
+  "Un cortile con sei cesti e un punto deposito",
+  "Afferra stelle morbide in caduta e deposita i colori richiesti.",
+  "Il cesto pieno rallenta: scegli tra inseguire una stella rara e mettere al sicuro il carico.",
+  "Un quadrato di circa 45 × 45 stud contiene un cortile con sei cesti e un punto deposito. L'azione resta al centro, le partenze e il deposito sui bordi. Due o tre ripari bassi bastano; round nuovi riusano gli stessi ostacoli."
+ ],
+ [
+  "Clean",
+  "Clean a Treasure Chest",
+  "Un lavandino e quattro supporti",
+  "Pulisci casse incrostate, leggi il simbolo emerso e apri quella adatta al tuo set.",
+  "Gli indizi compaiono prima della pulizia completa; decidi quale cassa finire per prima.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un lavandino e quattro supporti. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Craft",
+  "Craft a Wind-Up Bug",
+  "Un banco di tre slot e una pista corta",
+  "Combina corpo, zampe e molla, prova l'insetto e vendilo su richiesta.",
+  "Una molla forte aumenta velocità ma riduce controllo; cambia una parte e riprova.",
+  "Una pedana di circa 50 × 35 stud contiene un banco di tre slot e una pista corta. Banco e traguardo sono vicini alla partenza; la prova dura pochi secondi e riparte sulla stessa pista con un carico diverso."
+ ],
+ [
+  "Cook",
+  "Cook a Giant Pancake",
+  "Una piastra e un piatto di consegna",
+  "Dosa impasto, gira la frittella e aggiungi una guarnizione prima di servirla.",
+  "Pancake più grandi valgono di più ma sono difficili da girare; varia la porzione richiesta.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa una piastra e un piatto di consegna. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Collect",
+  "Collect Tiny Bottles",
+  "Un nastro, un banco e sei espositori",
+  "Recupera bottigliette, abbinale per colore e forma e vendi i set.",
+  "La vetrina limitata obbliga a scegliere doppioni utili o incasso immediato.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un nastro, un banco e sei espositori. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Mine",
+  "Mine a Jelly Cube",
+  "Un blocco gelatinoso rigenerabile e tre contenitori",
+  "Stacca cubetti seguendo le venature e completa vaschette di gusti.",
+  "Colpi grandi sono veloci ma mescolano gli strati; la precisione conserva gusti puri.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un blocco gelatinoso rigenerabile e tre contenitori. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Chop",
+  "Chop a Candy Log",
+  "Un ceppo e una bilancia",
+  "Taglia tronchi di caramella in porzioni e vendi quelle del peso richiesto.",
+  "La sezione mostra il ripieno; scegli il punto di taglio e riusa gli avanzi.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un ceppo e una bilancia. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Farm",
+  "Farm a Rainbow Snail",
+  "Quattro recinti e quattro piante basse",
+  "Nutri lumache con foglie colorate e raccogli piccoli gusci decorativi da vendere.",
+  "L'alimentazione influenza il disegno; scegli quali combinazioni tenere nei recinti.",
+  "Circa 60 × 60 stud per sei piccoli lotti: ogni base contiene quattro recinti e quattro piante basse. Un vialetto porta a un solo punto vendita comune; piante e creature migliorano negli slot esistenti."
+ ],
+ [
+  "Hunt",
+  "Hunt a Dust Bunny",
+  "Una stanza con sei mobili e tre trappole morbide",
+  "Individua movimenti nella polvere, cattura batuffoli animati e consegnali.",
+  "I segnali indicano la tana; sposta poche trappole invece di inseguire bersagli casuali.",
+  "Un quadrato di circa 45 × 45 stud contiene una stanza con sei mobili e tre trappole morbide. L'azione resta al centro, le partenze e il deposito sui bordi. Due o tre ripari bassi bastano; round nuovi riusano gli stessi ostacoli."
+ ],
+ [
+  "Race",
+  "Race a Shopping Basket",
+  "Un circuito ovale corto e un banco ruote",
+  "Monta un cestino con tre parti e completa gare brevi.",
+  "Ruote e carico cambiano stabilità; le curve premiano configurazioni diverse dalla sola velocità.",
+  "Una pedana di circa 50 × 35 stud contiene un circuito ovale corto e un banco ruote. Banco e traguardo sono vicini alla partenza; la prova dura pochi secondi e riparte sulla stessa pista con un carico diverso."
+ ],
+ [
+  "Escape",
+  "Escape the Toaster",
+  "Una pedana con sei fessure e un'uscita",
+  "Sei una fetta di pane: schiva i getti di calore e raggiungi l'uscita quando si apre.",
+  "Segnali anticipano il calore; puoi raccogliere burro rischiando un percorso meno sicuro.",
+  "Un quadrato di circa 45 × 45 stud contiene una pedana con sei fessure e un'uscita. L'azione resta al centro, le partenze e il deposito sui bordi. Due o tre ripari bassi bastano; round nuovi riusano gli stessi ostacoli."
+ ],
+ [
+  "Survive",
+  "Survive the Spill",
+  "Un tavolo rialzato con pochi ripari",
+  "Resta sui punti asciutti mentre bevande diverse invadono il tavolo a ondate brevi.",
+  "Le macchie sono anticipate; scegli un riparo vicino o un bonus più esposto.",
+  "Un quadrato di circa 45 × 45 stud contiene un tavolo rialzato con pochi ripari. L'azione resta al centro, le partenze e il deposito sui bordi. Due o tre ripari bassi bastano; round nuovi riusano gli stessi ostacoli."
+ ],
+ [
+  "Deliver",
+  "Deliver a Wobbly Sundae",
+  "Un freezer e tre tavoli nello stesso cortile",
+  "Componi un gelato e portalo al tavolo evitando scossoni.",
+  "Più palline aumentano il premio e l'oscillazione; scegli quante portare insieme.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un freezer e tre tavoli nello stesso cortile. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Load",
+  "Load a Tiny Elevator",
+  "Un montacarichi basso e due sportelli",
+  "Incastra il carico nella cabina e invialo al piano indicato dal banco.",
+  "Ordini e pesi cambiano; cerca un incastro compatto senza schiacciare oggetti fragili.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un montacarichi basso e due sportelli. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Wash",
+  "Wash a Mud Puppy",
+  "Due vasche e quattro cucce",
+  "Lava piccoli cuccioli di fango animato e scegli se venderli o tenerli.",
+  "Ogni cucciolo rivela un disegno; getti diversi puliscono punti diversi senza spaventarlo.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa due vasche e quattro cucce. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Paint",
+  "Paint a Rubber Duck",
+  "Una cabina girevole e sei mensole",
+  "Colora zone di paperelle secondo gli ordini e consegna.",
+  "Poche maschere ricombinate creano richieste diverse; conserva disegni per la tua collezione.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa una cabina girevole e sei mensole. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Trade",
+  "Trade a Puzzle Piece",
+  "Sei banchi e un album di quattro figure",
+  "Ottieni frammenti da prove brevi, scambia doppioni e completa figure.",
+  "Il valore dipende dal pezzo che ti manca, non solo dalla rarità; offerte visibili e confermate.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa sei banchi e un album di quattro figure. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Smuggle",
+  "Smuggle a Banana",
+  "Due tavoli separati da un posto di controllo",
+  "Nascondi una banana buffa tra oggetti e prova a superare l'ispezione del rivale.",
+  "Il controllore ha due aperture; scegli ingombri credibili e scambia ruolo al round dopo.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa due tavoli separati da un posto di controllo. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Rescue",
+  "Rescue a Bath Toy",
+  "Una vasca con tre scarichi e una pinza",
+  "Recupera giocattoli prima che una corrente li trascini nello scarico.",
+  "Peso e galleggiamento suggeriscono la presa; scegli il bersaglio invece di afferrare tutto.",
+  "Circa 40 × 40 stud: Una vasca con tre scarichi e una pinza. La vasca occupa il centro; comandi, consegna e mensole sono tutti lungo il bordo, raggiungibili in pochi passi. Cambiano carichi e obiettivi dentro lo stesso contenitore."
+ ],
+ [
+  "Guard",
+  "Guard a Golden Donut",
+  "Un piedistallo centrale e quattro ripari",
+  "Difendi la ciambella mentre altri tentano di portarla alla propria porta.",
+  "Ruoli alternati, percorso visibile e carico lento creano scorte e finte diverse.",
+  "Un quadrato di circa 45 × 45 stud contiene un piedistallo centrale e quattro ripari. L'azione resta al centro, le partenze e il deposito sui bordi. Due o tre ripari bassi bastano; round nuovi riusano gli stessi ostacoli."
+ ],
+ [
+  "Feed",
+  "Feed a Hungry Hat",
+  "Tre cappelli animati e sei cibi",
+  "Nutri cappelli con combinazioni e vendi i piccoli accessori che sputano.",
+  "La forma della bocca suggerisce preferenze; scopri ricette e gestisci tre posti limitati.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa tre cappelli animati e sei cibi. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Train",
+  "Train a Paper Frog",
+  "Un banco piegatura e tre bersagli",
+  "Allena una rana di carta regolando piega e forza del salto.",
+  "Distanze diverse richiedono controllo; perfeziona lo stesso esemplare invece di comprare solo potenza.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banco piegatura e tre bersagli. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Tame",
+  "Tame a Rolling Rock",
+  "Tre recinti e un cortile con cuscini",
+  "Calma sassi animati con segnali e portali al recinto.",
+  "Ogni carattere reagisce a pause o movimento; scegli il momento del richiamo.",
+  "Circa 60 × 60 stud per sei piccoli lotti: ogni base contiene tre recinti e un cortile con cuscini. Un vialetto porta a un solo punto vendita comune; piante e creature migliorano negli slot esistenti."
+ ],
+ [
+  "Breed",
+  "Breed a Button Bug",
+  "Quattro terrari e una bacheca",
+  "Abbina insetti a forma di bottone e raccogli piccoli da vendere o conservare.",
+  "Colore e numero di puntini si ereditano; seleziona genitori con spazio limitato.",
+  "Circa 60 × 60 stud per sei piccoli lotti: ogni base contiene quattro terrari e una bacheca. Un vialetto porta a un solo punto vendita comune; piante e creature migliorano negli slot esistenti."
+ ],
+ [
+  "Ride",
+  "Ride a Soap Bar",
+  "Una pista corta con tre corsie",
+  "Scivola su una saponetta e fermati vicino al bersaglio.",
+  "Acqua e peso cambiano attrito; anticipa la frenata o tenta un rimbalzo redditizio.",
+  "Una pedana di circa 50 × 35 stud contiene una pista corta con tre corsie. Banco e traguardo sono vicini alla partenza; la prova dura pochi secondi e riparte sulla stessa pista con un carico diverso."
+ ],
+ [
+  "Drive",
+  "Drive a Jelly Cart",
+  "Un circuito compatto e una zona carico",
+  "Trasporta gelatine con un carrello e incassa quelle arrivate intere.",
+  "Curve strette e carico oscillante fanno scegliere tra velocità e quantità.",
+  "Una pedana di circa 50 × 35 stud contiene un circuito compatto e una zona carico. Banco e traguardo sono vicini alla partenza; la prova dura pochi secondi e riparte sulla stessa pista con un carico diverso."
+ ],
+ [
+  "Fly",
+  "Fly a Paper Bat",
+  "Un banco e una vasca d'aria",
+  "Piega ali, scegli una coda e guida brevi voli verso anelli vicini.",
+  "Le correnti sono leggibili; cambia un pezzo per correggere il volo successivo.",
+  "Circa 40 × 40 stud: Un banco e una vasca d'aria. La vasca occupa il centro; comandi, consegna e mensole sono tutti lungo il bordo, raggiungibili in pochi passi. Cambiano carichi e obiettivi dentro lo stesso contenitore."
+ ],
+ [
+  "Sail",
+  "Sail a Teacup",
+  "Una vasca con tre moli",
+  "Sposta una tazza galleggiante tra piccoli moli e consegna zollette.",
+  "Il carico inclina la tazza; scegli una traversata piena o più viaggi equilibrati.",
+  "Circa 40 × 40 stud: Una vasca con tre moli. La vasca occupa il centro; comandi, consegna e mensole sono tutti lungo il bordo, raggiungibili in pochi passi. Cambiano carichi e obiettivi dentro lo stesso contenitore."
+ ],
+ [
+  "Climb",
+  "Climb a Cookie Stack",
+  "Sei piazzole con bersagli bassi",
+  "Impila biscotti di forme diverse e sali fino al premio.",
+  "Appoggi e inclinazioni contano; decidi quando consolidare e quando salire.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa sei piazzole con bersagli bassi. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Dodge",
+  "Dodge the Rolling Peas",
+  "Un tavolo con tre corsie e due ripari",
+  "Schiva piselli giganti e raccogli gettoni tra un passaggio e l'altro.",
+  "La corsia si illumina prima del lancio; scegli se rischiare il gettone centrale.",
+  "Un quadrato di circa 45 × 45 stud contiene un tavolo con tre corsie e due ripari. L'azione resta al centro, le partenze e il deposito sui bordi. Due o tre ripari bassi bastano; round nuovi riusano gli stessi ostacoli."
+ ],
+ [
+  "Chase",
+  "Chase a Runaway Sock",
+  "Una stanza con sei mobili bassi",
+  "Segui una calza animata e tagliale la strada per completare coppie.",
+  "I percorsi si ricombinano tra gli stessi mobili; osserva la svolta prima di correre.",
+  "Una sola stanza di circa 32 × 32 stud contiene una stanza con sei mobili bassi. Lascia un corridoio centrale libero e distribuisci gli oggetti lungo i bordi; nuovi lotti cambiano indizi e posizioni, senza aprire altre stanze."
+ ],
+ [
+  "Hide",
+  "Hide a Tiny Mimic",
+  "Una stanza con dodici oggetti",
+  "Un giocatore si trasforma in piccolo oggetto, gli altri cercano con pochi tentativi.",
+  "Puoi cambiare oggetto una volta; posizioni plausibili e indizi periodici alimentano la deduzione.",
+  "Un quadrato di circa 45 × 45 stud contiene una stanza con dodici oggetti. L'azione resta al centro, le partenze e il deposito sui bordi. Due o tre ripari bassi bastano; round nuovi riusano gli stessi ostacoli."
+ ],
+ [
+  "Defend",
+  "Defend a Picnic",
+  "Una tovaglia con quattro posti difesa",
+  "Disponi tre oggetti per fermare formiche a ondate brevi e salva il cibo.",
+  "Cambia la direzione d'arrivo; riposiziona gli stessi oggetti tra le ondate.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa una tovaglia con quattro posti difesa. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Attack",
+  "Attack the Pillow King",
+  "Una piccola arena e tre cuscini da lancio",
+  "Lancia cuscini al re imbottito quando scopre un lato e raccogli bottoni premio.",
+  "Segnali di posa indicano aperture; scegli quando recuperare il cuscino o coprire un amico.",
+  "Un quadrato di circa 45 × 45 stud contiene una piccola arena e tre cuscini da lancio. L'azione resta al centro, le partenze e il deposito sui bordi. Due o tre ripari bassi bastano; round nuovi riusano gli stessi ostacoli."
+ ],
+ [
+  "Explore",
+  "Explore a Mystery Drawer",
+  "Una cassettiera bassa e un tavolo",
+  "Apri uno dei nove cassetti usando indizi sulle maniglie e completa collezioni.",
+  "Hai poche aperture per lotto: scegli quali indizi seguire; il contenuto si ricombina.",
+  "Una sola stanza di circa 32 × 32 stud contiene una cassettiera bassa e un tavolo. Lascia un corridoio centrale libero e distribuisci gli oggetti lungo i bordi; nuovi lotti cambiano indizi e posizioni, senza aprire altre stanze."
+ ],
+ [
+  "Merge",
+  "Merge a Bubble Pet",
+  "Quattro vasche e sei espositori",
+  "Unisci bolle compatibili e vendi o conserva piccoli animali trasparenti.",
+  "Combinare aumenta il valore ma occupa una vasca; fermati per chiudere un set.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa quattro vasche e sei espositori. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Upgrade",
+  "Upgrade a Lemon Stand",
+  "Un banchetto con quattro slot attrezzatura",
+  "Spremi, servi e scegli quale dei quattro strumenti migliorare.",
+  "Tempi degli ordini e gusti alternati cambiano il collo di bottiglia; il banco resta piccolo.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banchetto con quattro slot attrezzatura. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Unlock",
+  "Unlock a Candy Vault",
+  "Un banco con tre serrature",
+  "Leggi segnali di caramelle, componi il codice e apri una scatola premio.",
+  "Scegli tra codici brevi o più ricchi; sbagliare consuma un tentativo, non la collezione.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banco con tre serrature. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Summon",
+  "Summon a Teapot Spirit",
+  "Tre teiere e sei ingredienti",
+  "Prepara un infuso e richiama spiritelli che producono decorazioni.",
+  "Ingredienti e durata influenzano la famiglia; decidi quale teiera liberare e quale conservare.",
+  "Circa 60 × 60 stud per sei piccoli lotti: ogni base contiene tre teiere e sei ingredienti. Un vialetto porta a un solo punto vendita comune; piante e creature migliorano negli slot esistenti."
+ ],
+ [
+  "Trap",
+  "Trap a Sneaky Marshmallow",
+  "Un tavolo con sei tane e due gabbiette",
+  "Leggi impronte zuccherine, posiziona trappole e cattura marshmallow animati.",
+  "Ogni tipo preferisce un'esca; deduci la tana prima di spendere le due posizioni.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un tavolo con sei tane e due gabbiette. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Sneak",
+  "Sneak Past the Chef",
+  "Una cucina di una stanza",
+  "Raggiungi un biscotto e riportalo all'uscita mentre il cuoco NPC si gira.",
+  "Il cuoco annuncia le svolte; scegli percorso breve esposto o ripari più lenti.",
+  "Un quadrato di circa 45 × 45 stud contiene una cucina di una stanza. L'azione resta al centro, le partenze e il deposito sui bordi. Due o tre ripari bassi bastano; round nuovi riusano gli stessi ostacoli."
+ ],
+ [
+  "Rob",
+  "Rob a Toy Bank",
+  "Un cortile con una banca e due basi",
+  "Prendi monete giocattolo e scappa dal guardiano del round.",
+  "Più bottino rallenta; puoi depositare spesso o rischiare un solo carico grande.",
+  "Un quadrato di circa 45 × 45 stud contiene un cortile con una banca e due basi. L'azione resta al centro, le partenze e il deposito sui bordi. Due o tre ripari bassi bastano; round nuovi riusano gli stessi ostacoli."
+ ],
+ [
+  "Flip",
+  "Flip a Toy Garage",
+  "Tre supporti e una cassa ricambi",
+  "Compra giocattoli con difetti visibili, riparali e rivendili.",
+  "Valuta il margine usando i ricambi rimasti; evita lotti economici ma incompatibili.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa tre supporti e una cassa ricambi. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Stack",
+  "Stack a Jelly Cake",
+  "Una piastra di montaggio e una bilancia",
+  "Impila strati di gelatina e consegna torte che restano in piedi.",
+  "Scegli basi larghe o altezza; gusti e forme richiesti cambiano ogni ordine.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa una piastra di montaggio e una bilancia. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Plant",
+  "Plant a Coin Flower",
+  "Quattro vasi e un banco",
+  "Pianta fiori metallici e raccogli petali da comporre in medaglie.",
+  "Taglio e colore dei petali dipendono dall'incrocio; scegli raccolta rapida o set completo.",
+  "Circa 60 × 60 stud per sei piccoli lotti: ogni base contiene quattro vasi e un banco. Un vialetto porta a un solo punto vendita comune; piante e creature migliorano negli slot esistenti."
+ ],
+ [
+  "Water",
+  "Water a Color Garden",
+  "Sei vasi e due annaffiatoi",
+  "Miscela due colori nell'acqua e raccogli fiori per gli ordini.",
+  "Dosi diverse producono sfumature diverse; usa pochi vasi per anticipare richieste.",
+  "Circa 60 × 60 stud per sei piccoli lotti: ogni base contiene sei vasi e due annaffiatoi. Un vialetto porta a un solo punto vendita comune; piante e creature migliorano negli slot esistenti."
+ ],
+ [
+  "Harvest",
+  "Harvest a Candy Hive",
+  "Quattro alveari di zucchero e un banco",
+  "Scegli quali celle raccogliere e confeziona porzioni colorate.",
+  "Celle mature valgono di più ma occupano spazio; bilancia ricrescita e ordini.",
+  "Circa 60 × 60 stud per sei piccoli lotti: ogni base contiene quattro alveari di zucchero e un banco. Un vialetto porta a un solo punto vendita comune; piante e creature migliorano negli slot esistenti."
+ ],
+ [
+  "Weld",
+  "Weld a Wobbly Robot",
+  "Un banco di tre slot e una pedana test",
+  "Salda corpo, braccia e piedi, poi prova il robot con un piccolo carico.",
+  "Distribuzione dei pesi e appoggi cambiano l'esito; sostituisci solo il pezzo che serve.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banco di tre slot e una pedana test. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Forge",
+  "Forge a Lucky Spoon",
+  "Una piccola forgia e sei espositori",
+  "Scalda un grezzo e batti una sagoma di cucchiaio per gli ordini.",
+  "Tempismo e forma influenzano qualità; conserva serie incise invece di vendere tutto.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa una piccola forgia e sei espositori. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Carve",
+  "Carve a Cheese Mouse",
+  "Un banco con morsa e tre sagome",
+  "Scava un blocco di formaggio per creare topolini da vendere.",
+  "Tagli precisi salvano materiale; recupera gli scarti per il prossimo blocco.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banco con morsa e tre sagome. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Sculpt",
+  "Sculpt a Snow Pet",
+  "Due piedistalli e una cassa accessori",
+  "Forma un animale con tre palle di neve e completalo per un cliente.",
+  "Proporzioni e accessori cambiano la richiesta; realizza sagome diverse con pochi pezzi.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa due piedistalli e una cassa accessori. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Sew",
+  "Sew a Pocket Monster",
+  "Un tavolo e quattro mensole",
+  "Cuci tre parti di stoffa, imbottisci e vendi piccoli mostri tascabili.",
+  "Le combinazioni cambiano espressione e posa; usa ritagli compatibili per chiudere gli ordini.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un tavolo e quattro mensole. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Knit",
+  "Knit a Tiny Cloud",
+  "Un telaio e sei ganci",
+  "Segui un breve ritmo per lavorare nuvole di lana e venderle.",
+  "Tensione e due colori cambiano il motivo; ordini corti premiano regolarità anziché clic veloci.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un telaio e sei ganci. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Brew",
+  "Brew a Fizzy Potion",
+  "Un calderone e tre bottiglie",
+  "Mescola due ingredienti, ferma la schiuma al segnale e imbottiglia.",
+  "Una schiuma alta vale di più ma trabocca; scegli quanto rischiare per ogni ricetta.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un calderone e tre bottiglie. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Distill",
+  "Distill a Rainbow Drop",
+  "Un alambicco e quattro fiale",
+  "Regola il calore di una miscela per separare gocce colorate e consegnarle.",
+  "I colori passano a temperature diverse; scegli purezza o volume della fiala.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un alambicco e quattro fiale. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Bottle",
+  "Bottle a Tiny Storm",
+  "Quattro campane e una confezionatrice",
+  "Raccogli piccole nuvole, regola la carica e sigilla temporali in bottiglia.",
+  "Aspettare aumenta l'effetto ma può scaricare la nuvola; conserva combinazioni da esporre.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa quattro campane e una confezionatrice. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Pack",
+  "Pack a Surprise Lunch",
+  "Un banco a griglia e tre sportelli",
+  "Incastra cibi giocattolo nella lunchbox e consegna gli ordini.",
+  "Forme e fragilità cambiano; ruota i pezzi per guadagnare senza aumentare la scatola.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banco a griglia e tre sportelli. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Unpack",
+  "Unpack a Toy Chest",
+  "Un nastro e sei espositori",
+  "Disimballa lotti di giocattoli, completa set e vendi i doppioni.",
+  "Gli indizi sulla cassa guidano l'acquisto; lo spazio limita quanti set inseguire.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un nastro e sei espositori. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Sort",
+  "Sort a Rainbow Conveyor",
+  "Un nastro corto con tre uscite",
+  "Smista oggetti usando due deviatori e incassa carichi corretti.",
+  "Ordine e forma cambiano; prepara il deviatore prima che arrivi il gruppo successivo.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un nastro corto con tre uscite. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Stock",
+  "Stock a Monster Fridge",
+  "Un frigorifero con quattro ripiani e due clienti",
+  "Compra cibi buffi e organizza il frigorifero per servire mostri.",
+  "I clienti chiedono temperature diverse; scegli quali prodotti occupano i quattro ripiani.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un frigorifero con quattro ripiani e due clienti. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Restock",
+  "Restock a Tiny Arcade",
+  "Tre macchine premio e uno scaffale",
+  "Rifornisci gettoni e premi, poi raccogli gli incassi dai clienti NPC.",
+  "Leggi code e consumi: rifornire la macchina sbagliata blocca spazio e tempo.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa tre macchine premio e uno scaffale. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Repair",
+  "Repair a Dancing Teapot",
+  "Un banco e una pedana musicale",
+  "Sostituisci una parte rotta e prova il ritmo della teiera prima di venderla.",
+  "Suono e movimento indicano il difetto; combina pochi guasti per lotti diversi.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banco e una pedana musicale. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Rebuild",
+  "Rebuild a Mini Castle",
+  "Un tavolo con una griglia e sei pezzi",
+  "Ricomponi piccoli castelli secondo una sagoma e vendili.",
+  "Ponti, torri e appoggi cambiano posizione; riusa i pezzi cercando meno mosse.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un tavolo con una griglia e sei pezzi. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Demolish",
+  "Demolish a Cookie Tower",
+  "Una pedana rigenerabile e tre cestini",
+  "Colpisci appoggi per far cadere biscotti nei cestini senza romperli.",
+  "La torre cambia disposizione; precisione e ordine dei colpi contano più della forza.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa una pedana rigenerabile e tre cestini. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Excavate",
+  "Excavate a Dragon Bone",
+  "Una vasca di sabbia e un piedistallo",
+  "Spazzola frammenti, ricomponi un piccolo drago ed esponilo o vendilo.",
+  "Indizi di forma guidano lo scavo; scegli se finire un set o iniziarne un altro.",
+  "Circa 40 × 40 stud: Una vasca di sabbia e un piedistallo. La vasca occupa il centro; comandi, consegna e mensole sono tutti lungo il bordo, raggiungibili in pochi passi. Cambiano carichi e obiettivi dentro lo stesso contenitore."
+ ],
+ [
+  "Drill",
+  "Drill a Chocolate Block",
+  "Un blocco rigenerabile e tre stampi",
+  "Sonda il cioccolato, segui il ripieno e recuperalo in stampi.",
+  "Hai poche sonde per lotto; leggi colori e suoni per scegliere il prossimo foro.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un blocco rigenerabile e tre stampi. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Pump",
+  "Pump a Bubble Pool",
+  "Una vasca con quattro compartimenti e un tubo",
+  "Sposta il tubo per gonfiare bolle del colore e della dimensione richiesti.",
+  "Ogni compartimento perde a ritmo diverso; scegli quale completare prima.",
+  "Circa 40 × 40 stud: Una vasca con quattro compartimenti e un tubo. La vasca occupa il centro; comandi, consegna e mensole sono tutti lungo il bordo, raggiungibili in pochi passi. Cambiano carichi e obiettivi dentro lo stesso contenitore."
+ ],
+ [
+  "Charge",
+  "Charge a Lightning Jar",
+  "Tre barattoli e una bobina bassa",
+  "Carica un barattolo, interrompi prima della scarica e vendilo.",
+  "Più carica paga di più, ma la fascia sicura varia; scegli un obiettivo leggibile.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa tre barattoli e una bobina bassa. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Recharge",
+  "Recharge a Sleepy Robot",
+  "Tre colonnine e un banco consegne",
+  "Collega robot scarichi, gestisci la potenza e consegna quelli pronti.",
+  "Una sola riserva alimenta tre prese; decidi se caricare uno rapidamente o più robot insieme.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa tre colonnine e un banco consegne. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Refuel",
+  "Refuel a Rocket Duck",
+  "Un banco serbatoi e una pista di lancio corta",
+  "Dosa carburante in una paperella a razzo e falla atterrare nel bersaglio.",
+  "Carico e vento cambiano la dose utile; troppo carburante fa oltrepassare il premio.",
+  "Una pedana di circa 50 × 35 stud contiene un banco serbatoi e una pista di lancio corta. Banco e traguardo sono vicini alla partenza; la prova dura pochi secondi e riparte sulla stessa pista con un carico diverso."
+ ],
+ [
+  "Tow",
+  "Tow a Treasure Crate",
+  "Una vasca bassa e un verricello fisso",
+  "Aggancia casse galleggianti e tirale al banco per recuperare il contenuto.",
+  "La posizione del gancio cambia l'equilibrio; scegli una cassa leggera o una difficile più ricca.",
+  "Circa 40 × 40 stud: Una vasca bassa e un verricello fisso. La vasca occupa il centro; comandi, consegna e mensole sono tutti lungo il bordo, raggiungibili in pochi passi. Cambiano carichi e obiettivi dentro lo stesso contenitore."
+ ],
+ [
+  "Haul",
+  "Haul a Giant Gummy",
+  "Due banchi e un cortile corto con angoli",
+  "Trascina caramelle giganti fino al banco, anche con un amico.",
+  "Forme e peso cambiano; scegli il lato di presa o dividi un carico meno redditizio.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa due banchi e un cortile corto con angoli. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Lift",
+  "Lift a Lucky Box",
+  "Una gru fissa e tre piattaforme",
+  "Solleva scatole e appoggiale sulla piattaforma del peso richiesto.",
+  "L'indizio sulla scatola suggerisce il peso; rischia un carico maggiore o completa una pila stabile.",
+  "Un quadrato di circa 45 × 45 stud contiene una gru fissa e tre piattaforme. L'azione resta al centro, le partenze e il deposito sui bordi. Due o tre ripari bassi bastano; round nuovi riusano gli stessi ostacoli."
+ ],
+ [
+  "Push",
+  "Push a Coin Pile",
+  "Un tavolo delimitato con sei porte",
+  "Spingi pile di gettoni nella tua porta e incassa a fine round.",
+  "Pile grandi sono lente; alleanze temporanee e rimbalzi creano scelte diverse.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un tavolo delimitato con sei porte. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Pull",
+  "Pull a Giant Carrot",
+  "Quattro aiuole e un banco peso",
+  "Tira carote con un ritmo controllato e vendile intere.",
+  "Gli indizi del terreno segnalano resistenza; tirare troppo forte rompe la punta e riduce il valore.",
+  "Circa 60 × 60 stud per sei piccoli lotti: ogni base contiene quattro aiuole e un banco peso. Un vialetto porta a un solo punto vendita comune; piante e creature migliorano negli slot esistenti."
+ ],
+ [
+  "Throw",
+  "Throw a Sticky Donut",
+  "Un banco di tiro e tre bersagli mobili",
+  "Lancia ciambelle appiccicose e completa sequenze di bersagli.",
+  "Il peso cambia l'arco; puoi puntare al bersaglio sicuro o salvare la serie con un tiro difficile.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banco di tiro e tre bersagli mobili. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Launch",
+  "Launch a Popcorn Rocket",
+  "Una rampa e tre contenitori vicini",
+  "Scegli impasto e carica, poi lancia chicchi verso il contenitore indicato.",
+  "Peso e carica modificano il volo; perfeziona la dose per ridurre gli sprechi.",
+  "Una pedana di circa 50 × 35 stud contiene una rampa e tre contenitori vicini. Banco e traguardo sono vicini alla partenza; la prova dura pochi secondi e riparte sulla stessa pista con un carico diverso."
+ ],
+ [
+  "Land",
+  "Land a Flying Pizza",
+  "Una pedana di lancio e tre tavoli bassi",
+  "Fai planare una pizza e controlla l'atterraggio sul tavolo richiesto.",
+  "Le guarnizioni cambiano il baricentro; scegli quantità da consegnare e momento della correzione.",
+  "Una pedana di circa 50 × 35 stud contiene una pedana di lancio e tre tavoli bassi. Banco e traguardo sono vicini alla partenza; la prova dura pochi secondi e riparte sulla stessa pista con un carico diverso."
+ ],
+ [
+  "Dock",
+  "Dock a Rubber Boat",
+  "Una vasca con tre attracchi",
+  "Guida barchette cariche verso lo spazio adatto e scaricale.",
+  "Ingombri e ordine d'arrivo cambiano; prepara gli attracchi prima che si blocchino a vicenda.",
+  "Circa 40 × 40 stud: Una vasca con tre attracchi. La vasca occupa il centro; comandi, consegna e mensole sono tutti lungo il bordo, raggiungibili in pochi passi. Cambiano carichi e obiettivi dentro lo stesso contenitore."
+ ],
+ [
+  "Anchor",
+  "Anchor a Floating Cafe",
+  "Una vasca e una piattaforma galleggiante",
+  "Disponi due ancore per tenere fermo un piccolo chiosco durante il servizio.",
+  "Clienti su lati diversi inclinano il piano; sposta le ancore invece di ampliare la struttura.",
+  "Circa 40 × 40 stud: Una vasca e una piattaforma galleggiante. La vasca occupa il centro; comandi, consegna e mensole sono tutti lungo il bordo, raggiungibili in pochi passi. Cambiano carichi e obiettivi dentro lo stesso contenitore."
+ ],
+ [
+  "Patrol",
+  "Patrol the Toy Shelf",
+  "Uno scaffale basso con sei nicchie",
+  "Osserva gli oggetti e rimetti a posto quelli che cambiano nicchia.",
+  "Puoi controllare pochi oggetti per turno; ricorda dettagli e decidi quale anomalia seguire.",
+  "Una sola stanza di circa 32 × 32 stud contiene uno scaffale basso con sei nicchie. Lascia un corridoio centrale libero e distribuisci gli oggetti lungo i bordi; nuovi lotti cambiano indizi e posizioni, senza aprire altre stanze."
+ ],
+ [
+  "Track",
+  "Track a Glitter Trail",
+  "Una stanza con sei tane e due banchi",
+  "Segui tracce luccicanti per recuperare animaletti di stoffa e completare ordini.",
+  "Tracce che si incrociano richiedono distinguere colore e impronta; nessun lungo tragitto.",
+  "Una sola stanza di circa 32 × 32 stud contiene una stanza con sei tane e due banchi. Lascia un corridoio centrale libero e distribuisci gli oggetti lungo i bordi; nuovi lotti cambiano indizi e posizioni, senza aprire altre stanze."
+ ],
+ [
+  "Scout",
+  "Scout the Next Wave",
+  "Una piccola arena con quattro slot difesa",
+  "Osserva le sagome dell'ondata in arrivo e scegli dove mettere tre ostacoli.",
+  "Le sagome anticipano direzione e peso; spendi la pausa per cambiare una sola difesa utile.",
+  "Un quadrato di circa 45 × 45 stud contiene una piccola arena con quattro slot difesa. L'azione resta al centro, le partenze e il deposito sui bordi. Due o tre ripari bassi bastano; round nuovi riusano gli stessi ostacoli."
+ ],
+ [
+  "Spy",
+  "Spy on the Mimic",
+  "Una stanza con dodici oggetti e un vetro osservazione",
+  "Osserva brevi movimenti e indica quale oggetto è un mimic.",
+  "Hai pochi controlli; piccoli cambi di posa permettono di dedurre invece di cliccare a caso.",
+  "Una sola stanza di circa 32 × 32 stud contiene una stanza con dodici oggetti e un vetro osservazione. Lascia un corridoio centrale libero e distribuisci gli oggetti lungo i bordi; nuovi lotti cambiano indizi e posizioni, senza aprire altre stanze."
+ ],
+ [
+  "Investigate",
+  "Investigate a Mystery Parcel",
+  "Un banco con tre strumenti e una mensola",
+  "Pesa, ascolta e osserva un pacco per scegliere a quale ordine appartiene.",
+  "Solo due prove per pacco; combina indizi parziali e impara quali test servono.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banco con tre strumenti e una mensola. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Solve",
+  "Solve a Tiny Machine",
+  "Un banco con leve e tre uscite",
+  "Muovi poche leve per inviare palline all'uscita richiesta e incassa.",
+  "Cambiano collegamenti e bersaglio; cerca una soluzione con meno mosse usando gli stessi pezzi.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banco con leve e tre uscite. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Decode",
+  "Decode a Candy Lock",
+  "Una cassaforte e un pannello di colori",
+  "Leggi un indizio di caramelle e componi il codice per aprire piccoli lotti.",
+  "Sequenze brevi ricombinate premiano osservazione; scegli difficoltà prima del tentativo.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa una cassaforte e un pannello di colori. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Negotiate",
+  "Negotiate a Toy Deal",
+  "Un banco acquisti e sei espositori",
+  "Valuta un giocattolo dai difetti visibili e proponi un prezzo al venditore NPC.",
+  "Il venditore dà indizi sul margine; puoi rinunciare al lotto per tenere denaro per ricambi.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banco acquisti e sei espositori. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Auction",
+  "Auction a Mystery Vase",
+  "Quattro piedistalli e un banco d'asta",
+  "Esamina vasi con due indizi, fai offerte in monete di gioco e rivendi o completa set.",
+  "Un tetto d'offerta e valore stimabile rendono sensata la scelta di fermarsi.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa quattro piedistalli e un banco d'asta. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Bid",
+  "Bid on a Storage Box",
+  "Tre scatole aperte parzialmente e un banco",
+  "Osserva il contenuto visibile e fai un'offerta per il lotto che puoi riparare.",
+  "Budget e ricambi limitati premiano scegliere il lotto utile anziché offrire sempre di più.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa tre scatole aperte parzialmente e un banco. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Barter",
+  "Barter a Missing Part",
+  "Sei banchi e tre modelli incompleti",
+  "Scambia componenti e completa robot giocattolo da vendere.",
+  "Ogni parte ha un uso visibile; offerte confrontabili e conferma doppia evitano scambi opachi.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa sei banchi e tre modelli incompleti. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Invest",
+  "Invest in a Tiny Bakery",
+  "Un banco con quattro slot macchina",
+  "Prepara biscotti, servi e reinvesti in una sola attrezzatura alla volta.",
+  "La domanda alterna forme e gusti; scegli capacità o precisione secondo gli ordini.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banco con quattro slot macchina. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Manage",
+  "Manage a Snack Queue",
+  "Un chiosco con due macchine e tre clienti",
+  "Organizza preparazione e consegna di snack usando due postazioni.",
+  "Ordini condividono ingredienti: raggruppali o servi prima chi aspetta, con compromessi leggibili.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un chiosco con due macchine e tre clienti. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ],
+ [
+  "Recruit",
+  "Recruit a Kitchen Crew",
+  "Un banco con tre macchine e due aiutanti",
+  "Assumi aiutanti con un talento ciascuno, assegnali e completa ordini.",
+  "Sposta gli stessi due aiutanti in base alla coda; nessun bisogno di costruire altre cucine.",
+  "Circa 50 × 50 stud divisi in sei lotti: ciascuno usa un banco con tre macchine e due aiutanti. Metti gli strumenti a U attorno al giocatore e la consegna davanti al banco; nuovi ordini riusano le stesse postazioni."
+ ]
 ];
 const wordLists = [
 'Grow Dig Steal Build Fix Sell Catch Clean Craft Cook Collect Mine Chop Farm Hunt Race Escape Survive Deliver Load Wash Paint Trade Smuggle Rescue Guard Feed Train Tame Breed Ride Drive Fly Sail Climb Dodge Chase Hide Defend Attack Explore Merge Upgrade Unlock Summon Trap Sneak Rob Flip Stack'.split(' '),
 'Plant Water Harvest Weld Forge Carve Sculpt Sew Knit Brew Distill Bottle Pack Unpack Sort Stock Restock Repair Rebuild Demolish Excavate Drill Pump Charge Recharge Refuel Tow Haul Lift Push Pull Throw Launch Land Dock Anchor Patrol Track Scout Spy Investigate Solve Decode Negotiate Auction Bid Barter Invest Manage Recruit'.split(' ')
 ];
-const categories=['Attività e crescita','Amici e abilità','Avventura e mistero','Scoperta e creazione'];
-const ideas=originalData.map(([title,description],i)=>({id:'idea-'+(i+1),number:i+1,title,description,category:categories[Math.floor(i/25)]}));
-const pairs=pairData.map(([a,b,description],i)=>({id:'pair-'+(i+1),number:i+1,title:a+' & '+b,description,category:'Due azioni, un obiettivo'}));
+const categories=['Crescita e collezione','Rischio e multiplayer','Recupero e scoperta','Botteghe e costruzione'];
+const ideas=originalData.map(([title,map,description,replay,layout],i)=>({id:'compact-idea-'+(i+1),number:i+1,title,map,description,replay,layout,category:categories[Math.floor(i/25)]}));
+const wordIdeas=wordIdeaData.map(([word,title,map,description,replay,layout],i)=>({id:'word-idea-'+(i+1),number:i+1,word,title,map,description,replay,layout,category:'Parola · '+word}));
+const pairs=pairData.map(([a,b,description],i)=>({id:'compact-pair-'+(i+1),number:i+1,title:a+' & '+b,description,category:'Due azioni, un obiettivo'}));
+const promisingTitles = {
+ "Grow a Candy Tree": "Azione immediata da capire, raccolta visibile e combinazioni di gusti nello stesso lotto.",
+ "Feed a Blob": "Una creatura riconoscibile, risultati visivi del cibo e scelte semplici tra pochi slot.",
+ "Grow a Bubble": "Rischio e incasso leggibili con un solo gesto e feedback immediato.",
+ "Steal the Parcel": "Percorso corto, carico visibile e decisioni sociali frequenti.",
+ "Stack and Cash": "Impilare è chiaro da vedere; decidere quando incassare dà un motivo per riprovare.",
+ "Catch the Drop": "Controllo semplice, traiettorie leggibili e rischio legato al carico.",
+ "Open the Suitcase": "Indizi prima dell’acquisto e scelta tra vendita e set da completare.",
+ "Crack the Rock": "Un colpo centrale soddisfacente, abilità e ritrovamenti visibili.",
+ "Wash the Toy": "Prima e dopo immediato, oggetti collezionabili e meccanica contenuta.",
+ "Make the Potion": "Due ingredienti generano risultati riconoscibili e ricette condivisibili.",
+ "Pack the Crate": "Incastri variabili con pochi asset e obiettivi brevi molto leggibili.",
+ "Make the Sandwich": "Azione familiare e torri buffe che rendono visibili riuscite ed errori.",
+ "Grow & Brew": "Due azioni che si alimentano nello stesso lotto e ricette da scoprire.",
+ "Merge & Throw": "Una scelta chiara tra accumulare e usare subito il colpo.",
+ "Pack & Deliver": "Preparazione e viaggio breve condividono lo stesso rischio sul carico.",
+ "Harvest & Bottle": "Trasformazione visiva e ordini brevi con attrezzatura limitata.",
+ "Unpack & Sell": "Scelta tra incasso e set, con un limite di esposizione facile da capire.",
+ "Stack & Climb": "La costruzione si prova immediatamente ed è leggibile anche guardando un amico.",
+ "Brew & Feed": "Ricette semplici ed effetti visibili sulle creature.",
+ "Chase & Steal": "Ruoli chiari, tragitti corti e rischio legato al bottino trasportato.",
+ "Grow a Popcorn Tree": "Tema leggibile, trasformazione soddisfacente e scelta sul momento della raccolta.",
+ "Dig a Mystery Egg": "Scavo guidato da indizi, schiusa visibile e pochi slot da gestire.",
+ "Catch a Falling Star": "Un gesto semplice con traiettorie visibili e scelta sul deposito.",
+ "Clean a Treasure Chest": "Trasformazione prima e dopo e scoperta guidata da simboli.",
+ "Cook a Giant Pancake": "Un gesto centrale comico, rischio dimensionale e ordini facili da leggere.",
+ "Feed a Hungry Hat": "Oggetto protagonista riconoscibile e combinazioni di cibo con esiti visivi.",
+ "Hide a Tiny Mimic": "Pochi asset diventano sia scenario sia gioco; deduzione e ruoli rinnovano i round.",
+ "Merge a Bubble Pet": "Combinazioni leggibili e una scelta concreta su quando fermarsi.",
+ "Brew a Fizzy Potion": "Dosaggio, schiuma ed effetti offrono feedback immediato con pochi sistemi.",
+ "Bottle a Tiny Storm": "Un risultato visivo forte in pochi oggetti e scelta tra carica e rischio.",
+ "Pack a Surprise Lunch": "Sagome comprensibili, ordini brevi e molte disposizioni con pochi pezzi.",
+ "Demolish a Cookie Tower": "Una sola azione produce crolli leggibili e premia la scelta dell’appoggio.",
+ "Pull a Giant Carrot": "Un gesto centrale soddisfacente con rischio chiaramente segnalato.",
+ "Stack a Jelly Cake": "Equilibrio e proporzioni visibili rendono le riuscite e gli errori condivisibili."
+};
 let active='ideas',onlyFavorites=false,drawn=-1,favorites=new Set();
 try{const saved=JSON.parse(localStorage.getItem('roblox-idea-lab-favorites')||'[]');if(Array.isArray(saved)) favorites=new Set(saved.filter(x=>typeof x==='string'));}catch(e){}
 const $=id=>document.getElementById(id);
@@ -189,21 +1830,21 @@ function card(item){
  const number=document.createElement('span');number.className='number';number.textContent=String(item.number).padStart(2,'0');
  const star=document.createElement('button');star.className='star';const selected=favorites.has(item.id);star.textContent=selected?'★':'☆';star.setAttribute('aria-label',(selected?'Rimuovi dai':'Aggiungi ai')+' preferiti: '+item.title);star.setAttribute('aria-pressed',String(selected));
  star.addEventListener('click',()=>{favorites.has(item.id)?favorites.delete(item.id):favorites.add(item.id);try{localStorage.setItem('roblox-idea-lab-favorites',JSON.stringify([...favorites]));message('Preferiti aggiornati.');}catch(e){message('Preferiti aggiornati per questa sessione; il browser non consente il salvataggio.');}render();});
- top.append(number,star);const title=document.createElement('h3');title.textContent=item.title;const description=document.createElement('p');description.textContent=item.description;const tag=document.createElement('span');tag.className='tag';tag.textContent=item.category;article.append(top,title,description,tag);return article;
+ top.append(number,star);const title=document.createElement('h3');title.textContent=item.title;if(promisingTitles[item.title]){title.className='promising-title';title.title=promisingTitles[item.title];}const description=document.createElement('p');description.textContent=item.description;const tag=document.createElement('span');tag.className='tag';tag.textContent=item.category;article.append(top,title);if(promisingTitles[item.title]){const reason=document.createElement('p');reason.className='pick-reason';reason.textContent='Da prototipare · '+promisingTitles[item.title];article.append(reason);}if(item.map){const map=document.createElement('p');map.textContent='Mappa · '+item.map;article.append(map);}article.append(description);if(item.layout){const layout=document.createElement('p');const label=document.createElement('strong');label.textContent='Mappa in pratica · ';layout.append(label,document.createTextNode(item.layout));article.append(layout);}if(item.replay){const replay=document.createElement('p');const label=document.createElement('strong');label.textContent='Perché riprovare · ';replay.append(label,document.createTextNode(item.replay));article.append(replay);}article.append(tag);return article;
 }
 function render(){
  const query=$('search').value.trim().toLocaleLowerCase('it');const category=$('category').value;
- for(const [name,data] of [['ideas',ideas],['pairs',pairs]]){
-  const filtered=data.filter(x=>(!query||(x.title+' '+x.description).toLocaleLowerCase('it').includes(query))&&(!onlyFavorites||favorites.has(x.id))&&(name!=='ideas'||!category||x.category===category));
+ for(const [name,data] of [['ideas',ideas],['wordideas',wordIdeas],['pairs',pairs]]){
+  const filtered=data.filter(x=>(!query||([x.title,x.word,x.map,x.description,x.replay,x.layout].filter(Boolean).join(' ')).toLocaleLowerCase('it').includes(query))&&(!onlyFavorites||favorites.has(x.id))&&(name!=='ideas'||!category||x.category===category));
   const grid=$(name+'-grid');grid.replaceChildren(...filtered.map(card));$(name+'-count').textContent=filtered.length+' di '+data.length+' proposte';
   if(!filtered.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Nessuna proposta trovata. Modifica la ricerca o i filtri.';grid.append(empty);}
  }
  wordLists.forEach((list,i)=>{const words=list.filter(w=>w.toLowerCase().includes(query));const target=$(i?'words-two':'words-one');target.replaceChildren(...words.map(w=>{const span=document.createElement('span');span.textContent=w;return span;}));if(!words.length)target.textContent='Nessuna parola trovata.';});
 }
-document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{active=button.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));for(const id of ['ideas','pairs','words'])$(id).hidden=id!==active;$('category').hidden=active!=='ideas';$('favorites').hidden=active==='words';message('');}));
+document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{active=button.dataset.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));for(const id of ['ideas','wordideas','pairs','words'])$(id).hidden=id!==active;$('category').hidden=active!=='ideas';$('favorites').hidden=active==='words';message('');}));
 $('search').addEventListener('input',render);$('category').addEventListener('change',render);
 $('favorites').addEventListener('click',()=>{onlyFavorites=!onlyFavorites;$('favorites').setAttribute('aria-pressed',String(onlyFavorites));$('favorites').textContent=onlyFavorites?'★ Solo preferiti':'☆ Solo preferiti';render();});
-function draw(){let next;do{next=Math.floor(Math.random()*pairs.length);}while(next===drawn&&pairs.length>1);drawn=next;$('draw-title').textContent=pairs[drawn].title;$('draw-description').textContent=pairs[drawn].description;}
+function draw(){let next;do{next=Math.floor(Math.random()*pairs.length);}while(next===drawn&&pairs.length>1);drawn=next;$('draw-title').textContent=pairs[drawn].title;$('draw-title').classList.toggle('promising-title',Boolean(promisingTitles[pairs[drawn].title]));$('draw-description').textContent=pairs[drawn].description;}
 $('draw').addEventListener('click',draw);$('copy').addEventListener('click',async()=>{const text=pairs[drawn].title+' — '+pairs[drawn].description;try{await navigator.clipboard.writeText(text);message('Titolo e idea copiati.');}catch(e){message('Copia automatica non disponibile: seleziona il titolo e la descrizione per copiarli.');}});$('print').addEventListener('click',()=>window.print());
 render();draw();
 </script></body></html>

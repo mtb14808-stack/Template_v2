@@ -38,9 +38,10 @@ local INITIAL_LAUNCH_COUNT = 3
 local MICRO_DELAY = 0.5
 local SEQUENTIAL_WAIT = 2
 local FLY_TIME = 1.5
-local CIRCLE_RADIUS = 7
+local DIRECTION_SAMPLE_TIME = 1 / 60
+local CIRCLE_RADIUS = 5
 
-local BASE_RISE_HEIGHT = 18
+local BASE_RISE_HEIGHT = 12
 
 local INITIAL_SUB_DELAY_SECOND = 0.5
 local INITIAL_SUB_DELAY_THIRD = 0.5
@@ -108,7 +109,7 @@ return {
 			mainWeld.Parent = meshPartClone
 
 			local fwFrequency = rng:NextNumber(1, 2)
-			local fwAmplitude = rng:NextNumber(0, 1)
+			local fwAmplitude = rng:NextNumber(0, 0.75)
 			local fwPhaseOffset = rng:NextNumber(0, math.pi * 2)
 
 			local radialDirection = (startCFrame.Position - Rootpart.Position)
@@ -139,15 +140,19 @@ return {
 				elapsedTime += dt
 
 				local currentPos = calculatePosition(elapsedTime)
-				NewPart.CFrame = CFrame.new(currentPos)
+				local sampleTime = math.min(elapsedTime, FLY_TIME - DIRECTION_SAMPLE_TIME)
+				local nextPos = calculatePosition(sampleTime + DIRECTION_SAMPLE_TIME)
+				local up = (nextPos - calculatePosition(sampleTime)).Unit
+				local back = startCFrame.RightVector:Cross(up).Unit
+				NewPart.CFrame = CFrame.fromMatrix(currentPos, up:Cross(back), up, back)
 			end
 
 			local peakPosition = NewPart.Position
 
-			local function applyColorToVfx(explosionAttachment)
-				for _, child in ipairs(explosionAttachment:GetChildren()) do
-					if child:IsA("ParticleEmitter") then
-						child.Color = colorSeq
+			local function applyColorToVfx(explosionAttachment: Attachment)
+				for _, descendant in ipairs(explosionAttachment:GetDescendants()) do
+					if descendant:IsA("ParticleEmitter") and descendant.Name == "ToColor" then
+						descendant.Color = colorSeq
 					end
 				end
 			end
@@ -158,7 +163,7 @@ return {
 			mainExp.WorldCFrame = CFrame.new(peakPosition)
 			Sound.PlayAt("FireWorkExplosion", peakPosition)
 
-			VfxHandler.Emit(mainExp, 24)
+			VfxHandler.Emit(mainExp)
 			Debris:AddItem(mainExp, 3)
 
 			NewPart:Destroy()
@@ -169,21 +174,21 @@ return {
 			task.wait(delaySecond)
 			local subExp2 = FireWorkEXplotsionVfx:Clone()
 			applyColorToVfx(subExp2)
-			local offset2 = Vector3.new(rng:NextInteger(-12, 12), rng:NextInteger(-8, 12), rng:NextInteger(-12, 12))
+			local offset2 = Vector3.new(rng:NextInteger(-8, 8), rng:NextInteger(-5, 8), rng:NextInteger(-8, 8))
 			subExp2.Parent = workspace.Terrain
 			subExp2.WorldCFrame = CFrame.new(peakPosition + offset2)
 
-			VfxHandler.Emit(subExp2, 24)
+			VfxHandler.Emit(subExp2)
 			Debris:AddItem(subExp2, 3)
 
 			task.wait(delayThird)
 			local subExp3 = FireWorkEXplotsionVfx:Clone()
 			applyColorToVfx(subExp3)
-			local offset3 = Vector3.new(rng:NextInteger(-12, 12), rng:NextInteger(-8, 12), rng:NextInteger(-12, 12))
+			local offset3 = Vector3.new(rng:NextInteger(-8, 8), rng:NextInteger(-5, 8), rng:NextInteger(-8, 8))
 			subExp3.Parent = workspace.Terrain
 			subExp3.WorldCFrame = CFrame.new(peakPosition + offset3)
 
-			VfxHandler.Emit(subExp3, 20)
+			VfxHandler.Emit(subExp3)
 			Debris:AddItem(subExp3, 3)
 		end
 

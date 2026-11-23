@@ -178,6 +178,18 @@
                   "optional": "src/SourceCode/Core/Ui/Components/Notification"
                 }
               },
+              "SpotLight": {
+                "$ignoreUnknownInstances": false,
+                "SpotLightComponent": {
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Core/Ui/Components/SpotLight/SpotLightComponent.luau"
+                  }
+                },
+                "$path": {
+                  "optional": "src/SourceCode/Core/Ui/Components/SpotLight"
+                }
+              },
               "Vignette": {
                 "$ignoreUnknownInstances": false,
                 "VignetteComponent": {
@@ -686,6 +698,16 @@
               }
             }
           },
+          "Test": {
+            "$className": "Folder",
+            "$ignoreUnknownInstances": false,
+            "TestClients": {
+              "$ignoreUnknownInstances": false,
+              "$path": {
+                "optional": "src/SourceCode/Features/Test/TestClients.luau"
+              }
+            }
+          },
           "Tutorial": {
             "$className": "Folder",
             "$ignoreUnknownInstances": false,
@@ -770,12 +792,6 @@
               "$ignoreUnknownInstances": false,
               "$path": {
                 "optional": "src/SourceCode/Core/ServerUtilities/NetworkSecurity.luau"
-              }
-            },
-            "PlayersStates": {
-              "$ignoreUnknownInstances": false,
-              "$path": {
-                "optional": "src/SourceCode/Core/ServerUtilities/PlayersStates.luau"
               }
             },
             "RngNumber": {
@@ -885,6 +901,7 @@
     "src/SourceCode/Core/Ui/Components/Confetti/ConfettiComponent.luau",
     "src/SourceCode/Core/Ui/Components/Indicator/IndicatorComponent.luau",
     "src/SourceCode/Core/Ui/Components/Notification/NotificationComponent.luau",
+    "src/SourceCode/Core/Ui/Components/SpotLight/SpotLightComponent.luau",
     "src/SourceCode/Core/Ui/Components/Vignette/VignetteComponent.luau",
     "src/SourceCode/Features/Afk/AfkServer.luau",
     "src/SourceCode/Features/Cmdr/CmdrExecutorServer.luau",

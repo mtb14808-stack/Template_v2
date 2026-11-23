@@ -1,5 +1,17 @@
 {
+    "files.associations": {
+        "*.luau": "luau"
+    },
     "luau-lsp.studioPlugin.enabled": true,
     "luau-lsp.completion.fillCallArguments": false,
-    "luau-lsp.completion.showDeprecatedItems": false
+    "luau-lsp.completion.showDeprecatedItems": false,
+    "luau-lsp.completion.imports.enabled": true,
+    "luau-lsp.completion.imports.suggestRequires": true,
+    "luau-lsp.completion.imports.suggestServices": true,
+    "luau-lsp.sourcemap.enabled": true,
+    "luau-lsp.sourcemap.autogenerate": false,
+    "luau-lsp.sourcemap.rojoProjectFile": "default.project.json",
+    "terminal.integrated.env.windows": {
+        "PATH": "${workspaceFolder}\\tools\\bin;${env:USERPROFILE}\\.rokit\\tool-storage\\rojo-rbx\\rojo\\7.6.1;${env:PATH}"
+    }
 }

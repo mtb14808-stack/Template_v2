@@ -1,4 +1,5 @@
 local Players = game:GetService("Players")
+local UserService = game:GetService("UserService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
@@ -34,6 +35,7 @@ LeaderboardClient.LeaderBoardData = {} :: LeaderBoardData
 LeaderboardClient.OrderedData = {} :: OrderedData
 
 local EventTag = "LeadearboardUpdate"
+local PendingNames = {}
 
 function LeaderboardClient:Init()
 	self.LeadrboardEvent = networker.client.new(EventTag, self)
@@ -47,6 +49,8 @@ end
 
 function LeaderboardClient:ProcessOrderedData()
 	local newOrderedData: OrderedData = {}
+	local missingNames = {}
+	local knownNames = LeaderboardSources.UsernamesSource()
 
 	for currencyName, buf in self.LeaderBoardData do
 		local bytes = buffer.len(buf)
@@ -57,6 +61,10 @@ function LeaderboardClient:ProcessOrderedData()
 			local offset = (i - 1) * 16
 			local userId = buffer.readf64(buf, offset)
 			local score = buffer.readf64(buf, offset + 8)
+			if userId > 0 and not knownNames[userId] and not PendingNames[userId] and not Players:GetPlayerByUserId(userId) then
+				PendingNames[userId] = true
+				table.insert(missingNames, userId)
+			end
 
 			table.insert(playersList, {
 				UserId = userId,
@@ -77,6 +85,24 @@ function LeaderboardClient:ProcessOrderedData()
 	end
 
 	self.OrderedData = newOrderedData
+	if #missingNames > 0 then
+		task.spawn(function()
+			for first = 1, #missingNames, 100 do
+				local batch = table.move(missingNames, first, math.min(first + 99, #missingNames), 1, {})
+				local success, users = pcall(UserService.GetUserInfosByUserIdsAsync, UserService, batch)
+				if success then
+					local names = table.clone(LeaderboardSources.UsernamesSource())
+					for _, user in users do
+						names[user.Id] = user.Username
+					end
+					LeaderboardSources.UsernamesSource(names)
+				end
+				for _, id in batch do
+					PendingNames[id] = nil
+				end
+			end
+		end)
+	end
 
 	if LeaderboardSources and LeaderboardSources.OrderedDataSource then
 		LeaderboardSources.OrderedDataSource(newOrderedData)
@@ -203,7 +229,7 @@ function LeaderboardClient:SetPodiums()
 			local TargetUserId = buffer.readf64(buf, 0)
 
 			task.spawn(function()
-				local PlrName = "Unknown"
+				local PlrName = LeaderboardSources.UsernamesSource()[TargetUserId] or ("User " .. tostring(TargetUserId))
 				local ActivePlayer = Players:GetPlayerByUserId(TargetUserId)
 
 				if ActivePlayer then
@@ -217,7 +243,7 @@ function LeaderboardClient:SetPodiums()
 					end
 				end
 
-				local RankText = PodiumRankDisplay:FindFirstChildOfClass("TextLabel", true) :: TextLabel?
+				local RankText = PodiumRankDisplay:FindFirstChildWhichIsA("TextLabel", true)
 				if RankText then
 					RankText.Text = "#1  " .. PlrName
 				end

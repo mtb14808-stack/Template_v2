@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Rojo: mapping automatico",
+      "label": "Rojo: watch mapping",
       "type": "process",
       "command": "node",
       "args": ["tools/genRojoTree.js", "--watch"],
@@ -17,18 +17,8 @@
           "endsPattern": "In ascolto"
         }
       },
-      "runOptions": { "runOn": "folderOpen", "instanceLimit": 1 },
-      "presentation": { "reveal": "silent", "panel": "dedicated" }
-    },
-    {
-      "label": "Rojo: mapping e server",
-      "type": "process",
-      "command": "node",
-      "args": ["tools/genRojoTree.js", "--watch", "--serve"],
-      "options": { "cwd": "${workspaceFolder}" },
       "runOptions": { "instanceLimit": 1 },
-      "problemMatcher": [],
-      "presentation": { "panel": "dedicated" }
+      "presentation": { "reveal": "silent", "panel": "dedicated" }
     }
   ]
 }

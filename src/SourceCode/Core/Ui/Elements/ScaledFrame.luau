@@ -43,6 +43,7 @@ export type Props = {
 	ClipsDescendants: (boolean | () -> boolean)?,
 	Style: (Enum.FrameStyle | () -> Enum.FrameStyle)?,
 	MinSize: Vector2?,
+	ScaleMult: number?,
 	Children: any?,
 	[any]: any,
 }
@@ -53,7 +54,7 @@ return function(Props: Props): Frame
 	local frameProps: { [any]: any } = {}
 
 	for key, value in pairs(Props) do
-		if key ~= "MinSize" and key ~= "Children" and typeof(key) ~= "number" then
+		if key ~= "MinSize" and key ~= "ScaleMult" and key ~= "Children" and typeof(key) ~= "number" then
 			frameProps[key] = value
 		end
 	end
@@ -85,7 +86,7 @@ return function(Props: Props): Frame
 				local scaleX = currentX / BASE_RESOLUTION.X
 				local scaleY = currentY / BASE_RESOLUTION.Y
 
-				return math.min(scaleX, scaleY)
+				return math.min(scaleX, scaleY) * (Props.ScaleMult or 1)
 			end),
 		})
 	)

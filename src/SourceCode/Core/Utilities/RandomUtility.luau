@@ -9,6 +9,7 @@ export type RandomUtility = {
 	PromptFavoriteGame: (PlaceId: number) -> boolean,
 	PromptFriendInvite: () -> boolean,
 	PromptGroupInvite: (GroupId: number) -> boolean,
+	ModelGetBound: (model: Model) -> (CFrame, Vector3),
 }
 
 local RandomUtility = {}
@@ -61,6 +62,10 @@ function RandomUtility.PromptGroupInvite(GroupId: number): boolean
 	end
 
 	return true
+end
+
+function RandomUtility.ModelGetBound(model: Model): (CFrame, Vector3)
+	return model:GetBoundingBox()
 end
 
 return RandomUtility

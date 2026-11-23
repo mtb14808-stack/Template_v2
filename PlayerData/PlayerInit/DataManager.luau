@@ -4,8 +4,8 @@ local DataTemplate = require(ReplicatedStorage.SourceCode.Core.Configs.Data.Data
 
 local DataManager = {}
 
-local function GetData(plr: Player): DataTemplate.Template
-	return Data.server[plr]
+local function GetData(plr: Player): DataTemplate.Template?
+	return Data.server.Service:waitForData(plr)
 end
 
 --/ Tutorial Functions
