@@ -1,73 +1,5 @@
-local BACKPACK_TITLE_TEXT: string = "Back Pack"
-local BACKPACK_TITLE_OFFSET: UDim2 = UDim2.new(0, 14, 0, 10) -- distanza dal bordo top-left
-local BACKPACK_TITLE_SIZE: number = 50 -- <— qui decidi la grandezza
-local BACKPACK_TITLE_COLOR: Color3 = Color3.new(1, 1, 1)
-
-local PADDING_TOPANDLEFT = 40
-
-local ATTRIBUTE_DISPLAY_LIST: { [string]: number } = {
-	["Rarity"] = 2,
-	["Level"] = 1,
-	["Tier"] = 3,
-}
-
-local ATTRIBUTE_LABEL_OFFSET_X: { [number]: number } = {
-	[1] = 0,
-	[2] = 0,
-	[3] = 0,
-}
-
-local SLOT_NUMBER_POSITION: UDim2 = UDim2.new(0, -40, 0, -30)
-local SLOT_NUMBER_ANCHOR: Vector2 = Vector2.new(0, 0)
-local SLOT_NUMBER_SIZE: UDim2 = UDim2.fromScale(0.8, 0.8)
-
-local ATTRIBUTE_LABEL_WIDTH: { [number]: number } = {
-	[1] = 50,
-	[2] = 50,
-	[3] = 50,
-}
-
-local ATTRIBUTE_LEVEL_POSITION: { [number]: UDim2 } = {
-	[1] = UDim2.new(0.5, 0, 1, -3),
-	[2] = UDim2.new(0.5, 0, 0.4, 0),
-	[3] = UDim2.new(0.5, 0, 0.1, 0),
-}
-
-local ATTRIBUTE_TEXTURE_POSITION: UDim2 = UDim2.new(0.5, 0, 1, -3)
-
-local ATTRIBUTE_TEXT_SIZE: { [number]: number } = {
-	[1] = 13,
-	[2] = 20,
-	[3] = 10,
-}
-
-local ATTRIBUTE_TEXT_COLOR: { [number]: Color3 } = {
-	[1] = Color3.new(1, 1, 1),
-	[2] = Color3.new(1, 0.968627, 0),
-	[3] = Color3.new(0.101961, 1, 0),
-}
-
-local ATTRIBUTE_BG_COLOR: { [number]: Color3 } = {
-	[1] = Color3.new(0, 0, 0),
-	[2] = Color3.new(0, 0, 0),
-	[3] = Color3.new(0, 0, 0),
-}
-
-local ATTRIBUTE_BG_TRANSPARENCY: { [number]: number } = {
-	[1] = 1,
-	[2] = 1,
-	[3] = 1,
-}
-
-local ATTRIBUTE_FONT_WEIGHT: { [number]: Enum.FontWeight } = {
-	[1] = Enum.FontWeight.Medium,
-	[2] = Enum.FontWeight.Medium,
-	[3] = Enum.FontWeight.Bold,
-}
-
-local ATTRIBUTE_LABEL_CORNER_RADIUS: UDim = UDim.new(0, 3)
-local ATTRIBUTE_LABEL_PADDING_X: number = 5
-local ATTRIBUTE_LABEL_HEIGHT_EXTRA: number = 6
+local Config = require(game:GetService("ReplicatedStorage").SourceCode.Core.Configs.Game.InventoryCustomization)
+local SlotConfig = Config.Slot
 
 local ContextActionService = game:GetService("ContextActionService")
 local TextChatService = game:GetService("TextChatService")
@@ -100,98 +32,17 @@ BackpackScript.BackpackItemAdded.Name = "BackpackAdded"
 BackpackScript.BackpackItemRemoved = Instance.new("BindableEvent") :: BindableEvent
 BackpackScript.BackpackItemRemoved.Name = "BackpackRemoved"
 
-local targetScript: ModuleScript = script
 
 require(script.Attribution)
 
 local PREFERRED_TRANSPARENCY: number = GuiService.PreferredTransparency or 1
 
-local LEGACY_EDGE_ENABLED: boolean = not targetScript:GetAttribute("OutlineEquipBorder") or false
-local LEGACY_PADDING_ENABLED: boolean = targetScript:GetAttribute("InsetIconPadding")
-
-local BACKGROUND_TRANSPARENCY_DEFAULT: number = targetScript:GetAttribute("BackgroundTransparency") or 0.3
-local BACKGROUND_TRANSPARENCY: number = BACKGROUND_TRANSPARENCY_DEFAULT * PREFERRED_TRANSPARENCY
-local BACKGROUND_CORNER_RADIUS: UDim = UDim.new(0, 8)
-local BACKGROUND_COLOR: Color3 = targetScript:GetAttribute("BackgroundColor3")
-	or Color3.new(25 / 255, 27 / 255, 29 / 255)
-
-local SLOT_EQUIP_COLOR: Color3 = targetScript:GetAttribute("EquipBorderColor3") or Color3.new(0 / 255, 162 / 255, 1)
-local SLOT_EQUIP_BACKGROUND_COLOR3: Color3 = targetScript:GetAttribute("EquipBackgroundColor3") or Color3.new(1, 1, 1)
-local SLOT_LOCKED_TRANSPARENCY_DEFAULT: number = 1
-local SLOT_LOCKED_TRANSPARENCY: number = SLOT_LOCKED_TRANSPARENCY_DEFAULT * PREFERRED_TRANSPARENCY
-local SLOT_EQUIP_THICKNESS: number = targetScript:GetAttribute("EquipBorderSizePixel") or 5
-local SLOT_CORNER_RADIUS: UDim = targetScript:GetAttribute("CornerRadius") or UDim.new(0, 8)
-local SLOT_BORDER_COLOR: Color3 = Color3.new(1, 1, 1)
-
-local TOOLTIP_CORNER_RADIUS: UDim = SLOT_CORNER_RADIUS - UDim.new(0, 5) or UDim.new(0, 3)
-local TOOLTIP_BACKGROUND_COLOR: Color3 = targetScript:GetAttribute("BackgroundColor3")
-	or Color3.new(25 / 255, 27 / 255, 29 / 255)
-local TOOLTIP_PADDING: number = 4
-local TOOLTIP_HEIGHT: number = 16
-local TOOLTIP_OFFSET: number = -5
-
-local ARROW_IMAGE_OPEN: string = "rbxasset://textures/ui/TopBar/inventoryOn.png"
-local ARROW_IMAGE_CLOSE: string = "rbxasset://textures/ui/TopBar/inventoryOff.png"
-
-local HOTBAR_SLOTS_FULL: number = 10
-local HOTBAR_SLOTS_VR: number = 6
-local HOTBAR_SLOTS_MINI: number = 6
-local HOTBAR_SLOTS_WIDTH_CUTOFF: number = 1024
-
-local INVENTORY_ROWS_FULL: number = 4
-local INVENTORY_ROWS_VR: number = 3
-local INVENTORY_ROWS_MINI: number = 2
-local INVENTORY_HEADER_SIZE: number = 40
-local INVENTORY_ARROWS_BUFFER_VR: number = 40
-
-local TEXT_COLOR: Color3 = targetScript:GetAttribute("TextColor3") or Color3.new(1, 1, 1)
-local TEXT_STROKE_TRANSPARENCY: number = targetScript:GetAttribute("TextStrokeTransparency") or 0.5
-local TEXT_STROKE_COLOR: Color3 = targetScript:GetAttribute("TextStrokeColor3") or Color3.new(0, 0, 0)
-
-local SEARCH_IMAGE_X: string = "rbxassetid://115774947923834"
-
-local HeaderTotalHeight: number = INVENTORY_HEADER_SIZE -- valore calcolato dinamicamente
-local SEARCH_BACKGROUND_COLOR: Color3 = Color3.new(25 / 255, 27 / 255, 29 / 255)
-local SEARCH_BACKGROUND_TRANSPARENCY_DEFAULT: number = 0.2
-local SEARCH_BACKGROUND_TRANSPARENCY: number = SEARCH_BACKGROUND_TRANSPARENCY_DEFAULT * PREFERRED_TRANSPARENCY
-local SEARCH_BORDER_COLOR: Color3 = Color3.new(0, 0, 0)
-local SEARCH_BORDER_TRANSPARENCY: number = 0.5
-local SEARCH_BORDER_THICKNESS: number = 3
-local SEARCH_TEXT_PLACEHOLDER: string = "Search..."
-local SEARCH_TEXT_OFFSET: number = 8
-local SEARCH_TEXT: string = ""
-local SEARCH_CORNER_RADIUS: UDim = UDim.new(0, 10)
-
-local SEARCH_TOP_OFFSET: number = 10
-local SEARCH_RIGHT_OFFSET: number = 10
-local SEARCH_WIDTH_PIXELS: number = 400
-local SEARCH_HEIGHT_PIXELS: number = 60
-local SEARCH_INNER_PADDING: number = 6
-
-local TEXTSIZE = 40
-
-local FONT_FAMILY: Font = targetScript:GetAttribute("FontFace")
-	or Font.new("rbxasset://fonts/families/BuilderSans.json")
-local FONT_SIZE: number = targetScript:GetAttribute("TextSize") or 16
-local DROP_HOTKEY_VALUE: number = Enum.KeyCode.Backspace.Value
+local BACKGROUND_TRANSPARENCY: number = Config.BackgroundTransparencyDefault * PREFERRED_TRANSPARENCY
+local SLOT_LOCKED_TRANSPARENCY: number = SlotConfig.LockedTransparency * PREFERRED_TRANSPARENCY
+local HeaderTotalHeight: number = Config.InventoryHeaderSize -- valore calcolato dinamicamente
+local SEARCH_BACKGROUND_TRANSPARENCY: number = Config.SearchBackgroundTransparencyDefault * PREFERRED_TRANSPARENCY
 local ZERO_KEY_VALUE: number = Enum.KeyCode.Zero.Value
-local DOUBLE_CLICK_TIME: number = 0.5
-local ICON_BUFFER_PIXELS: number = 12
-local ICON_SIZE_PIXELS: number = 65
-local TEXTTHICKNESS = 3
-local BACKGROUNDTICHNESS = 4
 
-local USEHOVER: boolean = true
-local HoverMult: number = 1.12
-local ClickMult: number = 1.18
-local HoverTweenTime: number = 0.1
-local MOUSE_INPUT_TYPES: { [Enum.UserInputType]: boolean } = {
-	[Enum.UserInputType.MouseButton1] = true,
-	[Enum.UserInputType.MouseButton2] = true,
-	[Enum.UserInputType.MouseButton3] = true,
-	[Enum.UserInputType.MouseMovement] = true,
-	[Enum.UserInputType.MouseWheel] = true,
-}
 
 local GAMEPAD_INPUT_TYPES: { [Enum.UserInputType]: boolean } = {
 	[Enum.UserInputType.Gamepad1] = true,
@@ -210,17 +61,25 @@ local Icon: any = require(script.Parent.topbarplus)
 
 local inventoryIcon: any = Icon.new()
 	:setName("Inventory")
-	:setImage(ARROW_IMAGE_OPEN, "Selected")
-	:setImage(ARROW_IMAGE_CLOSE, "Deselected")
+	:setImage(Config.TopbarOpenImage, "Selected")
+	:setImage(Config.TopbarClosedImage, "Deselected")
 	:setImageScale(1)
-	:setCaption("Inventory")
-	:bindToggleKey(Enum.KeyCode.Backquote)
+	:setCaption(Config.TopbarCaption)
+	:bindToggleKey(Config.ToggleInventoryKey)
 	:autoDeselect(false)
 	:setOrder(-1)
 
-inventoryIcon.toggled:Connect(function(): ()
-	if not GuiService.MenuIsOpen then
+inventoryIcon.toggled:Connect(function(selected: boolean): ()
+	if selected ~= inventoryIcon.isSelected or selected == BackpackScript.IsOpen then return end
+	if not GuiService.MenuIsOpen and BackpackScript.OpenClose then
 		BackpackScript.OpenClose()
+	end
+	if inventoryIcon.isSelected ~= BackpackScript.IsOpen then
+		if BackpackScript.IsOpen then
+			inventoryIcon:select()
+		else
+			inventoryIcon:deselect()
+		end
 	end
 end)
 local BackpackGui: ScreenGui = Instance.new("ScreenGui")
@@ -231,37 +90,7 @@ BackpackGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 BackpackGui.Name = "BackpackGui"
 BackpackGui.Parent = PlayerGui
 
-local IsTenFootInterface: boolean = GuiService:IsTenFootInterface()
-local Uis = game:GetService("UserInputService")
-local IsOnMobile = Uis.TouchEnabled
-
-if IsOnMobile then
-	ICON_BUFFER_PIXELS = 12
-	ICON_SIZE_PIXELS = 70
-	BACKPACK_TITLE_SIZE = 30
-	PADDING_TOP = 13
-	TEXTSIZE = 16
-	SEARCH_WIDTH_PIXELS = 200
-	SEARCH_HEIGHT_PIXELS = 30
-	TEXTTHICKNESS = 2.4
-	BACKGROUNDTICHNESS = 3
-else
-	ICON_BUFFER_PIXELS = 20
-	ICON_SIZE_PIXELS = 90
-	BACKPACK_TITLE_SIZE = 65
-	TEXTTHICKNESS = 3
-	BACKGROUNDTICHNESS = 4
-end
-
-if IsTenFootInterface then
-	ICON_SIZE_PIXELS = 100
-	FONT_SIZE = 24
-end
-
 local GamepadActionsBound: boolean = false
-
-local IS_PHONE: boolean = UserInputService.TouchEnabled
-	and workspace.CurrentCamera.ViewportSize.X < HOTBAR_SLOTS_WIDTH_CUTOFF
 
 local Player: Player = Players.LocalPlayer
 
@@ -299,9 +128,8 @@ local CharConns: { RBXScriptConnection } = {}
 local GamepadEnabled: boolean = false
 
 local IsVR: boolean = VRService.VREnabled
-local NumberOfHotbarSlots: number = IsVR and HOTBAR_SLOTS_VR or (IS_PHONE and HOTBAR_SLOTS_MINI or HOTBAR_SLOTS_FULL)
-local NumberOfInventoryRows: number = IsVR and INVENTORY_ROWS_VR
-	or (IS_PHONE and INVENTORY_ROWS_MINI or INVENTORY_ROWS_FULL)
+local NumberOfHotbarSlots: number = Config.HotbarSlotCount
+local NumberOfInventoryRows: number = Config.InventoryRowsFull
 local BackpackPanel = nil
 local lastEquippedSlot: any = nil
 
@@ -319,16 +147,16 @@ local CollectionService = game:GetService("CollectionService")
 
 local function StyleTextLabel(label: TextLabel, weight: Enum.FontWeight?, strokeThickness: number?): TextLabel
 	label.FontFace =
-		Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.ExtraBold, Enum.FontStyle.Normal)
-	label.TextStrokeTransparency = TEXT_STROKE_TRANSPARENCY
-	label.TextStrokeColor3 = TEXT_STROKE_COLOR
+		Config.LabelFont
+	label.TextStrokeTransparency = Config.TextStrokeTransparency
+	label.TextStrokeColor3 = Config.TextStrokeColor
 
 	local stroke: UIStroke? = label:FindFirstChildOfClass("UIStroke")
 	if not stroke then
 		stroke = Instance.new("UIStroke")
 		stroke.Parent = label
 	end
-	stroke.Thickness = TEXTTHICKNESS
+	stroke.Thickness = Config.TextStrokeThickness
 	stroke:SetAttribute("FROMINVTextLabel", true)
 	CollectionService:AddTag(stroke, "ScaleUIStroke")
 
@@ -361,10 +189,24 @@ local function UseGazeSelection(): boolean
 	return false
 end
 
+local backpackButton: TextButton?
+local interfaceScale: UIScale
+local panelScale = Instance.new("UIScale")
+local extraSlotScale = Instance.new("NumberValue")
+extraSlotScale.Value = Config.ExtraSlotClosedScale
+local showExtraSlots = false
+
 local function AdjustHotbarFrames(): ()
-	local inventoryOpen: boolean = InventoryFrame.Visible
+	local inventoryOpen = showExtraSlots
 	local visualTotal: number = inventoryOpen and NumberOfHotbarSlots or FullHotbarSlots
-	local visualIndex: number = 0
+	local visualIndex = backpackButton and 1 or 0
+	visualTotal += visualIndex
+	if backpackButton then
+		backpackButton.Position = UDim2.fromOffset(
+			HotbarFrame.Size.X.Offset / 2 - (visualTotal - 1) * (SlotConfig.Size + SlotConfig.Spacing) / 2,
+			SlotConfig.Spacing + SlotConfig.Size / 2
+		)
+	end
 
 	for i: number = 1, NumberOfHotbarSlots do
 		local slot: any = Slots[i]
@@ -380,7 +222,7 @@ end
 
 local function UpdateScrollingFrameCanvasSize(): ()
 	if UIGridLayout then
-		ScrollingFrame.CanvasSize = UDim2.fromOffset(0, UIGridLayout.AbsoluteContentSize.Y + PADDING_TOPANDLEFT + 20)
+		ScrollingFrame.CanvasSize = UDim2.fromOffset(0, math.max(0, UIGridLayout.AbsoluteCellCount.Y * (UIGridLayout.CellSize.Y.Offset + SlotConfig.Spacing) - SlotConfig.Spacing) + Config.GridPadding + 20)
 	end
 end
 local function AdjustInventoryFrames(): ()
@@ -395,9 +237,9 @@ end
 local function UpdateBackpackLayout(): ()
 	HotbarFrame.Size = UDim2.new(
 		0,
-		ICON_BUFFER_PIXELS + (NumberOfHotbarSlots * (ICON_SIZE_PIXELS + ICON_BUFFER_PIXELS)),
+		SlotConfig.Spacing + ((NumberOfHotbarSlots + (backpackButton and 1 or 0)) * (SlotConfig.Size + SlotConfig.Spacing)),
 		0,
-		ICON_BUFFER_PIXELS + ICON_SIZE_PIXELS + ICON_BUFFER_PIXELS
+		SlotConfig.Spacing + SlotConfig.Size + SlotConfig.Spacing
 	)
 	HotbarFrame.Position = UDim2.new(0.5, -HotbarFrame.Size.X.Offset / 2, 1, -HotbarFrame.Size.Y.Offset)
 	InventoryFrame.Size = UDim2.new(
@@ -405,26 +247,26 @@ local function UpdateBackpackLayout(): ()
 		HotbarFrame.Size.X.Offset,
 		0,
 		(HotbarFrame.Size.Y.Offset * NumberOfInventoryRows)
-			+ INVENTORY_HEADER_SIZE
-			+ (IsVR and 2 * INVENTORY_ARROWS_BUFFER_VR or 0)
+			+ Config.InventoryHeaderSize
+			+ (IsVR and 2 * Config.InventoryArrowsBufferVr or 0)
 	)
 	InventoryFrame.Position = UDim2.new(
 		0.5,
-		-InventoryFrame.Size.X.Offset / 2,
+		0,
 		1,
-		HotbarFrame.Position.Y.Offset - InventoryFrame.Size.Y.Offset
+		HotbarFrame.Position.Y.Offset
 	)
 
 	-- Calcola l'altezza reale occupata da titolo e barra di ricerca
-	local titleBottom: number = BACKPACK_TITLE_OFFSET.Y.Offset
-		+ (BackpackTitle and BackpackTitle.AbsoluteSize.Y or BACKPACK_TITLE_SIZE * 1.3)
+	local titleBottom: number = Config.BackpackTitleOffset.Y.Offset
+		+ Config.BackpackTitleSize * 1.3
 
-	local searchBottom: number = SEARCH_TOP_OFFSET + SEARCH_HEIGHT_PIXELS
+	local searchBottom: number = Config.SearchTopOffset + Config.SearchHeightPixels
 
-	HeaderTotalHeight = math.max(titleBottom, searchBottom, INVENTORY_HEADER_SIZE) + 10 -- +10 di margine di sicurezza
+	HeaderTotalHeight = math.max(titleBottom, searchBottom, Config.InventoryHeaderSize) + 10 -- +10 di margine di sicurezza
 
-	ScrollClipGroup.Size = UDim2.new(1, 0, 1, -HeaderTotalHeight - (IsVR and 2 * INVENTORY_ARROWS_BUFFER_VR or 0))
-	ScrollClipGroup.Position = UDim2.fromOffset(0, HeaderTotalHeight + (IsVR and INVENTORY_ARROWS_BUFFER_VR or 0))
+	ScrollClipGroup.Size = UDim2.new(1, 0, 1, -HeaderTotalHeight - (IsVR and 2 * Config.InventoryArrowsBufferVr or 0))
+	ScrollClipGroup.Position = UDim2.fromOffset(0, HeaderTotalHeight + (IsVR and Config.InventoryArrowsBufferVr or 0))
 	AdjustHotbarFrames()
 	AdjustInventoryFrames()
 end
@@ -468,62 +310,87 @@ local function IsEquipped(tool: Tool): boolean
 	return tool and tool.Parent == Character
 end
 
-local function CreateSlotFrame(slotObject: any, index: number): (TextButton, ImageLabel, TextLabel, Frame, UIStroke)
+local function applyProperties(instance: any, properties)
+	for name, value in pairs(properties) do
+		instance[name] = value
+	end
+end
+
+local function createSlotLabel(name: string, properties, parent: Frame): TextLabel
+	local label = Instance.new("TextLabel")
+	applyProperties(label, SlotConfig.Text)
+	applyProperties(label, properties)
+	label.Name = name
+	label.Text = ""
+
+	local stroke = Instance.new("UIStroke")
+	applyProperties(stroke, SlotConfig.TextStroke)
+	stroke.Parent = label
+	label.Parent = parent
+	return label
+end
+
+local function CreateSlotFrame(slotObject: any, index: number): (TextButton, ImageLabel, TextLabel, Frame, UIStroke, Frame)
 	local SlotFrame = Instance.new("TextButton")
 	SlotFrame.Name = tostring(index)
-	game:GetService("CollectionService"):AddTag(SlotFrame, "PopUp")
-	SlotFrame:SetAttribute("FromInv", index)
-	SlotFrame.BackgroundColor3 = BACKGROUND_COLOR
-	SlotFrame.BorderColor3 = SLOT_BORDER_COLOR
+	if slotObject then
+		CollectionService:AddTag(SlotFrame, "PopUp")
+		SlotFrame:SetAttribute("FromInv", index)
+	end
+	SlotFrame.BackgroundColor3 = Config.BackgroundColor
+	SlotFrame.BorderColor3 = SlotConfig.BorderColor
 	SlotFrame.BackgroundTransparency = 1
 	SlotFrame.Text = ""
 	SlotFrame.AnchorPoint = Vector2.new(0.5, 0.5)
 	SlotFrame.BorderSizePixel = 0
-	SlotFrame.Size = UDim2.fromOffset(ICON_SIZE_PIXELS, ICON_SIZE_PIXELS)
+	SlotFrame.Size = UDim2.fromOffset(SlotConfig.Size, SlotConfig.Size)
 	SlotFrame.Active = true
 	SlotFrame.Draggable = false
 
+	local content = Instance.new("Frame")
+	content.Name = "Content"
+	content.BackgroundTransparency = 1
+	content.Size = UDim2.fromScale(1, 1)
+	content.Position = UDim2.fromScale(0.5, 0.5)
+	content.AnchorPoint = Vector2.new(0.5, 0.5)
+	content.Parent = SlotFrame
+
 	local BackGround = Instance.new("Frame")
-	BackGround.BackgroundColor3 = BACKGROUND_COLOR
-	BackGround.BackgroundTransparency = 0.6
-	BackGround.Rotation = 25
-	BackGround.Position = UDim2.fromScale(0.5, 0.5)
-	BackGround.Size = UDim2.fromScale(0.9, 0.9)
-	BackGround.AnchorPoint = Vector2.new(0.5, 0.5)
+	applyProperties(BackGround, SlotConfig.Background)
 	BackGround.Name = "BackGround"
-	BackGround.Parent = SlotFrame
+	BackGround.Parent = content
 
 	local Stroke = Instance.new("UIStroke")
 	Stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	Stroke.StrokeSizingMode = Enum.StrokeSizingMode.FixedSize
-	Stroke.Thickness = BACKGROUNDTICHNESS
-	Stroke.Color = Color3.new(0, 0, 0)
-	Stroke.Transparency = 0.5
+	applyProperties(Stroke, SlotConfig.Stroke)
 	Stroke.Parent = BackGround
 
-	SlotFrame.MouseButton1Click:Connect(function(): ()
-		changeSlot(slotObject)
-	end)
+	if slotObject then
+		SlotFrame.MouseButton1Click:Connect(function()
+			changeSlot(slotObject)
+		end)
+	end
 
-	if USEHOVER then
+	if SlotConfig.Hover.Enabled then
 		local HoverScale = Instance.new("UIScale")
 		HoverScale.Name = "HoverScale"
 		HoverScale.Scale = 1
-		HoverScale.Parent = BackGround
+		HoverScale.Parent = content
 
 		local isHovering = false
 
 		local function TweenSlotScale(targetScale: number): ()
 			TweenService:Create(
 				HoverScale,
-				TweenInfo.new(HoverTweenTime, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				SlotConfig.Hover.Tween,
 				{ Scale = targetScale }
 			):Play()
 		end
 
 		SlotFrame.MouseEnter:Connect(function(): ()
 			isHovering = true
-			TweenSlotScale(HoverMult)
+			TweenSlotScale(SlotConfig.Hover.Scale)
 		end)
 
 		SlotFrame.MouseLeave:Connect(function(): ()
@@ -532,17 +399,17 @@ local function CreateSlotFrame(slotObject: any, index: number): (TextButton, Ima
 		end)
 
 		SlotFrame.MouseButton1Down:Connect(function(): ()
-			TweenSlotScale(ClickMult)
+			TweenSlotScale(SlotConfig.Hover.PressedScale)
 		end)
 
 		SlotFrame.MouseButton1Up:Connect(function(): ()
-			TweenSlotScale(isHovering and HoverMult or 1)
+			TweenSlotScale(isHovering and SlotConfig.Hover.Scale or 1)
 		end)
 	end
 
 	local slotCorner = Instance.new("UICorner")
 	slotCorner.Name = "Corner"
-	slotCorner.CornerRadius = SLOT_CORNER_RADIUS
+	slotCorner.CornerRadius = SlotConfig.CornerRadius
 	slotCorner.Parent = BackGround
 
 	do
@@ -550,13 +417,13 @@ local function CreateSlotFrame(slotObject: any, index: number): (TextButton, Ima
 		selectionObjectClipper.Name = "SelectionObjectClipper"
 		selectionObjectClipper.BackgroundTransparency = 1
 		selectionObjectClipper.Visible = false
-		selectionObjectClipper.Parent = SlotFrame
+		selectionObjectClipper.Parent = content
 
 		local SelectionObj = Instance.new("ImageLabel")
 		SelectionObj.Name = "Selector"
 		SelectionObj.BackgroundTransparency = 1
 		SelectionObj.Size = UDim2.fromScale(1, 1)
-		SelectionObj.Image = "rbxasset://textures/ui/Keyboard/key_selection_9slice.png"
+		SelectionObj.Image = Config.SelectionImage
 		SelectionObj.ScaleType = Enum.ScaleType.Slice
 		SelectionObj.SliceCenter = Rect.new(12, 12, 52, 52)
 		SelectionObj.Parent = selectionObjectClipper
@@ -565,44 +432,19 @@ local function CreateSlotFrame(slotObject: any, index: number): (TextButton, Ima
 	local ToolIcon = Instance.new("ImageLabel")
 	ToolIcon.BackgroundTransparency = 1
 	ToolIcon.Name = "Icon"
-	ToolIcon.Position = UDim2.fromScale(0.5, 0.5)
-	ToolIcon.AnchorPoint = Vector2.new(0.5, 0.5)
-	if LEGACY_PADDING_ENABLED == true then
-		ToolIcon.Size = UDim2.new(1, 0, 1, 0)
-	else
-		ToolIcon.Size = UDim2.fromScale(1, 1)
-	end
-	ToolIcon.Parent = SlotFrame
+	applyProperties(ToolIcon, SlotConfig.Icon)
+	ToolIcon.Parent = content
 
 	local ToolIconCorner = Instance.new("UICorner")
 	ToolIconCorner.Name = "Corner"
-	if LEGACY_PADDING_ENABLED == true then
-		ToolIconCorner.CornerRadius = SLOT_CORNER_RADIUS - UDim.new(0, SLOT_EQUIP_THICKNESS)
-	else
-		ToolIconCorner.CornerRadius = SLOT_CORNER_RADIUS
-	end
+	ToolIconCorner.CornerRadius = SlotConfig.CornerRadius
 	ToolIconCorner.Parent = ToolIcon
 
-	local ToolName = Instance.new("TextLabel")
-	ToolName.BackgroundTransparency = 1
-	ToolName.Name = "ToolName"
-	ToolName.Text = ""
-	ToolName.TextColor3 = TEXT_COLOR
-	ToolName.TextStrokeTransparency = TEXT_STROKE_TRANSPARENCY
-	ToolName.TextStrokeColor3 = TEXT_STROKE_COLOR
-	ToolName.FontFace = Font.new(FONT_FAMILY.Family, Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-	ToolName.TextSize = FONT_SIZE
-	ToolName.Size = UDim2.new(1, -SLOT_EQUIP_THICKNESS * 2, 1, -SLOT_EQUIP_THICKNESS * 2)
-	ToolName.Position = UDim2.fromScale(0.5, 0.5)
-	ToolName.AnchorPoint = Vector2.new(0.5, 0.5)
-	ToolName.TextWrapped = true
-	ToolName.TextTruncate = Enum.TextTruncate.AtEnd
-	ToolName.Parent = SlotFrame
-	StyleTextLabel(ToolName)
+	local ToolName = createSlotLabel("ToolName", SlotConfig.ToolName, content)
 
 	SlotFrame.LayoutOrder = index
 
-	return SlotFrame, ToolIcon, ToolName, BackGround, Stroke
+	return SlotFrame, ToolIcon, ToolName, BackGround, Stroke, content
 end
 
 local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
@@ -614,6 +456,7 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 	slot.Frame = nil :: any
 
 	local SlotFrame: any = nil
+	local content: Frame
 	local FakeSlotFrame: Frame = nil
 	local ToolIcon: ImageLabel = nil
 	local ToolName: TextLabel = nil
@@ -661,14 +504,14 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 		ViewportFrame = Instance.new("ViewportFrame")
 		ViewportFrame.Name = "VMViewport"
 		ViewportFrame.BackgroundTransparency = 1
-		ViewportFrame.Size = UDim2.fromScale(1, 1)
-		ViewportFrame.Position = UDim2.fromScale(0, 0)
+		ViewportFrame.Size = SlotConfig.Icon.Size
+		ViewportFrame.Position = SlotConfig.Icon.Position
+		ViewportFrame.AnchorPoint = SlotConfig.Icon.AnchorPoint
 		ViewportFrame.ZIndex = 1
-		ViewportFrame.LightColor = Color3.new(1, 1, 1)
-		ViewportFrame.Ambient = Color3.new(1, 1, 1)
-		ViewportFrame.Parent = SlotFrame
+		applyProperties(ViewportFrame, SlotConfig.Preview)
+		ViewportFrame.Parent = content
 		local Corner = Instance.new("UICorner")
-		Corner.CornerRadius = UDim.new(0, 8)
+		Corner.CornerRadius = SlotConfig.CornerRadius
 		Corner.Parent = ViewportFrame
 		ViewportCamera = Instance.new("Camera")
 		ViewportCamera.CFrame = offsetCF
@@ -702,76 +545,36 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 			return
 		end
 
-		local hasTexture: boolean = (tool.TextureId ~= "")
-
-		for attrName: string, level: number in pairs(ATTRIBUTE_DISPLAY_LIST) do
-			local value: any = tool:GetAttribute(attrName)
-			if value ~= nil then
-				local tSize: number = ATTRIBUTE_TEXT_SIZE[level] or 9
-				local lHeight: number = tSize + ATTRIBUTE_LABEL_HEIGHT_EXTRA
-
-				local label: TextLabel = Instance.new("TextLabel")
-				label.Name = "AttrLabel_" .. attrName
-				label.BackgroundColor3 = ATTRIBUTE_BG_COLOR[level] or Color3.new(0, 0, 0)
-				label.BackgroundTransparency = ATTRIBUTE_BG_TRANSPARENCY[level] or 0.4
-				label.TextColor3 = ATTRIBUTE_TEXT_COLOR[level] or Color3.new(1, 1, 1)
-				label.TextStrokeTransparency = TEXT_STROKE_TRANSPARENCY
-				label.TextStrokeColor3 = TEXT_STROKE_COLOR
-				label.TextScaled = true
-				label.TextWrapped = true
-				label.ZIndex = 2
-
-				label.FontFace = Font.new(
-					FONT_FAMILY.Family,
-					ATTRIBUTE_FONT_WEIGHT[level] or Enum.FontWeight.Medium,
-					Enum.FontStyle.Normal
-				)
-				label.TextSize = tSize
-				label.Text = tostring(value)
-				label.ZIndex = 3
-				label.BorderSizePixel = 0
-				StyleTextLabel(label)
-				local fixedW: number = ATTRIBUTE_LABEL_WIDTH[level] or 0
-				local offsetX: number = ATTRIBUTE_LABEL_OFFSET_X[level] or 0
-
-				if fixedW > 0 then
-					label.AutomaticSize = Enum.AutomaticSize.None
-					label.Size = UDim2.fromOffset(fixedW, lHeight)
-				else
-					label.AutomaticSize = Enum.AutomaticSize.X
-					label.Size = UDim2.fromOffset(0, lHeight)
-				end
-
-				label.AnchorPoint = Vector2.new(0.5, 1)
-
-				local basePos: UDim2 = ATTRIBUTE_LEVEL_POSITION[level] or UDim2.new(0.5, 0, 1, -3)
-
-				label.Position =
-					UDim2.new(basePos.X.Scale, basePos.X.Offset + offsetX, basePos.Y.Scale, basePos.Y.Offset)
-				local attrCorner: UICorner = Instance.new("UICorner")
-				attrCorner.CornerRadius = ATTRIBUTE_LABEL_CORNER_RADIUS
-				attrCorner.Parent = label
-
-				local attrPadding: UIPadding = Instance.new("UIPadding")
-				attrPadding.PaddingLeft = UDim.new(0, ATTRIBUTE_LABEL_PADDING_X)
-				attrPadding.PaddingRight = UDim.new(0, ATTRIBUTE_LABEL_PADDING_X)
-				attrPadding.Parent = label
-
-				label.Parent = SlotFrame
-				AttributeLabels[attrName] = label
-				StyleTextLabel(label) -- <— AGGIUNGI QUESTO (spessore più sottile, 2, dato che sono etichette piccole)hintText.Text = hintTextString
-
-				local conn: RBXScriptConnection = tool:GetAttributeChangedSignal(attrName):Connect(function(): ()
-					local newVal: any = tool:GetAttribute(attrName)
-					if newVal ~= nil then
-						label.Text = tostring(newVal)
-					else
+		for attrName, properties in pairs(SlotConfig.Attributes) do
+			local function updateLabel()
+				local value = tool:GetAttribute(attrName)
+				local label = AttributeLabels[attrName]
+				if value == nil then
+					if label then
 						label:Destroy()
 						AttributeLabels[attrName] = nil
 					end
-				end)
-				table.insert(AttrChangedConns, conn)
+					return
+				end
+
+				if not label then
+					label = createSlotLabel("AttrLabel_" .. attrName, SlotConfig.AttributeLabel, content)
+					applyProperties(label, properties)
+					local corner = Instance.new("UICorner")
+					corner.CornerRadius = SlotConfig.AttributeCornerRadius
+					corner.Parent = label
+
+					local padding = Instance.new("UIPadding")
+					padding.PaddingLeft = UDim.new(0, SlotConfig.AttributePaddingX)
+					padding.PaddingRight = padding.PaddingLeft
+					padding.Parent = label
+					AttributeLabels[attrName] = label
+				end
+				label.Text = tostring(value)
 			end
+
+			table.insert(AttrChangedConns, tool:GetAttributeChangedSignal(attrName):Connect(updateLabel))
+			updateLabel()
 		end
 	end
 
@@ -783,12 +586,12 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 
 	function slot:Readjust(visualIndex: number, visualTotal: number): ...any
 		local centered: number = HotbarFrame.Size.X.Offset / 2
-		local sizePlus: number = ICON_BUFFER_PIXELS + ICON_SIZE_PIXELS
+		local sizePlus: number = SlotConfig.Spacing + SlotConfig.Size
 		local midpointish: number = (visualTotal / 2) + 0.5
 		local factor: number = visualIndex - midpointish
 		SlotFrame.Position = UDim2.fromOffset(
-			centered - (ICON_SIZE_PIXELS / 2) + (sizePlus * factor) + (ICON_SIZE_PIXELS / 2), -- +metà size X
-			ICON_BUFFER_PIXELS + (ICON_SIZE_PIXELS / 2) -- +metà size Y
+			centered - (SlotConfig.Size / 2) + (sizePlus * factor) + (SlotConfig.Size / 2), -- +metà size X
+			SlotConfig.Spacing + (SlotConfig.Size / 2) -- +metà size Y
 		)
 	end
 
@@ -807,6 +610,9 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 		end
 
 		self.Tool = tool :: Tool
+		if self.OpenScale then
+			self.OpenScale.Scale = 1
+		end
 
 		if self.Index > NumberOfHotbarSlots then
 			local cs = game:GetService("CollectionService")
@@ -830,8 +636,6 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 
 			if ToolTip and tool:IsA("Tool") then
 				ToolTip.Text = tool.ToolTip
-				ToolTip.Size = UDim2.fromOffset(0, TOOLTIP_HEIGHT)
-				ToolTip.Position = UDim2.new(0.5, 0, 0, TOOLTIP_OFFSET)
 			end
 		end
 
@@ -847,9 +651,6 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 		ToolChangeConn = tool.Changed:Connect(function(property: string): ()
 			if property == "TextureId" or property == "Name" or property == "ToolTip" then
 				assignToolData()
-				if property == "TextureId" then
-					buildAttributeLabels(tool)
-				end
 			end
 
 			if property == "Offset" or property == "ViewModelName" then
@@ -858,7 +659,7 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 		end)
 
 		local hotbarSlot: boolean = (self.Index <= NumberOfHotbarSlots)
-		local inventoryOpen: boolean = InventoryFrame.Visible
+		local inventoryOpen: boolean = BackpackScript.IsOpen
 
 		if (not hotbarSlot or inventoryOpen) and not UserInputService.VREnabled then
 			SlotFrame.Draggable = true
@@ -920,6 +721,9 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 
 		SlotsByTool[self.Tool] = nil
 		self.Tool = nil
+		if self.OpenScale then
+			self.OpenScale.Scale = extraSlotScale.Value
+		end
 		LowestEmptySlot = FindLowestEmpty()
 	end
 
@@ -932,17 +736,17 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 		if not override and IsEquipped(self.Tool) then
 			lastEquippedSlot = slot
 
-			if LEGACY_EDGE_ENABLED == false then
+			if SlotConfig.UseLegacyEquipBorder == false then
 				if NativeStroke and NativeStroke ~= HighlightFrame then
 					NativeStroke.Enabled = false
 				end
 			end
 
 			if BackGround then
-				BackGround.BackgroundColor3 = SLOT_EQUIP_BACKGROUND_COLOR3
+				BackGround.BackgroundColor3 = SlotConfig.EquippedBackgroundColor
 			end
 			if EquipStroke then
-				EquipStroke.Color = Color3.new(1, 1, 1)
+				EquipStroke.Color = SlotConfig.EquippedStrokeColor
 			end
 		else
 			-- Riaccendiamo semplicemente il bordo originale, che è rimasto al suo posto sicuro
@@ -951,10 +755,10 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 			end
 
 			if BackGround then
-				BackGround.BackgroundColor3 = BACKGROUND_COLOR
+				BackGround.BackgroundColor3 = SlotConfig.Background.BackgroundColor3
 			end
 			if EquipStroke then
-				EquipStroke.Color = Color3.new(0, 0, 0)
+				EquipStroke.Color = SlotConfig.Stroke.Color
 			end
 		end
 
@@ -1049,43 +853,24 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 		end
 	end
 
-	SlotFrame, ToolIcon, ToolName, BackGround, EquipStroke = CreateSlotFrame(slot, index)
+	SlotFrame, ToolIcon, ToolName, BackGround, EquipStroke, content = CreateSlotFrame(slot, index)
 	slot.Frame = SlotFrame
 	slot.Frame.LayoutOrder = slot.Index
 
 	if index <= NumberOfHotbarSlots then
-		ToolTip = Instance.new("TextLabel")
-		ToolTip.Name = "ToolTip"
-		ToolTip.Text = ""
-		ToolTip.Size = UDim2.fromScale(1, 1)
-		ToolTip.TextColor3 = TEXT_COLOR
-		ToolTip.TextStrokeTransparency = TEXT_STROKE_TRANSPARENCY
-		ToolTip.TextStrokeColor3 = TEXT_STROKE_COLOR
-		ToolTip.FontFace = Font.new(FONT_FAMILY.Family, Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-		ToolTip.TextSize = FONT_SIZE
-		ToolTip.ZIndex = 2
-		ToolTip.TextWrapped = false
-		ToolTip.TextYAlignment = Enum.TextYAlignment.Center
-		ToolTip.BackgroundColor3 = TOOLTIP_BACKGROUND_COLOR
-		ToolTip.BackgroundTransparency = SLOT_LOCKED_TRANSPARENCY
-		ToolTip.AnchorPoint = Vector2.new(0.5, 1)
-		ToolTip.BorderSizePixel = 0
+		ToolTip = createSlotLabel("ToolTip", SlotConfig.Tooltip, content)
 		ToolTip.Visible = false
-		ToolTip.AutomaticSize = Enum.AutomaticSize.X
-		ToolTip.Parent = SlotFrame
-		StyleTextLabel(ToolTip, Enum.FontWeight.Medium) -- <— AGGIUNGI QUESTO
-		SlotFrame.AnchorPoint = Vector2.new(0.5, 0.5)
 
 		local ToolTipCorner: UICorner = Instance.new("UICorner")
 		ToolTipCorner.Name = "Corner"
-		ToolTipCorner.CornerRadius = TOOLTIP_CORNER_RADIUS
+		ToolTipCorner.CornerRadius = SlotConfig.TooltipCornerRadius
 		ToolTipCorner.Parent = ToolTip
 
 		local ToolTipPadding: UIPadding = Instance.new("UIPadding")
-		ToolTipPadding.PaddingLeft = UDim.new(0, TOOLTIP_PADDING)
-		ToolTipPadding.PaddingRight = UDim.new(0, TOOLTIP_PADDING)
-		ToolTipPadding.PaddingTop = UDim.new(0, TOOLTIP_PADDING)
-		ToolTipPadding.PaddingBottom = UDim.new(0, TOOLTIP_PADDING)
+		ToolTipPadding.PaddingLeft = UDim.new(0, SlotConfig.TooltipPadding)
+		ToolTipPadding.PaddingRight = UDim.new(0, SlotConfig.TooltipPadding)
+		ToolTipPadding.PaddingTop = UDim.new(0, SlotConfig.TooltipPadding)
+		ToolTipPadding.PaddingBottom = UDim.new(0, SlotConfig.TooltipPadding)
 		ToolTipPadding.Parent = ToolTip
 		SlotFrame.MouseEnter:Connect(function(): ()
 			if ToolTip.Text ~= "" then
@@ -1116,22 +901,9 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 
 		if index < 10 or index == NumberOfHotbarSlots then
 			local slotNum: number = (index < 10) and index or 0
-			SlotNumber = Instance.new("TextLabel")
-			SlotNumber.BackgroundTransparency = 1
-			SlotNumber.Name = "Number"
-			SlotNumber.TextColor3 = TEXT_COLOR
-			SlotNumber.TextStrokeTransparency = TEXT_STROKE_TRANSPARENCY
-			SlotNumber.TextStrokeColor3 = TEXT_STROKE_COLOR
-			SlotNumber.TextSize = FONT_SIZE
+			SlotNumber = createSlotLabel("Number", SlotConfig.Number, content)
 			SlotNumber.Text = tostring(slotNum)
-			SlotNumber.FontFace = Font.new(FONT_FAMILY.Family, Enum.FontWeight.Heavy, Enum.FontStyle.Normal)
-			SlotNumber.Size = SLOT_NUMBER_SIZE
-			SlotNumber.Position = SLOT_NUMBER_POSITION
-			SlotNumber.ZIndex = 4
-			SlotNumber.AnchorPoint = SLOT_NUMBER_ANCHOR
 			SlotNumber.Visible = false
-			SlotNumber.Parent = SlotFrame
-			StyleTextLabel(SlotNumber, Enum.FontWeight.Heavy) -- <— AGGIUNGI QUESTO (era Heavy nell'originale)
 			HotkeyFns[ZERO_KEY_VALUE + slotNum] = slot.Select
 		end
 	end
@@ -1152,9 +924,9 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 			if startParent == UIGridFrame then
 				local newPosition: UDim2 = UDim2.new(
 					0,
-					SlotFrame.AbsolutePosition.X - MainFrame.AbsolutePosition.X + (SlotFrame.AbsoluteSize.X / 2), -- +metà size
+					(SlotFrame.AbsolutePosition.X - MainFrame.AbsolutePosition.X + SlotFrame.AbsoluteSize.X / 2) / interfaceScale.Scale, -- +metà size
 					0,
-					SlotFrame.AbsolutePosition.Y - MainFrame.AbsolutePosition.Y + (SlotFrame.AbsoluteSize.Y / 2) -- +metà size
+					(SlotFrame.AbsolutePosition.Y - MainFrame.AbsolutePosition.Y + SlotFrame.AbsoluteSize.Y / 2) / interfaceScale.Scale -- +metà size
 				)
 				SlotFrame.Parent = MainFrame
 				SlotFrame.Position = newPosition
@@ -1169,19 +941,7 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 			end
 
 			SlotFrame.ZIndex = 10
-			ToolIcon.ZIndex = 10
-			ToolName.ZIndex = 10
-			if ViewportFrame then
-				ViewportFrame.ZIndex = 10
-			end
-			for _, child in ipairs(SlotFrame:GetChildren()) do
-				if child:IsA("TextLabel") and child.Name:find("AttrLabel_") then
-					child.ZIndex = 11
-				end
-			end
-			if SlotNumber then
-				SlotNumber.ZIndex = 11
-			end
+
 		end)
 
 		SlotFrame.DragStopped:Connect(function(x: number, y: number): ()
@@ -1198,19 +958,6 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 			inventoryIcon:unlock()
 
 			SlotFrame.ZIndex = 1
-			ToolIcon.ZIndex = 1
-			ToolName.ZIndex = 1
-			if ViewportFrame then
-				ViewportFrame.ZIndex = 1
-			end
-			for _, child in ipairs(SlotFrame:GetChildren()) do
-				if child:IsA("TextLabel") and child.Name:find("AttrLabel_") then
-					child.ZIndex = 3
-				end
-			end
-			if SlotNumber then
-				SlotNumber.ZIndex = 2
-			end
 
 			Dragging[SlotFrame] = nil
 
@@ -1222,7 +969,7 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 				if slot.Index <= NumberOfHotbarSlots then
 					slot:MoveToInventory()
 				end
-				if slot.Index > NumberOfHotbarSlots and now - lastUpTime < DOUBLE_CLICK_TIME then
+				if slot.Index > NumberOfHotbarSlots and now - lastUpTime < Config.DoubleClickTime then
 					if LowestEmptySlot then
 						local myTool: any = slot.Tool
 						slot:Clear()
@@ -1231,6 +978,8 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 					end
 					now = 0
 				end
+			elseif backpackButton and CheckBounds(backpackButton, x, y) then
+				return
 			elseif CheckBounds(HotbarFrame, x, y) then
 				local closest: { number } = { math.huge, nil :: any }
 				for i: number = 1, NumberOfHotbarSlots do
@@ -1274,8 +1023,8 @@ local function MakeSlot(parent: Instance, initIndex: number?): GuiObject
 	if index > NumberOfHotbarSlots then
 		UpdateScrollingFrameCanvasSize()
 
-		if InventoryFrame.Visible and not ViewingSearchResults then
-			local offset: number = ScrollingFrame.CanvasSize.Y.Offset - ScrollingFrame.AbsoluteSize.Y
+		if BackpackScript.IsOpen and not ViewingSearchResults then
+			local offset: number = ScrollingFrame.AbsoluteCanvasSize.Y - ScrollingFrame.AbsoluteWindowSize.Y
 			ScrollingFrame.CanvasPosition = Vector2.new(0, math.max(0, offset))
 		end
 	end
@@ -1334,7 +1083,7 @@ local function OnChildAdded(child: Instance): ()
 	else
 		slot = LowestEmptySlot or MakeSlot(UIGridFrame)
 		slot:Fill(tool)
-		if slot.Index <= NumberOfHotbarSlots and not InventoryFrame.Visible then
+		if slot.Index <= NumberOfHotbarSlots and not BackpackScript.IsOpen then
 			AdjustHotbarFrames()
 		end
 		if tool:IsA("HopperBin") then
@@ -1366,7 +1115,7 @@ local function OnChildRemoved(child: Instance): ()
 		slot:Clear()
 		if slot.Index > NumberOfHotbarSlots then
 			slot:Delete()
-		elseif not InventoryFrame.Visible then
+		elseif not BackpackScript.IsOpen then
 			AdjustHotbarFrames()
 		end
 	end
@@ -1423,7 +1172,7 @@ local function OnInputBegan(input: InputObject, isProcessed: boolean): ()
 		input.UserInputType == Enum.UserInputType.Keyboard
 		and not TextBoxFocused
 		and not ChatInputBarConfiguration.IsFocused
-		and (WholeThingEnabled or input.KeyCode.Value == DROP_HOTKEY_VALUE)
+		and (WholeThingEnabled or input.KeyCode.Value == Config.DropHotkeyValue)
 	then
 		local hotkeyBehavior: any = HotkeyFns[input.KeyCode.Value]
 		if hotkeyBehavior then
@@ -1434,44 +1183,17 @@ local function OnInputBegan(input: InputObject, isProcessed: boolean): ()
 	local inputType: Enum.UserInputType = input.UserInputType
 	if not isProcessed then
 		if inputType == Enum.UserInputType.MouseButton1 or inputType == Enum.UserInputType.Touch then
-			if InventoryFrame.Visible then
+			if BackpackScript.IsOpen then
 				inventoryIcon:deselect()
 			end
 		end
 	end
 end
 
-local function OnUISChanged(): ()
-	if UserInputService:GetLastInputType() == Enum.UserInputType.Touch then
-		for i: number = 1, NumberOfHotbarSlots do
-			Slots[i]:TurnNumber(false)
-		end
-		return
-	end
-
-	if UserInputService:GetLastInputType() == Enum.UserInputType.Keyboard then
-		for i: number = 1, NumberOfHotbarSlots do
-			Slots[i]:TurnNumber(true)
-		end
-		return
-	end
-
-	for _, mouse: any in pairs(MOUSE_INPUT_TYPES) do
-		if UserInputService:GetLastInputType() == mouse then
-			for i: number = 1, NumberOfHotbarSlots do
-				Slots[i]:TurnNumber(true)
-			end
-			return
-		end
-	end
-
-	for _, gamepad: any in pairs(GAMEPAD_INPUT_TYPES) do
-		if UserInputService:GetLastInputType() == gamepad then
-			for i: number = 1, NumberOfHotbarSlots do
-				Slots[i]:TurnNumber(false)
-			end
-			return
-		end
+local function updateSlotNumbers()
+	local visible = UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse
+	for i = 1, NumberOfHotbarSlots do
+		Slots[i]:TurnNumber(visible and SlotConfig.Number.Visible ~= false)
 	end
 end
 
@@ -1590,7 +1312,7 @@ function getGamepadSwapSlot(): any
 end
 
 function changeSlot(slot: any): ()
-	local swapInVr: boolean = not VRService.VREnabled or InventoryFrame.Visible
+	local swapInVr: boolean = not VRService.VREnabled or BackpackScript.IsOpen
 
 	if slot.Frame == GuiService.SelectedObject and swapInVr then
 		local currentlySelectedSlot: any = getGamepadSwapSlot()
@@ -1619,19 +1341,19 @@ function changeSlot(slot: any): ()
 			local startSize: UDim2 = slot.Frame.Size
 			local startPosition: UDim2 = slot.Frame.Position
 			slot.Frame:TweenSizeAndPosition(
-				startSize + UDim2.fromOffset(10, 10),
+				startSize + Config.SelectionPulseSize,
 				startPosition, -- prima era: startPosition - UDim2.fromOffset(5, 5)
-				Enum.EasingDirection.Out,
-				Enum.EasingStyle.Quad,
-				0.1,
+				Config.SelectionPulseOutTween.EasingDirection,
+				Config.SelectionPulseOutTween.EasingStyle,
+				Config.SelectionPulseOutTween.Time,
 				true,
 				function(): ()
 					slot.Frame:TweenSizeAndPosition(
 						startSize,
 						startPosition,
-						Enum.EasingDirection.In,
-						Enum.EasingStyle.Quad,
-						0.1,
+						Config.SelectionPulseReturnTween.EasingDirection,
+						Config.SelectionPulseReturnTween.EasingStyle,
+						Config.SelectionPulseReturnTween.Time,
 						true
 					)
 				end
@@ -1667,7 +1389,7 @@ function enableGamepadInventoryControl(): ()
 				selectedSlot.Frame.BorderSizePixel = 0
 				return
 			end
-		elseif InventoryFrame.Visible then
+		elseif BackpackScript.IsOpen then
 			inventoryIcon:deselect()
 		end
 	end
@@ -1682,7 +1404,7 @@ function enableGamepadInventoryControl(): ()
 	)
 
 	if not UseGazeSelection() then
-		GuiService.SelectedObject = HotbarFrame:FindFirstChild("1")
+		GuiService.SelectedObject = backpackButton or HotbarFrame:FindFirstChild("1")
 	end
 end
 
@@ -1733,7 +1455,7 @@ function gamepadConnected(): ()
 		bindBackpackHotbarAction()
 	end
 
-	if InventoryFrame.Visible then
+	if BackpackScript.IsOpen then
 		enableGamepadInventoryControl()
 	end
 end
@@ -1785,12 +1507,23 @@ local function MakeVRRoundButton(name: string, image: string): (ImageButton, Ima
 	return newButton, buttonIcon, buttonSelectionObject
 end
 
-MainFrame = Instance.new("Frame")
-MainFrame.BackgroundTransparency = 1
-MainFrame.Name = "Backpack"
-MainFrame.Size = UDim2.fromScale(1, 1)
-MainFrame.Visible = false
-MainFrame.Parent = BackpackGui
+do
+	local Vide = require(ReplicatedStorage.Packages.Vide)
+	local ScaledFrame = require(ReplicatedStorage.SourceCode.Core.Ui.Elements.ScaledFrame)
+	local unmount = Vide.mount(function()
+		MainFrame = ScaledFrame({
+			Name = "Backpack",
+			Size = UDim2.fromOffset(1920, 1080),
+			Position = UDim2.fromScale(0.5, 1),
+			AnchorPoint = Vector2.new(0.5, 1),
+			ScaleMult = Config.InventoryScale,
+			Visible = false,
+		})
+		return MainFrame
+	end, BackpackGui)
+	interfaceScale = MainFrame:FindFirstChildOfClass("UIScale")
+	BackpackGui.Destroying:Once(unmount)
+end
 
 HotbarFrame = Instance.new("Frame")
 HotbarFrame.BackgroundTransparency = 1
@@ -1798,9 +1531,31 @@ HotbarFrame.Name = "Hotbar"
 HotbarFrame.Size = UDim2.fromScale(1, 1)
 HotbarFrame.Parent = MainFrame
 
+if Config.UseBackpackSlot then
+	local button, icon = CreateSlotFrame(nil, 0)
+	button.Name = "BackpackButton"
+	applyProperties(icon, SlotConfig.BackpackIcon)
+	local iconScale = Instance.new("UIScale")
+	iconScale.Scale = Config.BackpackMult
+	iconScale.Parent = icon
+	button.Activated:Connect(function()
+		if not next(Dragging) then
+			if BackpackScript.IsOpen then
+				inventoryIcon:deselect()
+			else
+				inventoryIcon:select()
+			end
+		end
+	end)
+	button.Parent = HotbarFrame
+	backpackButton = button
+end
+
 for index: number = 1, NumberOfHotbarSlots do
 	local slot: any = MakeSlot(HotbarFrame, index)
 	slot.Frame.Visible = false
+	slot.OpenScale = Instance.new("UIScale")
+	slot.OpenScale.Parent = slot.Frame
 
 	if not LowestEmptySlot then
 		LowestEmptySlot = slot
@@ -1823,37 +1578,39 @@ InventoryFrame = Instance.new("Frame")
 InventoryFrame.Name = "Inventory"
 InventoryFrame.Size = UDim2.fromScale(1, 1)
 InventoryFrame.BackgroundTransparency = BACKGROUND_TRANSPARENCY
-InventoryFrame.BackgroundColor3 = BACKGROUND_COLOR
+InventoryFrame.BackgroundColor3 = Config.BackgroundColor
 InventoryFrame.Active = true
 InventoryFrame.Visible = false
 InventoryFrame.ClipsDescendants = true
+InventoryFrame.AnchorPoint = Vector2.new(0.5, 1)
 InventoryFrame.Parent = MainFrame
+panelScale.Scale = Config.PanelClosedScale
+panelScale.Parent = InventoryFrame
 local corner: UICorner = Instance.new("UICorner")
 corner.Name = "Corner"
-corner.CornerRadius = BACKGROUND_CORNER_RADIUS
+corner.CornerRadius = Config.BackgroundCornerRadius
 corner.Parent = InventoryFrame
 
 BackpackTitle = Instance.new("TextLabel")
 BackpackTitle.Name = "Title"
 BackpackTitle.BackgroundTransparency = 1
-BackpackTitle.FontFace.Weight = Enum.FontWeight.ExtraBold
-BackpackTitle.Text = BACKPACK_TITLE_TEXT
-BackpackTitle.TextColor3 = BACKPACK_TITLE_COLOR
-BackpackTitle.TextStrokeTransparency = TEXT_STROKE_TRANSPARENCY
-BackpackTitle.TextStrokeColor3 = TEXT_STROKE_COLOR
-BackpackTitle.FontFace = Font.new(FONT_FAMILY.Family, Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-BackpackTitle.TextSize = BACKPACK_TITLE_SIZE
+BackpackTitle.Text = Config.BackpackTitleText
+BackpackTitle.TextColor3 = Config.BackpackTitleColor
+BackpackTitle.TextStrokeTransparency = Config.TextStrokeTransparency
+BackpackTitle.TextStrokeColor3 = Config.TextStrokeColor
+BackpackTitle.FontFace = Font.new(Config.FontFamily.Family, Enum.FontWeight.Bold, Enum.FontStyle.Normal)
+BackpackTitle.TextSize = Config.BackpackTitleSize
 BackpackTitle.TextXAlignment = Enum.TextXAlignment.Left
 BackpackTitle.TextYAlignment = Enum.TextYAlignment.Top
 BackpackTitle.AutomaticSize = Enum.AutomaticSize.XY
 BackpackTitle.AnchorPoint = Vector2.new(0, 0)
-BackpackTitle.Position = BACKPACK_TITLE_OFFSET
+BackpackTitle.Position = Config.BackpackTitleOffset
 BackpackTitle.ZIndex = 2
 BackpackTitle.Parent = InventoryFrame
 StyleTextLabel(BackpackTitle) -- <— sostituisce sia FontFace che il vecchio blocco "local Stroke = ..."
 
 local Stroke = Instance.new("UIStroke")
-Stroke.Thickness = 4
+Stroke.Thickness = Config.TitleStrokeThickness
 game:GetService("CollectionService"):AddTag(Stroke, "ScaleUIStroke")
 Stroke.Parent = BackpackTitle
 
@@ -1869,7 +1626,7 @@ local selectorImage: ImageLabel = Instance.new("ImageLabel")
 selectorImage.BackgroundTransparency = 1
 selectorImage.Name = "Selector"
 selectorImage.Size = UDim2.fromScale(1, 1)
-selectorImage.Image = "rbxasset://textures/ui/Keyboard/key_selection_9slice.png"
+selectorImage.Image = Config.SelectionImage
 selectorImage.ScaleType = Enum.ScaleType.Slice
 selectorImage.SliceCenter = Rect.new(12, 12, 52, 52)
 selectorImage.Visible = false
@@ -1895,9 +1652,9 @@ ScrollingFrame.Position = UDim2.fromScale(0, 0)
 ScrollingFrame.Selectable = false
 ScrollingFrame.ScrollingDirection = Enum.ScrollingDirection.Y
 ScrollingFrame.BorderSizePixel = 0
-ScrollingFrame.ScrollBarThickness = 10
-ScrollingFrame.ScrollBarImageTransparency = 0.5
-ScrollingFrame.ScrollBarImageColor3 = Color3.new(1, 1, 1)
+ScrollingFrame.ScrollBarThickness = Config.ScrollbarThickness
+ScrollingFrame.ScrollBarImageTransparency = Config.ScrollbarTransparency
+ScrollingFrame.ScrollBarImageColor3 = Config.ScrollbarColor
 ScrollingFrame.VerticalScrollBarInset = Enum.ScrollBarInset.None
 ScrollingFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
 ScrollingFrame.Parent = ScrollClipGroup
@@ -1906,37 +1663,38 @@ UIGridFrame = Instance.new("Frame")
 UIGridFrame.BackgroundTransparency = 1
 UIGridFrame.Name = "UIGridFrame"
 UIGridFrame.Selectable = false
-UIGridFrame.Size = UDim2.new(1, -(ICON_BUFFER_PIXELS * 2) - (ScrollingFrame.ScrollBarThickness + 2) + 20, 1, 0)
-UIGridFrame.Position = UDim2.fromOffset(ICON_BUFFER_PIXELS, 0)
+UIGridFrame.Size = UDim2.new(1, -(SlotConfig.Spacing * 2) - (ScrollingFrame.ScrollBarThickness + 2) + 20, 1, 0)
+UIGridFrame.Position = UDim2.fromOffset(SlotConfig.Spacing, 0)
 UIGridFrame.Parent = ScrollingFrame
 UIGridLayout = Instance.new("UIGridLayout")
 UIGridLayout.SortOrder = Enum.SortOrder.LayoutOrder
-UIGridLayout.CellSize = UDim2.fromOffset(ICON_SIZE_PIXELS + 10, ICON_SIZE_PIXELS + 10)
-UIGridLayout.CellPadding = UDim2.fromOffset(ICON_BUFFER_PIXELS, ICON_BUFFER_PIXELS)
+UIGridLayout.CellSize = UDim2.fromOffset(SlotConfig.Size + SlotConfig.GridExtraSize, SlotConfig.Size + SlotConfig.GridExtraSize)
+UIGridLayout.CellPadding = UDim2.fromOffset(SlotConfig.Spacing, SlotConfig.Spacing)
 UIGridLayout.Parent = UIGridFrame
+UIGridLayout:GetPropertyChangedSignal("AbsoluteCellCount"):Connect(UpdateScrollingFrameCanvasSize)
 
 local Padding = Instance.new("UIPadding")
 Padding.Parent = UIGridFrame
-Padding.PaddingTop = UDim.new(0, PADDING_TOPANDLEFT - 20)
-Padding.PaddingLeft = UDim.new(0, PADDING_TOPANDLEFT - 30)
+Padding.PaddingTop = UDim.new(0, Config.GridPadding - 20)
+Padding.PaddingLeft = UDim.new(0, Config.GridPadding - 30)
 
-ScrollUpInventoryButton = MakeVRRoundButton("ScrollUpButton", "rbxasset://textures/ui/Backpack/ScrollUpArrow.png")
+ScrollUpInventoryButton = MakeVRRoundButton("ScrollUpButton", Config.VRScrollArrowImage)
 ScrollUpInventoryButton.Size = UDim2.fromOffset(34, 34)
 ScrollUpInventoryButton.Position =
-	UDim2.new(0.5, -ScrollUpInventoryButton.Size.X.Offset / 2, 0, INVENTORY_HEADER_SIZE + 3)
+	UDim2.new(0.5, -ScrollUpInventoryButton.Size.X.Offset / 2, 0, Config.InventoryHeaderSize + 3)
 ScrollUpInventoryButton.Icon.Position = ScrollUpInventoryButton.Icon.Position - UDim2.fromOffset(0, 2)
 ScrollUpInventoryButton.MouseButton1Click:Connect(function(): ()
 	ScrollingFrame.CanvasPosition = Vector2.new(
 		ScrollingFrame.CanvasPosition.X,
 		Clamp(
 			0,
-			ScrollingFrame.CanvasSize.Y.Offset - ScrollingFrame.AbsoluteWindowSize.Y,
-			ScrollingFrame.CanvasPosition.Y - (ICON_BUFFER_PIXELS + ICON_SIZE_PIXELS)
+			ScrollingFrame.AbsoluteCanvasSize.Y - ScrollingFrame.AbsoluteWindowSize.Y,
+			ScrollingFrame.CanvasPosition.Y - (SlotConfig.Spacing + SlotConfig.Size)
 		)
 	)
 end)
 
-ScrollDownInventoryButton = MakeVRRoundButton("ScrollDownButton", "rbxasset://textures/ui/Backpack/ScrollUpArrow.png")
+ScrollDownInventoryButton = MakeVRRoundButton("ScrollDownButton", Config.VRScrollArrowImage)
 ScrollDownInventoryButton.Rotation = 180
 ScrollDownInventoryButton.Icon.Position = ScrollDownInventoryButton.Icon.Position - UDim2.fromOffset(0, 2)
 ScrollDownInventoryButton.Size = UDim2.fromOffset(34, 34)
@@ -1947,8 +1705,8 @@ ScrollDownInventoryButton.MouseButton1Click:Connect(function(): ()
 		ScrollingFrame.CanvasPosition.X,
 		Clamp(
 			0,
-			ScrollingFrame.CanvasSize.Y.Offset - ScrollingFrame.AbsoluteWindowSize.Y,
-			ScrollingFrame.CanvasPosition.Y + (ICON_BUFFER_PIXELS + ICON_SIZE_PIXELS)
+			ScrollingFrame.AbsoluteCanvasSize.Y - ScrollingFrame.AbsoluteWindowSize.Y,
+			ScrollingFrame.CanvasPosition.Y + (SlotConfig.Spacing + SlotConfig.Size)
 		)
 	)
 end)
@@ -1957,7 +1715,7 @@ ScrollingFrame.Changed:Connect(function(prop: string): ()
 	if prop == "AbsoluteWindowSize" or prop == "CanvasPosition" or prop == "CanvasSize" then
 		local canScrollUp: boolean = ScrollingFrame.CanvasPosition.Y ~= 0
 		local canScrollDown: boolean = ScrollingFrame.CanvasPosition.Y
-			< ScrollingFrame.CanvasSize.Y.Offset - ScrollingFrame.AbsoluteWindowSize.Y
+			< ScrollingFrame.AbsoluteCanvasSize.Y - ScrollingFrame.AbsoluteWindowSize.Y
 
 		ScrollUpInventoryButton.Visible = canScrollUp
 		ScrollDownInventoryButton.Visible = canScrollDown
@@ -1968,9 +1726,9 @@ UpdateBackpackLayout()
 
 local gamepadHintsFrame: Frame = Instance.new("Frame")
 gamepadHintsFrame.Name = "GamepadHintsFrame"
-gamepadHintsFrame.Size = UDim2.fromOffset(HotbarFrame.Size.X.Offset, (IsTenFootInterface and 95 or 60))
+gamepadHintsFrame.Size = UDim2.fromOffset(HotbarFrame.Size.X.Offset, Config.GamepadHintHeight)
 gamepadHintsFrame.BackgroundTransparency = BACKGROUND_TRANSPARENCY
-gamepadHintsFrame.BackgroundColor3 = BACKGROUND_COLOR
+gamepadHintsFrame.BackgroundColor3 = Config.BackgroundColor
 gamepadHintsFrame.Visible = false
 gamepadHintsFrame.Parent = MainFrame
 
@@ -1984,7 +1742,7 @@ gamepadHintsFrameLayout.Parent = gamepadHintsFrame
 
 local gamepadHintsFrameCorner: UICorner = Instance.new("UICorner")
 gamepadHintsFrameCorner.Name = "Corner"
-gamepadHintsFrameCorner.CornerRadius = BACKGROUND_CORNER_RADIUS
+gamepadHintsFrameCorner.CornerRadius = Config.BackgroundCornerRadius
 gamepadHintsFrameCorner.Parent = gamepadHintsFrame
 
 local function addGamepadHint(hintImageString: string, hintTextString: string): ()
@@ -1996,7 +1754,7 @@ local function addGamepadHint(hintImageString: string, hintTextString: string): 
 
 	local hintLayout: UIListLayout = Instance.new("UIListLayout")
 	hintLayout.Name = "Layout"
-	hintLayout.Padding = (IsTenFootInterface and UDim.new(0, 20) or UDim.new(0, 12))
+	hintLayout.Padding = Config.GamepadHintSpacing
 	hintLayout.FillDirection = Enum.FillDirection.Horizontal
 	hintLayout.SortOrder = Enum.SortOrder.LayoutOrder
 	hintLayout.VerticalAlignment = Enum.VerticalAlignment.Center
@@ -2004,7 +1762,7 @@ local function addGamepadHint(hintImageString: string, hintTextString: string): 
 
 	local hintImage: ImageLabel = Instance.new("ImageLabel")
 	hintImage.Name = "HintImage"
-	hintImage.Size = (IsTenFootInterface and UDim2.fromOffset(60, 60) or UDim2.fromOffset(30, 30))
+	hintImage.Size = Config.GamepadHintIconSize
 	hintImage.BackgroundTransparency = 1
 	hintImage.Image = hintImageString
 	hintImage.Parent = hintFrame
@@ -2012,11 +1770,11 @@ local function addGamepadHint(hintImageString: string, hintTextString: string): 
 	local hintText: TextLabel = Instance.new("TextLabel")
 	hintText.Name = "HintText"
 	hintText.AutomaticSize = Enum.AutomaticSize.XY
-	hintText.FontFace = Font.new(FONT_FAMILY.Family, Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-	hintText.TextSize = (IsTenFootInterface and 32 or 19)
+	hintText.FontFace = Font.new(Config.FontFamily.Family, Enum.FontWeight.Medium, Enum.FontStyle.Normal)
+	hintText.TextSize = Config.GamepadHintTextSize
 	hintText.BackgroundTransparency = 1
 	hintText.Text = hintTextString
-	hintText.TextColor3 = Color3.new(1, 1, 1)
+	hintText.TextColor3 = Config.GamepadHintTextColor
 	hintText.TextXAlignment = Enum.TextXAlignment.Left
 	hintText.TextYAlignment = Enum.TextYAlignment.Center
 	hintText.TextWrapped = true
@@ -2028,18 +1786,18 @@ local function addGamepadHint(hintImageString: string, hintTextString: string): 
 	textSizeConstraint.Parent = hintText
 end
 
-addGamepadHint(UserInputService:GetImageForKeyCode(Enum.KeyCode.ButtonX), "Remove From Hotbar")
-addGamepadHint(UserInputService:GetImageForKeyCode(Enum.KeyCode.ButtonA), "Select/Swap")
-addGamepadHint(UserInputService:GetImageForKeyCode(Enum.KeyCode.ButtonB), "Close Backpack")
+addGamepadHint(UserInputService:GetImageForKeyCode(Enum.KeyCode.ButtonX), Config.GamepadRemoveHint)
+addGamepadHint(UserInputService:GetImageForKeyCode(Enum.KeyCode.ButtonA), Config.GamepadSwapHint)
+addGamepadHint(UserInputService:GetImageForKeyCode(Enum.KeyCode.ButtonB), Config.GamepadCloseHint)
 
 local function resizeGamepadHintsFrame(): ()
 	gamepadHintsFrame.Size =
-		UDim2.new(HotbarFrame.Size.X.Scale, HotbarFrame.Size.X.Offset, 0, (IsTenFootInterface and 95 or 60))
+		UDim2.new(HotbarFrame.Size.X.Scale, HotbarFrame.Size.X.Offset, 0, Config.GamepadHintHeight)
 	gamepadHintsFrame.Position = UDim2.new(
 		HotbarFrame.Position.X.Scale,
 		HotbarFrame.Position.X.Offset,
 		InventoryFrame.Position.Y.Scale,
-		InventoryFrame.Position.Y.Offset - gamepadHintsFrame.Size.Y.Offset - ICON_BUFFER_PIXELS
+		InventoryFrame.Position.Y.Offset - InventoryFrame.Size.Y.Offset - gamepadHintsFrame.Size.Y.Offset - SlotConfig.Spacing
 	)
 
 	local spaceTaken: number = 0
@@ -2060,12 +1818,12 @@ local function resizeGamepadHintsFrame(): ()
 			spaceTaken = spaceTaken
 				+ (
 					filteredGamepadHints[guiObjects].HintText.Position.X.Offset
-					+ filteredGamepadHints[guiObjects].HintText.TextBounds.X
+					+ filteredGamepadHints[guiObjects].HintText.TextBounds.X / interfaceScale.Scale
 				)
 		end
 	end
 
-	local spaceBetweenElements: number = (gamepadHintsFrame.AbsoluteSize.X - spaceTaken) / (#filteredGamepadHints - 1)
+	local spaceBetweenElements: number = (gamepadHintsFrame.Size.X.Offset - spaceTaken) / (#filteredGamepadHints - 1)
 	for i: number = 1, #filteredGamepadHints do
 		filteredGamepadHints[i].Position = (
 			i == 1 and UDim2.new(0, 0, 0, 0)
@@ -2080,7 +1838,7 @@ local function resizeGamepadHintsFrame(): ()
 		)
 		filteredGamepadHints[i].Size = UDim2.new(
 			0,
-			(filteredGamepadHints[i].HintText.Position.X.Offset + filteredGamepadHints[i].HintText.TextBounds.X),
+			(filteredGamepadHints[i].HintText.Position.X.Offset + filteredGamepadHints[i].HintText.TextBounds.X / interfaceScale.Scale),
 			1,
 			-5
 		)
@@ -2090,22 +1848,22 @@ end
 local searchFrame: Frame = Instance.new("Frame")
 do
 	searchFrame.Name = "Search"
-	searchFrame.BackgroundColor3 = SEARCH_BACKGROUND_COLOR
-	searchFrame.Size = UDim2.new(0, SEARCH_WIDTH_PIXELS, 0, SEARCH_HEIGHT_PIXELS)
-	searchFrame.Position = UDim2.new(1, -SEARCH_WIDTH_PIXELS - SEARCH_RIGHT_OFFSET, 0, SEARCH_TOP_OFFSET)
+	searchFrame.BackgroundColor3 = Config.SearchBackgroundColor
+	searchFrame.Size = UDim2.new(0, Config.SearchWidthPixels, 0, Config.SearchHeightPixels)
+	searchFrame.Position = UDim2.new(1, -Config.SearchWidthPixels - Config.SearchRightOffset, 0, Config.SearchTopOffset)
 	searchFrame.Parent = InventoryFrame
-	searchFrame.BackgroundTransparency = 0.5
+	searchFrame.BackgroundTransparency = SEARCH_BACKGROUND_TRANSPARENCY
 	local searchFrameCorner: UICorner = Instance.new("UICorner")
 	searchFrameCorner.Name = "Corner"
-	searchFrameCorner.CornerRadius = SEARCH_CORNER_RADIUS
+	searchFrameCorner.CornerRadius = Config.SearchCornerRadius
 	searchFrameCorner.Parent = searchFrame
 
 	local searchFrameBorder: UIStroke = Instance.new("UIStroke")
 	searchFrameBorder.Name = "Border"
 	searchFrameBorder.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	searchFrameBorder.Color = SEARCH_BORDER_COLOR
-	searchFrameBorder.Thickness = SEARCH_BORDER_THICKNESS
-	searchFrameBorder.Transparency = SEARCH_BORDER_TRANSPARENCY
+	searchFrameBorder.Color = Config.SearchBorderColor
+	searchFrameBorder.Thickness = Config.SearchBorderThickness
+	searchFrameBorder.Transparency = Config.SearchBorderTransparency
 	game.CollectionService:AddTag(searchFrameBorder, "ScaleUIStroke")
 	searchFrameBorder:SetAttribute("FROMINV", true)
 	searchFrameBorder.Parent = searchFrame
@@ -2113,35 +1871,35 @@ do
 	searchBox.BackgroundTransparency = 1
 	searchBox.Name = "TextBox"
 	searchBox.Text = ""
-	searchBox.TextColor3 = TEXT_COLOR
-	searchBox.PlaceholderText = SEARCH_TEXT_PLACEHOLDER
+	searchBox.TextColor3 = Config.TextColor
+	searchBox.PlaceholderText = Config.SearchTextPlaceholder
 	searchBox.TextTransparency = 0
 	searchBox.ClearTextOnFocus = false
 	searchBox.TextTruncate = Enum.TextTruncate.AtEnd
-	searchBox.TextSize = TEXTSIZE
+	searchBox.TextSize = Config.SearchTextSize
 	searchBox.TextXAlignment = Enum.TextXAlignment.Left
 	searchBox.TextYAlignment = Enum.TextYAlignment.Center
 	searchBox.Size = UDim2.new(
 		0,
-		SEARCH_WIDTH_PIXELS - (SEARCH_TEXT_OFFSET * 2) - 20,
+		Config.SearchWidthPixels - (Config.SearchTextOffset * 2) - 20,
 		0,
-		SEARCH_HEIGHT_PIXELS - (SEARCH_INNER_PADDING * 2)
+		Config.SearchHeightPixels - (Config.SearchInnerPadding * 2)
 	)
 	searchBox.AnchorPoint = Vector2.new(0, 0.5)
-	searchBox.Position = UDim2.new(0, SEARCH_TEXT_OFFSET, 0.5, 0)
+	searchBox.Position = UDim2.new(0, Config.SearchTextOffset, 0.5, 0)
 	searchBox.ZIndex = 2
 	searchBox.Parent = searchFrame
-	searchBox.PlaceholderColor3 = Color3.new(1, 1, 1)
+	searchBox.PlaceholderColor3 = Config.SearchPlaceholderColor
 	searchBox.TextTransparency = 0
 	StyleTextLabel(searchBox, Enum.FontWeight.Medium, 2) -- <— AGGIUNGI QUESTO: stile uniforme, stroke più sottile (2) per non appesantire il campo di ricerca
 
-	local xButtonSize: number = SEARCH_HEIGHT_PIXELS - (SEARCH_INNER_PADDING * 2)
+	local xButtonSize: number = Config.SearchHeightPixels - (Config.SearchInnerPadding * 2)
 
 	local xButton: TextButton = Instance.new("TextButton")
 	xButton.Name = "X"
 	xButton.Text = ""
 	xButton.Size = UDim2.fromOffset(xButtonSize, xButtonSize)
-	xButton.Position = UDim2.new(1, -xButtonSize - SEARCH_INNER_PADDING, 0.5, -xButtonSize / 2)
+	xButton.Position = UDim2.new(1, -xButtonSize - Config.SearchInnerPadding, 0.5, -xButtonSize / 2)
 	xButton.ZIndex = 4
 	xButton.Visible = false
 	xButton.BackgroundTransparency = 1
@@ -2149,7 +1907,7 @@ do
 
 	local xImage: ImageButton = Instance.new("ImageButton")
 	xImage.Name = "X"
-	xImage.Image = SEARCH_IMAGE_X
+	xImage.Image = Config.ClearSearchImage
 	xImage.BackgroundTransparency = 1
 	xImage.Size = UDim2.fromScale(1, 1)
 	xImage.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -2220,11 +1978,11 @@ do
 			if text == "" then
 				searchBox.TextTransparency = 0
 				clearResults()
-			elseif text ~= SEARCH_TEXT then
+			elseif text ~= Config.SearchText then
 				searchBox.TextTransparency = 0
 				search()
 			end
-			xButton.Visible = text ~= "" and text ~= SEARCH_TEXT
+			xButton.Visible = text ~= "" and text ~= Config.SearchText
 		end
 	end
 
@@ -2290,18 +2048,57 @@ do
 		end
 	end
 
-	local function openClose(): ()
-		if not next(Dragging) then
-			InventoryFrame.Visible = not InventoryFrame.Visible
-			local nowOpen: boolean = InventoryFrame.Visible
-			AdjustHotbarFrames()
-			HotbarFrame.Active = not HotbarFrame.Active
-			for i: number = 1, NumberOfHotbarSlots do
-				Slots[i]:SetClickability(not nowOpen)
+	extraSlotScale.Changed:Connect(function(value)
+		for i = 1, NumberOfHotbarSlots do
+			if not Slots[i].Tool then
+				Slots[i].OpenScale.Scale = value
 			end
 		end
+	end)
 
-		if InventoryFrame.Visible then
+	local panelTween: Tween?
+	local slotsTween: Tween?
+	local nextToggleTime = 0
+	local function openClose(): ()
+		local now = os.clock()
+		if next(Dragging) or now < nextToggleTime then return end
+		nextToggleTime = now + Config.ToggleDebounce
+		local opening = not BackpackScript.IsOpen
+		BackpackScript.IsOpen = opening
+		if panelTween then panelTween:Cancel() end
+		if slotsTween then slotsTween:Cancel() end
+		showExtraSlots = true
+		InventoryFrame.Visible = true
+		InventoryFrame.Interactable = opening
+		AdjustHotbarFrames()
+		HotbarFrame.Active = opening
+		for i = 1, NumberOfHotbarSlots do
+			local slot = Slots[i]
+			slot:SetClickability(not opening)
+			slot.OpenScale.Scale = slot.Tool and 1 or extraSlotScale.Value
+		end
+
+		panelTween = TweenService:Create(panelScale, opening and Config.PanelOpenTween or Config.PanelCloseTween,
+			{ Scale = opening and 1 or Config.PanelClosedScale })
+		slotsTween = TweenService:Create(extraSlotScale, opening and Config.ExtraSlotOpenTween or Config.ExtraSlotCloseTween,
+			{ Value = opening and 1 or Config.ExtraSlotClosedScale })
+		if not opening then
+			panelTween.Completed:Once(function(state)
+				if state == Enum.PlaybackState.Completed and not BackpackScript.IsOpen then
+					InventoryFrame.Visible = false
+				end
+			end)
+			slotsTween.Completed:Once(function(state)
+				if state == Enum.PlaybackState.Completed and not BackpackScript.IsOpen then
+					showExtraSlots = false
+					AdjustHotbarFrames()
+				end
+			end)
+		end
+		panelTween:Play()
+		slotsTween:Play()
+
+		if BackpackScript.IsOpen then
 			if GamepadEnabled then
 				if GAMEPAD_INPUT_TYPES[UserInputService:GetLastInputType()] then
 					resizeGamepadHintsFrame()
@@ -2320,14 +2117,13 @@ do
 			disableGamepadInventoryControl()
 		end
 
-		if InventoryFrame.Visible then
+		if BackpackScript.IsOpen then
 			ContextActionService:BindAction("BackpackRemoveSlot", removeHotBarSlot, false, Enum.KeyCode.ButtonX)
 		else
 			ContextActionService:UnbindAction("BackpackRemoveSlot")
 		end
 
-		BackpackScript.IsOpen = InventoryFrame.Visible
-		BackpackScript.StateChanged:Fire(InventoryFrame.Visible)
+		BackpackScript.StateChanged:Fire(BackpackScript.IsOpen)
 	end
 
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
@@ -2354,14 +2150,14 @@ do
 		TextBoxFocused = false
 	end)
 
-	HotkeyFns[DROP_HOTKEY_VALUE] = function(): ()
+	HotkeyFns[Config.DropHotkeyValue] = function(): ()
 		if ActiveHopper then
 			UnequipAllTools()
 		end
 	end
 
-	UserInputService.LastInputTypeChanged:Connect(OnUISChanged)
-	OnUISChanged()
+	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(updateSlotNumbers)
+	updateSlotNumbers()
 
 	if UserInputService:GetGamepadConnected(Enum.UserInputType.Gamepad1) then
 		gamepadConnected()
@@ -2401,15 +2197,15 @@ end)
 local function OnPreferredTransparencyChanged(): ()
 	local preferredTransparency: number = GuiService.PreferredTransparency
 
-	BACKGROUND_TRANSPARENCY = BACKGROUND_TRANSPARENCY_DEFAULT * preferredTransparency
+	BACKGROUND_TRANSPARENCY = Config.BackgroundTransparencyDefault * preferredTransparency
 	InventoryFrame.BackgroundTransparency = BACKGROUND_TRANSPARENCY
 
-	SLOT_LOCKED_TRANSPARENCY = SLOT_LOCKED_TRANSPARENCY_DEFAULT * preferredTransparency
+	SLOT_LOCKED_TRANSPARENCY = SlotConfig.LockedTransparency * preferredTransparency
 	for _, slot in ipairs(Slots) do
 		slot.Frame.BackgroundTransparency = SLOT_LOCKED_TRANSPARENCY
 	end
 
-	SEARCH_BACKGROUND_TRANSPARENCY = SEARCH_BACKGROUND_TRANSPARENCY_DEFAULT * preferredTransparency
+	SEARCH_BACKGROUND_TRANSPARENCY = Config.SearchBackgroundTransparencyDefault * preferredTransparency
 	searchFrame.BackgroundTransparency = SEARCH_BACKGROUND_TRANSPARENCY
 end
 GuiService:GetPropertyChangedSignal("PreferredTransparency"):Connect(OnPreferredTransparencyChanged)

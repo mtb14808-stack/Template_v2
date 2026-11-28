@@ -1,4 +1,5 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local PngIds = require(ReplicatedStorage.SourceCode.Core.Configs.AssetsId.PngIds)
 local IndicatorComponent = require(script.IndicatorComponent)
 local Vide = require(ReplicatedStorage.Packages.Vide)
 
@@ -25,7 +26,7 @@ local DefaultOptions: IndicatorComponent.Options = table.freeze({
 	Margin = 20,
 	BounceDistance = 35,
 	BounceDuration = 0.25,
-	Size = UDim2.fromOffset(83 * 1.5, 99 * 1.5),
+	Size = PngIds.Indicator.Size,
 	Transparency = 0,
 	ZIndex = 100,
 })

@@ -13,6 +13,7 @@ export type Options = {
 	Margin: number,
 	BounceDistance: number,
 	BounceDuration: number,
+	SharpBounce: boolean?,
 	Size: UDim2,
 	Transparency: number,
 	ZIndex: number,
@@ -56,7 +57,7 @@ return function(args: Args)
 			Name = "Indicator",
 			BackgroundTransparency = 1,
 			Size = UDim2.fromScale(1, 1),
-			Image = PngIds.Indicator,
+			Image = PngIds.Indicator.Image,
 			ImageTransparency = 1,
 			Parent = frame,
 		})
@@ -168,7 +169,10 @@ return function(args: Args)
 					rotation += ((direction[2] - rotation + 180) % 360 - 180) * alpha
 				end
 				phase = (phase + dt / options.BounceDuration) % 2
-				local bounce = (1 - math.cos(phase * math.pi)) * 0.5 * options.BounceDistance * viewportScale
+				local bounceProgress = if options.SharpBounce
+					then 1 - math.abs(phase - 1)
+					else (1 - math.cos(phase * math.pi)) * 0.5
+				local bounce = bounceProgress * options.BounceDistance * viewportScale
 				local position = screenPosition + normal * bounce
 				local origin = coordinateParent.AbsolutePosition
 				local parentRotation = 0

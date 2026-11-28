@@ -14,7 +14,7 @@ local Spring = require(ReplicatedStorage.SourceCode.Core.Ui.Utils.Spring)
 local RotationTarget = 30
 local BASE_SCALE = 1.5
 local TEXT_SIZE = 42
-local LightBulbSize = UDim2.fromOffset(299 / 6, 436 / 6.5)
+local LightBulbSize = PngIds.LightBulb.Size
 
 return function()
 	return Vide.show(TutorialSource.MountSource, function()
@@ -144,7 +144,7 @@ return function()
 						ImageLabel({
 							Name = "LightBulb",
 							LayoutOrder = 1,
-							Image = PngIds.LightBulb,
+							Image = PngIds.LightBulb.Image,
 							Size = function()
 								local layout = DriveProps()
 								return UDim2.fromOffset(layout.IconWidth, layout.IconHeight)
@@ -198,10 +198,11 @@ return function()
 					ImageLabel({
 						ZIndex = 1,
 						Name = "DropShadow",
-						Image = PngIds.TextDropShadow,
+						Image = PngIds.TextDropShadow.Image,
 						Size = function()
 							local layout = DriveProps()
-							return UDim2.fromOffset(layout.TextWidth * 1.5 + 40, layout.TextHeight * 1.8 + 20)
+							local size = PngIds.TextDropShadow.Size
+							return UDim2.fromOffset(layout.TextWidth * size.X.Scale + size.X.Offset, layout.TextHeight * size.Y.Scale + size.Y.Offset)
 						end,
 						Position = function()
 							local layout = DriveProps()

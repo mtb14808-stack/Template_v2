@@ -65,7 +65,19 @@
             },
             "Game": {
               "$className": "Folder",
-              "$ignoreUnknownInstances": false
+              "$ignoreUnknownInstances": false,
+              "InventoryCustomization": {
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Configs/Game/InventoryCustomization.luau"
+                }
+              },
+              "Prompts": {
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Core/Configs/Game/Prompts.luau"
+                }
+              }
             },
             "Monetization": {
               "$className": "Folder",

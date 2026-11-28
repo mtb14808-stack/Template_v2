@@ -27,6 +27,7 @@
 - Quando un test e necessario, verificare soltanto i casi pertinenti alla modifica e i rischi concreti individuati. Non controllare obbligatoriamente ogni situazione o tutti i casi limite: ampliare le verifiche solo se emergono errori, dubbi irrisolti o una richiesta esplicita dell'utente. Correggere gli errori trovati e ripetere soltanto i controlli interessati; una volta ottenuto un risultato sufficiente, proseguire con la consegna senza ulteriori verifiche superflue. Non dichiarare controlli non eseguiti. Questa regola prevale sulle indicazioni generali che richiedono verifiche esaustive per ogni intervento.
 - Ogni modifica deve essere corretta e performante, senza introdurre memory leak o problemi di prestazioni. Verificare i casi rilevanti senza dichiarare garanzie non misurate.
 - Ripulire sempre connessioni, timer, istanze e riferimenti quando non servono più, anche all'uscita del giocatore e alla distruzione del personaggio. Evitare inizializzazioni duplicate, lavoro continuo non necessario e risorse create prima che servano.
+- Usare `Vide.batch(function() ... end)` quando una singola operazione aggiorna più source Vide insieme, per esempio quando l'apertura di un menu aggiorna il contenuto e la visibilità. Raggruppare le scritture nella stessa callback per ridurre le rivalutazioni degli effetti condivisi ed evitare che leggano stati intermedi. Mantenere la callback sincrona, senza `task.wait()` o altre operazioni che sospendono l'esecuzione. Per una singola scrittura, chiamare direttamente la source.
 - Nei nuovi moduli che espongono source Vide, dichiarare le source prima della tabella esportata, ciascuna in una variabile locale con suffisso `Source`. Raggruppare le source correlate, separando i gruppi con una riga vuota, e mettere la tabella `return { ... }` alla fine del modulo. Nei moduli esistenti mantenere la struttura presente. Seguire questa struttura per i nuovi moduli:
 
 ```luau
@@ -72,6 +73,28 @@ return ExampleClient
 - Nelle props dei componenti UI, omettere le proprieta il cui valore desiderato coincide gia con il default o fallback effettivo del componente. Prima di aggiungere una prop, controllare l'implementazione del componente utilizzato: se, per esempio, BackgroundTransparency ha gia fallback 1 e si desidera 1, non scrivere BackgroundTransparency = 1 e lasciare la proprieta assente. Specificare soltanto valori diversi dal default o realmente necessari al comportamento richiesto; non aggiungere props ridondanti per ripetere i fallback. Verificare il componente concreto invece di presumere che tutti condividano gli stessi default.
 
 - Lasciare sempre UseShadow omesso nelle props, usando il default true del componente. Impostare UseShadow = false soltanto quando l'utente richiede esplicitamente di disattivare il drop shadow per quell'elemento; non disattivarlo per preferenza stilistica o per interpretazione di una reference. Non scrivere UseShadow = true quando coincide gia con il default.
+
+## Organizzazione delle nuove feature
+
+- Quando una nuova meccanica richiede una feature dedicata, creare una cartella con il nome della feature in `src/SourceCode/Features/` e raccogliervi tutti i moduli e i file specifici della meccanica. Riutilizzare i moduli generali già disponibili nel progetto.
+- Se la feature richiede un'interfaccia, usare la sottocartella `UI`, come in `Tutorial` e `Leaderboard`. Se l'interfaccia è un menu, definirne la creazione e la composizione in un modulo dedicato, per esempio `UI/RollMenu.luau`. In `UI/Components/` mettere i componenti con il proprio rendering e il proprio comportamento, così il menu o la vista dedicata può importarli e integrarli. In `UI/Sources/` mettere le source Vide usate per esporre, aggiornare e osservare lo stato reattivo della feature.
+- Tenere nella cartella della feature, allo stesso livello di `UI`, i moduli di gestione client indipendenti dalla presentazione, le utility della feature riutilizzabili da client e server e, quando serve, i moduli server. Creare solo i file e le sottocartelle necessari. Esempio per una feature `Roll` che richiede tutte queste parti:
+
+```text
+src/SourceCode/Features/Roll/
+├── RollClient.luau
+├── RollUtils.luau
+├── RollServer.luau
+└── UI/
+    ├── RollMenu.luau
+    ├── Components/
+    │   └── RollButton.luau
+    └── Sources/
+        └── RollSources.luau
+```
+
+- Seguire le convenzioni di naming di `tools/genRojoTree.js` e aggiornare `default.project.json` tramite il generatore (`npm run build:rojo` oppure il watch già attivo). Il generatore mantiene il percorso della feature nei due alberi Rojo e mappa i moduli come `RollServer.luau` in `ServerScriptService.SourceCode`, mentre `RollClient.luau`, `RollUtils.luau` e `UI` entrano in `ReplicatedStorage.SourceCode`.
+- Prima di creare un menu, un componente o una source, prendere come riferimento i moduli equivalenti già presenti nel progetto. Riprenderne la struttura, lo stile UI, le convenzioni Vide e i componenti condivisi applicabili. Sviluppare la logica richiesta dalla nuova feature mantenendo queste convenzioni.
 
 ## Esportazioni Figma per Roblox
 

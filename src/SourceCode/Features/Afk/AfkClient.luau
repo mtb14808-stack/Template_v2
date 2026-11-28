@@ -2,7 +2,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 local networker = require(ReplicatedStorage.Packages.networker)
 
-local AFK_TIME = 18.3 * 60
+local AFK_TIME = 19 * 60
 local CHECK_INTERVAL = 2
 local EventTag = "AFKEVENT"
 

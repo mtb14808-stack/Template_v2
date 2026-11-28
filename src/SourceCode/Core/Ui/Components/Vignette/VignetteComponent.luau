@@ -77,11 +77,11 @@ return function(Args: Args)
 
 			ImageLabel({
 				Name = "Vignette",
-				Size = UDim2.fromScale(1, 1),
+				Size = PngIds.Vignette.Size,
 				Position = UDim2.fromScale(0.5, 0.5),
 				AnchorPoint = Vector2.new(0.5, 0.5),
 				BackgroundTransparency = 1,
-				Image = PngIds.Vignette,
+				Image = PngIds.Vignette.Image,
 				ImageTransparency = springTransparency,
 
 				UIGradient({
