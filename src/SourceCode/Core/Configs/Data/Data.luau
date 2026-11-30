@@ -5,4 +5,5 @@ local DataService = require(ReplicatedStorage.Packages.DataService)
 return DataService({
 	template = DataTemplate.template,
 	useMock = true,
+	deferPlayerLoading = true,
 })

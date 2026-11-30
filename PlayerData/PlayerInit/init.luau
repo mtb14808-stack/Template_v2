@@ -106,15 +106,9 @@ local function Initialize(player: Player, data: DataTemplate.Template)
 		data.OfflineTime = 0
 	end
 
-	task.spawn(function()
-		if player:IsDescendantOf(Players) then
-			pcall(function()
-				NetworkSecurity.InitializePlayer(player)
-			end)
-		end
-	end)
+	NetworkSecurity.InitializePlayer(player)
 
-	task.spawn(function()
+	task.defer(function()
 		if player:IsDescendantOf(Players) then
 			pcall(function()
 				GamePassManager.UpdateOwnerShipData(player)
@@ -132,20 +126,15 @@ function PlayerData.Init()
 			end
 		end)
 	end
-
+	warn("AGGIUNGERE EFFETTI SU TUTORIAL MARKERS QUANDO SI COMPLETA E VALURATE SE CAMBIARE FRAME BACKGROUND E FARLO MAGARI COME QUELLO DI RUBA DALLA CASSA FORTE QUEL GIOCO CHE HA PROVATO ANCHE LIEF CON IL LADRO E REFERNCE SU FIGMA DEL SUO TUTORAL CON PERSONAGGIO POSZIONATO ALLA DESTRA")
 	warn("AGGIUNGERE TIPO RICORMPESE GRUPPO SE SI VUOLE CONE MENU CHE FA VEDERE ESITO COME STEAL AN EGGG ETC")
 	warn("CUSTOM PROMPT SCRIPT QUELLO SOLITO ACCERTARSI CHE NON SIA UNCOPYBLOCKE E ILLEGALE")
 	warn("RIFARE NOTIFICATAION CON SHADOW DIETRO O CHE STIA CON LO STILE DEL GIOCO")
+	warn(
+		"DIMINUIRE SE SERVE I NUMERI DI SLOT CHE CI DEVONO ESSERE NELLA HOT BAR DEL INV SE SERVER PER FAR DIVENTARE INVETORY FRAME MENO GRANDE E LARGO"
+	)
 	function Data.server.Service:onPlayerInit(player: Player, data)
-		if player.Parent == Players then
-			local ok, err = pcall(function()
-				Initialize(player, data)
-			end)
-
-			if not ok then
-				warn("Initialize error for", player.Name, err)
-			end
-		end
+		Initialize(player, data)
 	end
 
 	Data.server.Service:addPlayerRemovingCallback(function(player: Player, data)
@@ -170,6 +159,7 @@ function PlayerData.Init()
 			NetworkSecurity.RemovePlayer(player)
 		end)
 	end)
+	Data.server.Service:startPlayerLoading()
 end
 
 return PlayerData

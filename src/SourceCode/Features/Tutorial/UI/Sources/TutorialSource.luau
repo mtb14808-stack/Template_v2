@@ -4,6 +4,7 @@ local Vide = require(ReplicatedStorage.Packages.Vide)
 local MountSource = Vide.source(false)
 local ActiveSource = Vide.source(false)
 
+local CompletedStepsSource = Vide.source({} :: { boolean })
 local TextSource = Vide.source("")
 local TextColorSource = Vide.source(Color3.new(1, 1, 1))
 
@@ -11,12 +12,18 @@ local function SetTutorialText(Text: string)
 	TextSource(Text)
 end
 
-local function SetTuroailState(State: boolean, Text: string)
-	if State == true then
-		MountSource(true)
+local function SetTuroailState(State: boolean, Text: string?, Completed: { boolean }?)
+	if not State then
+		ActiveSource(false)
+		return
 	end
-	ActiveSource(State)
-	SetTutorialText(Text)
+
+	Vide.batch(function()
+		CompletedStepsSource(Completed or {})
+		SetTutorialText(Text or "")
+		ActiveSource(true)
+		MountSource(true)
+	end)
 end
 
 local function SetTextColor(Color: Color3)
@@ -30,6 +37,7 @@ return {
 	SetTuroailState = SetTuroailState,
 	SetTextColor = SetTextColor,
 	--// Sources
+	CompletedStepsSource = CompletedStepsSource,
 	TextSource = TextSource,
 	TextColorSource = TextColorSource,
 	MountSource = MountSource,

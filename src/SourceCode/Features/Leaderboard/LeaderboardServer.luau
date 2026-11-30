@@ -39,73 +39,50 @@ LeaderboardServer.Inited = false
 
 local EventTag = "LeadearboardUpdate"
 
-local function savePlayerData(plr: Player, currency: string): Promise
+local function SaveActivePlayersData()
 	return Promise.new(function(resolve, reject)
-		local userId = plr.UserId
-		if not userId then
-			reject("Invalid UserId")
-			return
-		end
-
-		local leaderstats = plr:FindFirstChild("leaderstats") :: Folder?
-		local valueObject = (
-			leaderstats and leaderstats:FindFirstChild(currency) or plr:FindFirstChild(currency)
-		) :: IntValue?
-
-		if not valueObject then
-			resolve()
-			warn("ERROR")
-			return
-		end
-
-		local roundedValue = math.floor(valueObject.Value)
-
-		if not PlayerDataCache[userId] then
-			PlayerDataCache[userId] = {}
-		end
-
-		if PlayerDataCache[userId][currency] == roundedValue then
-			resolve()
-			return
-		end
-
-		local currencyDS = DataStoreService:GetOrderedDataStore(currency .. "Leaderboard")
-
-		Promise.retry(function()
-			return Promise.new(function(res, rej)
-				local success, err = pcall(function()
-					currencyDS:SetAsync(tostring(userId), roundedValue)
+		local failures = 0
+		local throttled = 0
+		local started = os.clock()
+		for _, player in Players:GetPlayers() do
+			local stats = player:FindFirstChild("leaderstats")
+			for _, currency in LeaderboardServer.ActiveCurrency do
+				local value = (stats and stats:FindFirstChild(currency)) or player:FindFirstChild(currency)
+				if player.Parent ~= Players or not value or not (value:IsA("IntValue") or value:IsA("NumberValue")) then
+					continue
+				end
+				local balance = math.floor(value.Value)
+				local cache = PlayerDataCache[player.UserId]
+				if not cache then
+					cache = {}
+					PlayerDataCache[player.UserId] = cache
+				end
+				if cache[currency] == balance then
+					continue
+				end
+				local ok, err = pcall(function()
+					DataStoreService:GetOrderedDataStore(currency .. "Leaderboard"):SetAsync(tostring(player.UserId), balance)
 				end)
-
-				if success then
-					res()
+				if ok then
+					cache[currency] = balance
 				else
-					rej(err)
+					failures += 1
+					if string.find(string.lower(tostring(err)), "throttl", 1, true) then
+						throttled += 1
+					end
+					warn("Leaderboard write failed", player.UserId, currency, err)
 				end
-			end)
-		end, 3)
-			:andThen(function()
-				if PlayerDataCache[userId] then
-					PlayerDataCache[userId][currency] = roundedValue
-				end
-				resolve()
-			end)
-			:catch(function(err)
-				reject("Failed to save DataStore for " .. plr.Name .. " (" .. currency .. "): " .. tostring(err))
-			end)
-	end)
-end
-
-local function SaveActivePlayersData(): Promise
-	local promises = {}
-
-	for _, plr in Players:GetPlayers() do
-		for _, currency in LeaderboardServer.ActiveCurrency do
-			table.insert(promises, savePlayerData(plr, currency))
+			end
 		end
-	end
-
-	return Promise.allSettled(promises)
+		script:SetAttribute("LastWriteSeconds", os.clock() - started)
+		script:SetAttribute("LastWriteFailures", failures)
+		script:SetAttribute("LastThrottledWrites", throttled)
+		if failures > 0 then
+			reject("Leaderboard writes pending retry: " .. failures)
+			return
+		end
+		resolve()
+	end)
 end
 
 function LeaderboardServer:Init()
@@ -117,22 +94,18 @@ function LeaderboardServer:Init()
 			Players.PlayerAdded:Wait()
 		end
 		task.wait(2)
-		self:UpdateData():andThen(function()
-			self:SendDataToAll()
-			LeaderboardServer.Inited = true
-		end)
-	end)
-
-	task.spawn(function()
 		while true do
-			task.wait(1)
-			self.TimeLeft -= 1
-
-			if self.TimeLeft <= 0 then
-				self:UpdateData():andThen(function()
-					self:SendDataToAll()
-				end)
-				self.TimeLeft = self.RefreshTime
+			local ok, err = self:UpdateData():await()
+			if ok then
+				self:SendDataToAll()
+				self.Inited = true
+			else
+				warn("Leaderboard refresh failed", err)
+			end
+			self.TimeLeft = self.RefreshTime
+			while self.TimeLeft > 0 do
+				task.wait(1)
+				self.TimeLeft -= 1
 			end
 		end
 	end)
@@ -247,7 +220,13 @@ function LeaderboardServer:UpdateData(): Promise
 			table.insert(promises, currencyPromise)
 		end
 
-		return Promise.allSettled(promises)
+		return Promise.allSettled(promises):andThen(function(statuses)
+			for _, status in statuses do
+				if status ~= Promise.Status.Resolved then
+					return Promise.reject("Leaderboard read failed")
+				end
+			end
+		end)
 	end)
 end
 

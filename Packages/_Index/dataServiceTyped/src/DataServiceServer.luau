@@ -96,6 +96,18 @@ function DataServiceServer:init<T>(options: DataOptions<T>)
 	self.networker = Networker.server.new("DataService", self, {})
 	self.playerStore = ProfileStore.New(options.profileStoreIndex or DEFAULT_PROFILE_STORE_INDEX, options.template)
 
+	Players.PlayerRemoving:Connect(function(player: Player)
+		self:_playerRemoving(player)
+	end)
+
+	self.data.Service = self
+	if not options.deferPlayerLoading then
+		self:startPlayerLoading()
+	end
+	return self.data
+end
+
+function DataServiceServer:startPlayerLoading()
 	for _, player: Player in Players:GetPlayers() do
 		task.spawn(function()
 			self:_playerAdded(player)
@@ -105,13 +117,6 @@ function DataServiceServer:init<T>(options: DataOptions<T>)
 	Players.PlayerAdded:Connect(function(player: Player)
 		self:_playerAdded(player)
 	end)
-
-	Players.PlayerRemoving:Connect(function(player: Player)
-		self:_playerRemoving(player)
-	end)
-
-	self.data.Service = self
-	return self.data
 end
 
 local function storeCancel(player: Player)
@@ -185,7 +190,13 @@ function DataServiceServer:_playerAdded(player: Player)
 		return
 	end
 
-	self:_initPlayer(player, profile.Data)
+	local initialized, err = pcall(self._initPlayer, self, player, profile.Data)
+	if not initialized then
+		warn("Profile initialization failed", player.UserId, err)
+		self:_playerRemoving(player)
+		player:Kick("Profile initialization failed - Please rejoin")
+		return
+	end
 
 	if not player:IsDescendantOf(Players) or self._profiles[player] ~= profile then
 		self:_playerRemoving(player)
@@ -470,6 +481,7 @@ export type DataServiceServer<T> = typeof(DataServiceServer) & {
 }
 
 export type Public<T> = {
+	startPlayerLoading: (self: any) -> (),
 	waitForData: (self: any, player: Player) -> (),
 	onPlayerInit: (self: any, player: Player, data: T) -> (),
 	getProfile: (self: any, player: Player) -> any,

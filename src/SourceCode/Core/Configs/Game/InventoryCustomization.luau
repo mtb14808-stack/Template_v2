@@ -1,4 +1,4 @@
-local labelFont = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.ExtraBold)
+local labelFont = Font.fromEnum(Enum.Font.GothamBlack)
 
 return {
 	InventoryScale = 1,

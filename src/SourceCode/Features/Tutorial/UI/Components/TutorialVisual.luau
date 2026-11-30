@@ -1,47 +1,27 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local TextService = game:GetService("TextService")
+local Steps = require(script.Parent.Parent.Parent.TutorialSteps)
 local Vide = require(ReplicatedStorage.Packages.Vide)
-local TutorialSource = require(ReplicatedStorage.SourceCode.Features.Tutorial.UI.Sources.TutorialSource)
-local PngIds = require(ReplicatedStorage.SourceCode.Core.Configs.AssetsId.PngIds)
+local TutorialSource = require(script.Parent.Parent.Sources.TutorialSource)
 local Frame = require(ReplicatedStorage.SourceCode.Core.Ui.Elements.Frame)
-local ImageLabel = require(ReplicatedStorage.SourceCode.Core.Ui.Elements.ImageLabel)
 local ScaledFrame = require(ReplicatedStorage.SourceCode.Core.Ui.Elements.ScaledFrame)
 local TextLabel = require(ReplicatedStorage.SourceCode.Core.Ui.Elements.TextLabel)
 local UIStroke = require(ReplicatedStorage.SourceCode.Core.Ui.Elements.UIStroke)
-local ViewPortSizeSource = require(ReplicatedStorage.SourceCode.Core.Ui.Sources.ViewPortSizeSource)
 local Spring = require(ReplicatedStorage.SourceCode.Core.Ui.Utils.Spring)
 
-local RotationTarget = 30
-local BASE_SCALE = 1.5
-local TEXT_SIZE = 42
-local LightBulbSize = PngIds.LightBulb.Size
+local create = Vide.create
+local BackdropTop = 0.2
+local MarkerOffsetAboveBackdrop = 30
+local CompletedGradient = ColorSequence.new(Color3.fromRGB(249, 233, 72), Color3.fromRGB(238, 145, 49))
+local IncompleteGradient = ColorSequence.new(Color3.fromRGB(63, 63, 79), Color3.fromRGB(31, 33, 53))
 
 return function()
 	return Vide.show(TutorialSource.MountSource, function()
 		local SizeSpring, _, Ended = Spring.TriggerSpring(function()
-			return TutorialSource.ActiveSource() == true and 1 or 0
+			return TutorialSource.ActiveSource() and 1 or 0
 		end, 1, 1, 0.2, 1)
 
 		local ChangeTextSpring, ChangeTextControl = Spring.NormalSpring(1, 1, 0.2, 1)
-		local Direction = Vide.source(-1)
 		local DisplayedText = Vide.source(TutorialSource.TextSource())
-		local RotationSpring = Spring.NormalSpring(function()
-			return Direction() * RotationTarget
-		end, Direction() * RotationTarget, 1.4, 0.7)
-
-		local RotationThread = task.spawn(function()
-			while true do
-				Direction(Direction() * -1)
-				task.wait(0.61)
-			end
-		end)
-
-		Vide.cleanup(function()
-			if RotationThread then
-				task.cancel(RotationThread)
-				RotationThread = nil
-			end
-		end)
 
 		Vide.effect(function()
 			local CurrentText = TutorialSource.TextSource()
@@ -52,166 +32,91 @@ return function()
 		end)
 
 		Vide.effect(function()
-			local ShouldUnMount = if Ended() == true and TutorialSource.ActiveSource() == false then true else false
-			if ShouldUnMount then
+			if Ended() == true and TutorialSource.ActiveSource() == false then
 				TutorialSource.MountSource(false)
 			end
 		end)
 
-		local DriveProps = Vide.derive(function()
-			local text = DisplayedText()
-			local font = Enum.Font.BuilderSansExtraBold
-			local viewport = ViewPortSizeSource()
-			local viewportScale = math.max(0.0001, math.min(viewport.X / 1920, viewport.Y / 1080))
-			local scale = viewportScale * BASE_SCALE
-			local margin = math.clamp(viewport.X * 0.04, 16, 64)
-			local availableWidth = math.max(1, (viewport.X - margin * 2) / scale)
-			local textSize = math.clamp(math.ceil(math.max(TEXT_SIZE, 18 / scale)), 1, 100)
-			local screenTextSize = math.ceil(textSize * scale)
-			local iconHeight = math.max(LightBulbSize.Y.Offset, 32 / scale)
-			local iconWidth = iconHeight * LightBulbSize.X.Offset / LightBulbSize.Y.Offset
-			local angle = math.rad(RotationTarget)
-			local iconAreaWidth = math.max(iconWidth, iconWidth * math.cos(angle) + iconHeight * math.sin(angle))
-			local iconAreaHeight = math.max(iconHeight, iconHeight * math.cos(angle) + iconWidth * math.sin(angle))
-			local gap = math.max(10, 6 / scale)
-			local maxTextWidth = math.max(1, availableWidth - iconAreaWidth - gap)
-			local naturalBounds = TextService:GetTextSize(text, screenTextSize, font, Vector2.new(100000, 100000))
-			local textWidth = math.min(maxTextWidth, (naturalBounds.X + 8) / scale)
-			local measureWidth = math.max(1, math.floor(textWidth * scale) - 8)
-			local textBounds = TextService:GetTextSize(text, screenTextSize, font, Vector2.new(measureWidth, 100000))
-			local textHeight = math.max(1, (textBounds.Y + 8) / scale)
-			local width = iconAreaWidth + gap + textWidth
-
-			return {
-				Text = text,
-				TextColor = TutorialSource.TextColorSource(),
-				font = font,
-				TextSize = textSize,
-				TextWidth = textWidth,
-				TextHeight = textHeight,
-				IconWidth = iconWidth,
-				IconHeight = iconHeight,
-				IconAreaWidth = iconAreaWidth,
-				IconAreaHeight = iconAreaHeight,
-				Gap = gap,
-				Width = width,
-				Height = math.max(iconAreaHeight, textHeight),
-				MaxScale = math.max(0, (viewport.X - margin * 2) / (width * viewportScale)),
-			}
-		end)
+		local markers = {}
+		local slotWidth = math.min(65, 700 / math.max(1, #Steps))
+		for index = 1, #Steps do
+			markers[index] = Frame({
+				Name = "Step" .. index,
+				LayoutOrder = index,
+				Size = UDim2.fromOffset(slotWidth, 36),
+				Frame({
+					Name = "Diamond",
+					Size = UDim2.fromOffset(slotWidth * 0.58, slotWidth * 0.58),
+					Rotation = 45,
+					BackgroundColor3 = Color3.new(1, 1, 1),
+					BackgroundTransparency = 0,
+					create("UIGradient")({
+						Rotation = 45,
+						Color = function()
+							if TutorialSource.CompletedStepsSource()[index] then
+								return CompletedGradient
+							end
+							return IncompleteGradient
+						end,
+					}),
+					create("UICorner")({ CornerRadius = UDim.new(0.2, 0) }),
+					UIStroke({ Thickness = 3 }),
+				}),
+			})
+		end
 
 		return ScaledFrame({
-			ZIndex = 30,
 			Name = "Tutorial",
-			BackgroundTransparency = 1,
-			Size = function()
-				local layout = DriveProps()
-				return UDim2.fromOffset(layout.Width * BASE_SCALE, layout.Height * BASE_SCALE)
-			end,
-			ClipsDescendants = false,
+			ZIndex = 30,
 			Position = UDim2.fromScale(0.5, 0.22),
+			Size = UDim2.fromOffset(740, 80),
+			ScaleMult = SizeSpring,
 			Frame({
-				Name = "Container",
-				Frame({
-					Name = "Tutorial_Container",
-					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.fromScale(0.5, 0.5),
-					Size = function()
-						local layout = DriveProps()
-						return UDim2.fromOffset(layout.Width, layout.Height)
-					end,
-
-					Vide.create("UIScale")({
-						Scale = function()
-							local s1 = SizeSpring()
-							local s2 = ChangeTextSpring()
-
-							return math.clamp(BASE_SCALE * s1 * s2, 0, DriveProps().MaxScale)
-						end,
-					}),
-
-					Frame({
-						ZIndex = 2,
-						AnchorPoint = Vector2.new(0, 0.5),
-						Position = UDim2.fromScale(0, 0.5),
-						Size = function()
-							local layout = DriveProps()
-							return UDim2.fromOffset(layout.IconAreaWidth, layout.IconAreaHeight)
-						end,
-						LayoutOrder = 1,
-						Name = "LighBulbContainer",
-						BackgroundTransparency = 1,
-						ImageLabel({
-							Name = "LightBulb",
-							LayoutOrder = 1,
-							Image = PngIds.LightBulb.Image,
-							Size = function()
-								local layout = DriveProps()
-								return UDim2.fromOffset(layout.IconWidth, layout.IconHeight)
-							end,
-							AnchorPoint = Vector2.new(0.5, 0.5),
-							Position = UDim2.fromScale(0.5, 0.5),
-							Rotation = function()
-								return RotationSpring()
-							end,
-						}),
-					}),
-					TextLabel({
-						Name = "TextContent",
-						LayoutOrder = 2,
-						ZIndex = 3,
-						AnchorPoint = Vector2.new(0, 0.5),
-						Position = function()
-							local layout = DriveProps()
-							return UDim2.new(0, layout.IconAreaWidth + layout.Gap, 0.5, 0)
-						end,
-						BackgroundTransparency = 1,
-						Font = function()
-							return DriveProps().font
-						end,
-						UseShadow = false,
-						UseFrameContainer = true,
-						TextWrapped = true,
-						TextTruncate = Enum.TextTruncate.None,
-						MaxVisibleGraphemes = -1,
-						TextScaled = false,
-						TextSize = function()
-							return DriveProps().TextSize
-						end,
-						TextXAlignment = Enum.TextXAlignment.Center,
-						TextYAlignment = Enum.TextYAlignment.Center,
-						Size = function()
-							return UDim2.fromOffset(DriveProps().TextWidth, DriveProps().TextHeight)
-						end,
-						UIStroke({
-							Thickness = function()
-								return 3 * DriveProps().TextSize / TEXT_SIZE
-							end,
-						}),
-						Text = function()
-							return DriveProps().Text
-						end,
-						TextColor3 = function()
-							return DriveProps().TextColor or Color3.new(1, 1, 1)
-						end,
-					}),
-					ImageLabel({
-						ZIndex = 1,
-						Name = "DropShadow",
-						Image = PngIds.TextDropShadow.Image,
-						Size = function()
-							local layout = DriveProps()
-							local size = PngIds.TextDropShadow.Size
-							return UDim2.fromOffset(layout.TextWidth * size.X.Scale + size.X.Offset, layout.TextHeight * size.Y.Scale + size.Y.Offset)
-						end,
-						Position = function()
-							local layout = DriveProps()
-							return UDim2.new(0, layout.IconAreaWidth + layout.Gap + layout.TextWidth * 0.5, 0.5, layout.TextHeight * 0.05)
-						end,
-						AnchorPoint = Vector2.new(0.5, 0.5),
-						ImageTransparency = 0.54,
+				Name = "Backdrop",
+				AnchorPoint = Vector2.new(0.5, 0),
+				Position = UDim2.fromScale(0.5, BackdropTop),
+				Size = UDim2.fromScale(1, 0.8),
+				BackgroundColor3 = Color3.fromRGB(20, 22, 27),
+				BackgroundTransparency = 0,
+				create("UIGradient")({
+					Transparency = NumberSequence.new({
+						NumberSequenceKeypoint.new(0, 1),
+						NumberSequenceKeypoint.new(0.05, 0.985),
+						NumberSequenceKeypoint.new(0.11, 0.9),
+						NumberSequenceKeypoint.new(0.18, 0.765),
+						NumberSequenceKeypoint.new(0.24, 0.7),
+						NumberSequenceKeypoint.new(0.76, 0.7),
+						NumberSequenceKeypoint.new(0.82, 0.765),
+						NumberSequenceKeypoint.new(0.89, 0.9),
+						NumberSequenceKeypoint.new(0.95, 0.985),
+						NumberSequenceKeypoint.new(1, 1),
 					}),
 				}),
+			}),
+
+			Frame({
+				Name = "Progress",
+				ZIndex = 3,
+				Position = UDim2.new(0.5, 0, BackdropTop, -MarkerOffsetAboveBackdrop),
+				Size = UDim2.new(1, 0, 0, 36),
+				create("UIListLayout")({
+					FillDirection = Enum.FillDirection.Horizontal,
+					HorizontalAlignment = Enum.HorizontalAlignment.Center,
+					VerticalAlignment = Enum.VerticalAlignment.Center,
+					SortOrder = Enum.SortOrder.LayoutOrder,
+				}),
+				markers,
+			}),
+			TextLabel({
+				Name = "TextContent",
+				Position = UDim2.fromScale(0.5, 0.6),
+				Size = UDim2.fromScale(0.91, 0.64),
+				Text = DisplayedText,
+				UseShadow = false,
+				TextColor3 = TutorialSource.TextColorSource,
+				Thickness = 4,
+				Font = Enum.Font.GothamBlack,
+				create("UIScale")({ Scale = ChangeTextSpring }),
 			}),
 		})
 	end)

@@ -2,7 +2,6 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Vide = require(ReplicatedStorage.Packages.Vide)
 local ApplyHover = require(script.Parent.Parent.Utils.ApplyHover)
-local ViewPortSizeSource = require(ReplicatedStorage.SourceCode.Core.Ui.Sources.ViewPortSizeSource)
 
 local BASE_RESOLUTION = Vector2.new(1920, 1080)
 
@@ -43,18 +42,22 @@ export type Props = {
 	ClipsDescendants: (boolean | () -> boolean)?,
 	Style: (Enum.FrameStyle | () -> Enum.FrameStyle)?,
 	MinSize: Vector2?,
-	ScaleMult: number?,
+	ScaleMult: (number | () -> number)?,
+	ViewportSizeSource: (() -> Vector2)?,
 	Children: any?,
 	[any]: any,
 }
 
 return function(Props: Props): Frame
 	local minSize = Props.MinSize or Vector2.zero
+	local viewportSizeSource = Props.ViewportSizeSource
+		or require(ReplicatedStorage.SourceCode.Core.Ui.Sources.ViewPortSizeSource)
+	local scaleMult = Props.ScaleMult or 1
 
 	local frameProps: { [any]: any } = {}
 
 	for key, value in pairs(Props) do
-		if key ~= "MinSize" and key ~= "ScaleMult" and key ~= "Children" and typeof(key) ~= "number" then
+		if key ~= "MinSize" and key ~= "ScaleMult" and key ~= "ViewportSizeSource" and key ~= "Children" and typeof(key) ~= "number" then
 			frameProps[key] = value
 		end
 	end
@@ -79,14 +82,15 @@ return function(Props: Props): Frame
 		frameProps,
 		Vide.create("UIScale")({
 			Scale = Vide.derive(function()
-				local currentSize = ViewPortSizeSource()
+				local currentSize = viewportSizeSource()
 				local currentX = math.max(minSize.X, currentSize.X)
 				local currentY = math.max(minSize.Y, currentSize.Y)
 
 				local scaleX = currentX / BASE_RESOLUTION.X
 				local scaleY = currentY / BASE_RESOLUTION.Y
 
-				return math.min(scaleX, scaleY) * (Props.ScaleMult or 1)
+				local multiplier = if typeof(scaleMult) == "function" then scaleMult() else scaleMult
+				return math.min(scaleX, scaleY) * multiplier
 			end),
 		})
 	)

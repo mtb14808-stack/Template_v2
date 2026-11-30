@@ -10,8 +10,8 @@ local TutorialClient = {}
 
 TutorialClient.Data = TutorialSteps
 
-local function MarkIndex(Index: number)
-	TutorialClient.TutorailEvents:fire("MarkTutorial", Index)
+function TutorialClient:MarkIndex(Index: number)
+	self.TutorailEvents:fire("MarkTutorial", Index)
 end
 
 local function EndTutorial()
@@ -19,11 +19,11 @@ local function EndTutorial()
 	TutorialSource.SetTuroailState(false)
 end
 
-local function HandleSteps(Index: number)
-	if Index == 1 then
-		TutorialSource.SetTuroailState(true, TutorialClient.Data[Index].Text)
-		Indicator.TriggerIndicator("Right", TutorialClient.Data[Index].TargetParent())
-	elseif Index == 2 then
+local function HandleSteps(Index: number, Completed)
+	local Step = TutorialClient.Data[Index]
+	if Step then
+		TutorialSource.SetTuroailState(true, Step.Text, Completed)
+		Indicator.TriggerIndicator("Right", Step.TargetParent and Step.TargetParent())
 	end
 end
 
@@ -31,8 +31,8 @@ function TutorialClient:Init()
 	self.TutorailEvents = networker.client.new(TutorailEvents, self)
 end
 
-function TutorialClient:StartTutorial(Index: number)
-	HandleSteps(Index)
+function TutorialClient:StartTutorial(Index: number, Completed)
+	HandleSteps(Index, Completed)
 end
 
 return TutorialClient

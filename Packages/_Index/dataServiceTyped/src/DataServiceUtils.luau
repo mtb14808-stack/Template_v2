@@ -1,6 +1,7 @@
 export type DataOptions<T> = {
 	template: T,
 	useMock: boolean?,
+	deferPlayerLoading: boolean?,
 	viewedUserId: number?,
 	overridenUserId: number?,
 	dontSave: boolean?,
