@@ -41,10 +41,12 @@ type Voice = {
 }
 
 local MAX_VOICES = 16
+local STARTUP_BATCH_SIZE = 2
 local Templates: { [string]: Sound } = {}
 local Pools: { [string]: { Voice } } = {}
 local ActiveSounds: ActiveSounds = {}
 local PreloadedIds: { [string]: boolean } = {}
+local initializationState: "idle" | "running" | "complete" = "idle"
 
 local function GetFolder(parent: Instance, name: string): Folder
 	local existing = parent:FindFirstChild(name)
@@ -74,7 +76,6 @@ local function PrepareTemplate(name: string): Sound?
 	if not template then
 		template = Instance.new("Sound")
 		template.Name = name
-		template.Parent = folder
 	end
 	local sound = template :: Sound
 	sound.SoundId = data.id
@@ -83,6 +84,7 @@ local function PrepareTemplate(name: string): Sound?
 	sound.Looped = looped
 	sound.PlayOnRemove = false
 	sound:SetAttribute("AudioTemplate", true)
+	if not sound.Parent then sound.Parent = folder end
 	Templates[name] = sound
 	return sound
 end
@@ -152,8 +154,17 @@ local function NewVoice(name: string, template: Sound, primary: boolean): Voice
 	return voice
 end
 
-local function Play(name: string, target: Instance?, position: Vector3?): Sound?
+local function PreparePrimaryVoice(name: string): Sound?
 	local template = PrepareTemplate(name)
+	local pool = Pools[name]
+	if template and (not pool or #pool == 0) then
+		NewVoice(name, template, true)
+	end
+	return template
+end
+
+local function Play(name: string, target: Instance?, position: Vector3?): Sound?
+	local template = PreparePrimaryVoice(name)
 	if not template then return nil end
 	local pool = Pools[name]
 	local spatial = target ~= nil or position ~= nil
@@ -214,9 +225,8 @@ end
 
 local function Preload(names: { string }?): ()
 	local pending = {}
-	local ids = {}
-	for name in SoundIds do
-		if names and not table.find(names, name) then continue end
+	local ids: { string } = {}
+	local function AddTemplate(name: string)
 		local template = PrepareTemplate(name)
 		if template and not PreloadedIds[template.SoundId] then
 			PreloadedIds[template.SoundId] = true
@@ -224,7 +234,14 @@ local function Preload(names: { string }?): ()
 			table.insert(ids, template.SoundId)
 		end
 	end
-	if #pending == 0 then return end
+	if names then
+		for _, name in names do
+			if SoundIds[name] then AddTemplate(name) end
+		end
+	else
+		for name in SoundIds do AddTemplate(name) end
+	end
+	if #ids == 0 then return end
 	task.spawn(function(): ()
 		local success, message = pcall(function(): ()
 			ContentProvider:PreloadAsync(pending)
@@ -237,14 +254,25 @@ local function Preload(names: { string }?): ()
 end
 
 local function Initialize(): ()
-	GetFolder(SoundService, "Loops")
-	GetFolder(SoundService, "SFX")
-	for name in SoundIds do
-		local template = PrepareTemplate(name)
-		local pool = Pools[name]
-		if template and (not pool or #pool == 0) then NewVoice(name, template, true) end
-	end
-	Preload(nil)
+	if initializationState ~= "idle" then return end
+	initializationState = "running"
+	task.defer(function(): ()
+		task.wait()
+		GetFolder(SoundService, "Loops")
+		GetFolder(SoundService, "SFX")
+		local batch: { string } = {}
+		for name in SoundIds do
+			if #batch == STARTUP_BATCH_SIZE then
+				Preload(batch)
+				task.wait()
+				table.clear(batch)
+			end
+			PreparePrimaryVoice(name)
+			table.insert(batch, name)
+		end
+		Preload(batch)
+		initializationState = "complete"
+	end)
 end
 
 Initialize()
@@ -270,7 +298,9 @@ return {
 		return Play(name, parent, nil)
 	end,
 	PlayAt = function(name: string, position: Vector3): Sound? return Play(name, nil, position) end,
-	Preload = function(names: { string }?): () Preload(names) end,
+	Preload = function(names: { string }?): ()
+		if initializationState == "complete" then Preload(names) end
+	end,
 	Stop = function(name: string): ()
 		for _, voice in Pools[name] or {} do Release(voice) end
 	end,
