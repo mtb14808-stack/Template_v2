@@ -390,6 +390,14 @@
               }
             }
           },
+          "UpdateLog": {
+            "$className": "Folder",
+            "$ignoreUnknownInstances": false,
+            "UI": {
+              "$className": "Folder",
+              "$ignoreUnknownInstances": false
+            }
+          },
           "Utilities": {
             "$className": "Folder",
             "$ignoreUnknownInstances": false,
@@ -638,6 +646,12 @@
                   "$path": {
                     "optional": "src/SourceCode/Features/Hud/UI/TopBar/FeedBack.luau"
                   }
+                },
+                "UpdateLog": {
+                  "$ignoreUnknownInstances": false,
+                  "$path": {
+                    "optional": "src/SourceCode/Features/Hud/UI/TopBar/UpdateLog.luau"
+                  }
                 }
               }
             }
@@ -710,16 +724,6 @@
               }
             }
           },
-          "Test": {
-            "$className": "Folder",
-            "$ignoreUnknownInstances": false,
-            "TestClients": {
-              "$ignoreUnknownInstances": false,
-              "$path": {
-                "optional": "src/SourceCode/Features/Test/TestClients.luau"
-              }
-            }
-          },
           "Tutorial": {
             "$className": "Folder",
             "$ignoreUnknownInstances": false,
@@ -762,6 +766,20 @@
                 "$ignoreUnknownInstances": false,
                 "$path": {
                   "optional": "src/SourceCode/Features/Tutorial/UI/TutorialRoot.luau"
+                }
+              }
+            }
+          },
+          "UpdateLog": {
+            "$className": "Folder",
+            "$ignoreUnknownInstances": false,
+            "UI": {
+              "$className": "Folder",
+              "$ignoreUnknownInstances": false,
+              "UpdateLogMenu": {
+                "$ignoreUnknownInstances": false,
+                "$path": {
+                  "optional": "src/SourceCode/Features/UpdateLog/UI/UpdateLogMenu.luau"
                 }
               }
             }
